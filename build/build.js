@@ -205,12 +205,25 @@ function rewriteLinks(html) {
 
 const renderer = new marked.Renderer();
 
+// Add language label to code blocks
+renderer.code = function({ text, lang }) {
+  const validLang = lang && /^[a-z0-9+#-]+$/i.test(lang) ? lang : null;
+  const label = validLang || 'code';
+  const cls = validLang ? ` class="language-${validLang}"` : '';
+  return `<div class="code-block"><div class="code-lang">${label}</div><pre><code${cls}>${text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre></div>\n`;
+};
+
 function mdToHtml(md) {
-  // Strip the "Source:" line from the top
-  md = md.replace(/^Source: https?:\/\/[^\n]+\n+/, '');
-  let html = marked.parse(md);
+  // Extract the "Source:" line from the top (keep it for footer link)
+  let sourceUrl = '';
+  const srcMatch = md.match(/^Source:\s*(https?:\/\/\S+)\n/m);
+  if (srcMatch) {
+    sourceUrl = srcMatch[1];
+    md = md.replace(/^Source: https?:\/\/[^\n]+\n+/, '');
+  }
+  let html = marked.parse(md, { renderer });
   html = rewriteLinks(html);
-  return html;
+  return { html, sourceUrl };
 }
 
 // ── HTML template ───────────────────────────────────────
@@ -474,6 +487,42 @@ body {
   font-size: 13px;
   font-family: var(--font-mono);
 }
+
+/* Code block with language label */
+.code-block {
+  margin-bottom: 1.2em;
+  border: 1px solid var(--code-border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.code-block pre {
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+}
+.code-lang {
+  display: flex; align-items: center;
+  padding: 6px 16px;
+  background: var(--muted);
+  border-bottom: 1px solid var(--code-border);
+  font-size: 11.5px; font-weight: 500;
+  color: var(--muted-fg);
+  font-family: var(--font-mono);
+  text-transform: lowercase;
+  letter-spacing: .03em;
+}
+
+/* Source link footer */
+.source-link {
+  margin-top: 2em; padding-top: 1.5em;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.source-link a {
+  color: var(--muted-fg); text-decoration: none;
+  transition: color .15s;
+}
+.source-link a:hover { color: var(--foreground); }
 
 /* ── Tables ───────────────────────────────────── */
 .content table {
@@ -832,19 +881,24 @@ function build() {
   for (const rel of docFiles) {
     const noExt = rel.replace(/\.md$/, '');
     const md = readMd(path.join(DOCS_DIR, rel));
-    let html = mdToHtml(md);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md);
 
     // Build TOC + inject heading IDs
-    const result = buildToc(html);
-    html = result.html;
+    const result = buildToc(rawHtml);
+    let html = result.html;
     const tocHtml = result.toc;
 
     const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
     const sidebarHtml = buildSidebar(noExt);
     const pageNav = buildPageNav(noExt);
 
+    // Source link footer
+    const sourceLink = sourceUrl
+      ? `<div class="source-link"><a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a></div>`
+      : '';
+
     const outPath = path.join(OUT_DIR, `${noExt}.html`);
-    writeOut(outPath, pageTemplate(title, html, sidebarHtml, {
+    writeOut(outPath, pageTemplate(title, html + sourceLink, sidebarHtml, {
       toc: tocHtml || undefined,
       pageNav,
     }));
@@ -856,14 +910,18 @@ function build() {
   for (const rel of siteFiles) {
     const noExt = rel.replace(/\.md$/, '');
     const md = readMd(path.join(SITE_DIR, rel));
-    let html = mdToHtml(md);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md);
 
-    const result = buildToc(html);
-    html = result.html;
+    const result = buildToc(rawHtml);
+    let html = result.html;
 
     const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
+    const sourceLink = sourceUrl
+      ? `<div class="source-link"><a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a></div>`
+      : '';
+
     const outPath = path.join(OUT_DIR, `site-${noExt}.html`);
-    writeOut(outPath, pageTemplate(title, html, buildSidebar(''), {
+    writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar(''), {
       toc: result.toc || undefined,
     }));
     count++;
@@ -874,22 +932,22 @@ function build() {
 <div style="text-align:center; padding: 40px 0 20px;">
   <div style="font-size: 48px; margin-bottom: 16px;">🐋</div>
   <h1 style="border:none; font-size: 2.4em; margin-bottom: .3em;">Orca 中文文档</h1>
-  <p style="color: var(--text-secondary); font-size: 1.15em; max-width: 600px; margin: 0 auto 2em;">
+  <p style="color: var(--muted-fg); font-size: 1.15em; max-width: 600px; margin: 0 auto 2em;">
     Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理（Claude Code、Codex、Cursor CLI 等）。每个任务获得自己的 git worktree、代理终端和浏览器标签页。
   </p>
   <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:3em;">
-    <a href="./start/what-is-orca.html" style="display:inline-block; padding:10px 24px; background:var(--accent); color:#fff; border-radius:8px; text-decoration:none; font-weight:600; font-size:15px;">开始阅读 →</a>
-    <a href="https://orca.dev/download" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--text); font-weight:500; font-size:15px;">下载 Orca</a>
-    <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--text); font-weight:500; font-size:15px;">GitHub</a>
+    <a href="./start/what-is-orca.html" style="display:inline-block; padding:10px 24px; background:var(--primary); color:var(--primary-fg); border-radius:8px; text-decoration:none; font-weight:600; font-size:15px;">开始阅读 →</a>
+    <a href="https://orca.dev/download" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:15px;">下载 Orca</a>
+    <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:15px;">GitHub</a>
   </div>
 </div>
 
 <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px; margin-bottom:3em;">
 ${SIDEBAR.map(group => {
   const firstItem = group.items[0];
-  return `  <a href="./${firstItem.file}.html" style="display:block; padding:20px; border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; transition:all .15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
-    <div style="font-weight:600; font-size:15px; color:var(--text); margin-bottom:6px;">${group.title}</div>
-    <div style="font-size:13px; color:var(--text-muted);">${group.items.length} 篇文档</div>
+  return `  <a href="./${firstItem.file}.html" style="display:block; padding:20px; border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; transition:all .15s;" onmouseover="this.style.borderColor='var(--ring)'" onmouseout="this.style.borderColor='var(--border)'">
+    <div style="font-weight:600; font-size:15px; color:var(--foreground); margin-bottom:6px;">${group.title}</div>
+    <div style="font-size:13px; color:var(--muted-fg);">${group.items.length} 篇文档</div>
   </a>`;
 }).join('\n')}
 </div>
@@ -901,14 +959,14 @@ ${siteFiles.map(rel => {
   const noExt = rel.replace(/\.md$/, '');
   const md = readMd(path.join(SITE_DIR, rel));
   const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
-  return `    <a href="./site-${noExt}.html" style="padding:8px 16px; border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--text); font-size:14px;">${title}</a>`;
+  return `    <a href="./site-${noExt}.html" style="padding:8px 16px; border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--foreground); font-size:14px;">${title}</a>`;
 }).join('\n')}
   </div>
 </div>
 
-<div style="border-top:1px solid var(--border); padding-top:2em; margin-top:2em; text-align:center; color:var(--text-muted); font-size:13px;">
-  <p>翻译项目：<a href="https://github.com/yinyuncan/orca-docs-zh" style="color:var(--accent);">yinyuncan/orca-docs-zh</a></p>
-  <p>英文原文：<a href="https://orca.dev/docs" style="color:var(--accent);">orca.dev/docs</a> · 上游仓库：<a href="https://github.com/stablyai/orca" style="color:var(--accent);">stablyai/orca</a></p>
+<div style="border-top:1px solid var(--border); padding-top:2em; margin-top:2em; text-align:center; color:var(--muted-fg); font-size:13px;">
+  <p>翻译项目：<a href="https://github.com/yinyuncan/orca-docs-zh" style="color:var(--foreground);">yinyuncan/orca-docs-zh</a></p>
+  <p>英文原文：<a href="https://orca.dev/docs" style="color:var(--foreground);">orca.dev/docs</a> · 上游仓库：<a href="https://github.com/stablyai/orca" style="color:var(--foreground);">stablyai/orca</a></p>
   <p style="margin-top:8px;">© 2026 Lovecast Inc. d/b/a Stably AI · 中文翻译 © 2025 yinyuncan</p>
 </div>`;
 
