@@ -1,39 +1,39 @@
-# Browser-use profiles
+# 浏览器配置文件
 
 Source: https://orca.dev/docs/browser/profiles
 
-Browser-use profiles let you run the Orca browser with a specific identity — a logged-in user or a particular cookie jar. Useful when an agent needs to log in, reproduce a session-specific bug, or emulate multiple users.
+Browser-use profiles 让你以特定的身份运行 Orca 浏览器——已登录的用户或特定的 cookie jar。当代理需要登录、复现会话特定的 bug 或模拟多个用户时很有用。
 
-## Create a profile
+## 创建配置文件
 
-1. Open [Settings → Browser → Profiles](/docs/settings/reference).
-1. Click **Add profile**, give it a name.
-1. Optionally seed it with cookies and a viewport size.
+1. 打开 [Settings → Browser → Profiles](/docs/settings/reference)。
+2. 点击 **Add profile**，给它一个名称。
+3. 可选地用 cookies 和 viewport 大小种子化它。
 
-## Browser identity
+## 浏览器身份
 
-The browser user agent is an app-wide choice because documents and web workers must present one coherent identity. Open **Settings → Browser → Browser identity** to choose between the cleaned identity and Electron's native identity. The change takes effect after you restart Orca.
+浏览器 user agent 是应用范围的选择，因为文档和 web workers 必须呈现一个连贯的身份。打开 **Settings → Browser → Browser identity** 在 cleaned identity 和 Electron 原生身份之间选择。更改在重启 Orca 后生效。
 
-**Native** is the default. It keeps Electron's identity without the Orca token, which Cloudflare's security checks, Google sign-in and WhatsApp Web accept. A few sites turn Electron away, so Orca makes exceptions: Microsoft Teams receives the user agent without the Electron token, and tabs on Chase, Coupang, Danawa and SSG receive the cleaned identity unless the tab uses a mobile device preset.
+**Native** 是默认值。它保留 Electron 的身份（不含 Orca token），Cloudflare 的安全检查、Google 登录和 WhatsApp Web 接受它。少数站点拒绝 Electron，所以 Orca 做例外：Microsoft Teams 接收不含 Electron token 的 user agent，Chase、Coupang、Danawa 和 SSG 上的标签页接收 cleaned identity（除非标签页使用移动设备预设）。
 
-**Cleaned** removes the Orca and Electron tokens from the user agent, leaving a Chrome-shaped identity. It doesn't make the embedded browser identical to Chrome, and Cloudflare's full-page security check can loop in this mode. Google sign-in hosts still see Electron's own identity, because Google rejects sign-in from a browser claiming to be Chrome or another browser. If you chose a mode before, Orca keeps your choice.
+**Cleaned** 从 user agent 中移除 Orca 和 Electron tokens，留下 Chrome 形状的身份。它不会使嵌入浏览器与 Chrome 完全相同，Cloudflare 的全页安全检查可能在此模式中循环。Google 登录主机仍看到 Electron 自己的身份，因为 Google 拒绝声称是 Chrome 或其他浏览器的浏览器登录。如果你之前选择了模式，Orca 保留你的选择。
 
-## Cookie import and Google sign-in
+## Cookie 导入和 Google 登录
 
-Import cookies from Chrome, Edge, or Vivaldi (or from a cookie file) into a profile from Settings or the browser toolbar. Orca replaces existing cookies only for domains included in the import, so sign-ins for unrelated sites in the same profile stay intact. Google cookies are excluded — import menus show **Google logins aren't imported** and tell you to **Sign in to Google directly in Orca.** After an import that skipped Google cookies, the import notification names the host that ran the import: open a browser in Orca on that host with the same profile, then sign in.
+从 Chrome、Edge 或 Vivaldi（或从 cookie 文件）导入 cookies 到配置文件，从 Settings 或浏览器工具栏。Orca 仅为导入中包含的域替换已有 cookies，所以同一配置文件中不相关站点的登录保持完好。Google cookies 被排除——导入菜单显示 **Google logins aren't imported** 并告诉你 **Sign in to Google directly in Orca。** 在跳过 Google cookies 的导入后，导入通知命名运行导入的主机：在该主机上用相同的配置文件打开浏览器，然后登录。
 
-If Google sign-in is stuck on an old account, open **Settings → Browser → Session & Cookies**, select the host and active profile, and choose **Clear Google cookies…**. Confirm to sign out of Google in that profile; cookies for other sites remain. Older remote hosts may not support this action.
+如果 Google 登录卡在旧账户上，打开 **Settings → Browser → Session & Cookies**，选择主机和活跃配置文件，选择 **Clear Google cookies…**。确认以从该配置文件中退出 Google 登录；其他站点的 cookies 保留。较旧的远程主机可能不支持此操作。
 
-**Clear cookies…** in Settings › Browser removes every cookie in the active profile of the selected host after you confirm, signing you out of every site in that profile. For a paired Orca server it clears both of that profile's stores: the one this computer uses for its pages and the server's own, which streamed pages use. For an SSH host it clears the store this computer keeps for that host's pages. Other profiles and hosts keep their cookies.
+Settings › Browser 中的 **Clear cookies…** 在你确认后移除选定主机活跃配置文件中的每个 cookie，从该配置文件中的每个站点退出登录。对于配对 Orca 服务器它清除该配置文件的两个存储：此计算机用于其页面的和服务器自己的（流式传输页面使用的）。对于 SSH 主机它清除此计算机为该主机页面保留的存储。其他配置文件和主机保留其 cookies。
 
-On Windows, Orca uses Windows Hello for platform passkeys, security keys, and phone QR passkeys. On macOS and Linux, operating-system passkeys (Touch ID and iCloud Keychain) are not available directly in Orca's browser. When a page waits on one, Orca shows a banner so you can cancel back to another sign-in method or open the page in your default browser. External USB FIDO security keys work directly, and when a key offers multiple discoverable accounts, Orca opens an account picker instead of silently canceling sign-in. You can also use passkeys from a password manager extension (such as 1Password or Bitwarden) once extensions are enabled in Settings.
+在 Windows 上，Orca 使用 Windows Hello 进行平台 passkeys、安全密钥和手机 QR passkeys。在 macOS 和 Linux 上，操作系统 passkeys（Touch ID 和 iCloud Keychain）在 Orca 的浏览器中不直接可用。当页面等待一个时，Orca 显示 banner 以便你取消回到另一种登录方式或在默认浏览器中打开页面。外部 USB FIDO 安全密钥直接工作，当密钥提供多个可发现账户时，Orca 打开账户选择器而非静默取消登录。你也可以在 Settings 中启用扩展后使用密码管理器扩展（如 1Password 或 Bitwarden）的 passkeys。
 
-## Use a profile
+## 使用配置文件
 
-Pick the profile from the browser toolbar. All tabs in that pane use it until you switch. Agent-driven browser commands inherit the active profile.
+从浏览器工具栏选择配置文件。该面板中的所有标签页使用它直到你切换。代理驱动的浏览器命令继承活跃配置文件。
 
-In project settings, choose **Browser profile** to use a profile for that project's new tabs. The project choice overrides the app-wide profile scope; an explicit `orca tab create --profile` overrides both. Choose **Browser setting** to inherit the app-wide scope again. Phone-created and headless `orca serve` tabs do not apply this project choice.
+在项目设置中，选择 **Browser profile** 为该项目的新标签页使用配置文件。项目选择覆盖应用范围的配置文件范围；显式的 `orca tab create --profile` 覆盖两者。选择 **Browser setting** 重新继承应用范围。**Phone-created** 和无头 `orca serve` 标签页不应用此项目选择。
 
-## Isolation
+## 隔离
 
-Each profile has its own storage partition — cookies, local storage, cache. Profiles don't leak into each other.
+每个配置文件有自己的存储分区——cookies、local storage、cache。配置文件不会互相泄漏。

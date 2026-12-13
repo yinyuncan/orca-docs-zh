@@ -1,89 +1,89 @@
-# Per-worktree browser
+# 按 Worktree 的浏览器
 
 Source: https://orca.dev/docs/browser/overview
 
-Every Orca worktree has its own browser. It's a real Chromium window — address bar, history, devtools — embedded in a pane. Tabs are scoped to the worktree, so the app you're building against stays out of the way of your other work.
+每个 Orca worktree 都有自己的浏览器。它是一个真正的 Chromium 窗口——地址栏、历史、devtools——嵌入在面板中。标签页限定到 worktree，所以你正在构建的应用不会妨碍你的其他工作。
 
-*[Figure: Per-worktree browser pane with address bar and tab strip]*
+*[图：按 worktree 的浏览器面板，带地址栏和标签栏]*
 
-## Controls
+## 控件
 
-- Address bar with history and fuzzy URL completion. Non-URL text searches with your [Default Search Engine](/docs/settings/reference) — the same engine the [new-tab omnibox](/docs/model/quick-open#new-tab-omnibox) uses. Prefix a query with `?` in the **+** field to force search. Double-click a word to select it, like other browsers.
-- Back / forward / reload / stop. Hover the reload control for the normal-reload shortcut; right-click (or long-press) for **Reload** and **Hard Reload** with their shortcuts — hard reload bypasses the cache when you're iterating on local frontend assets.
-- `Cmd-F` — find in page.
-- Open **⋯ → Open browser devtools** to inspect the current page. You can dock the tools to a side of the pane, resize them, or pop them out when you need more room for the page.
-- A tab that is playing sound shows a speaker indicator; select it to mute or unmute that tab. When you hover or focus a link, Orca shows its destination at the bottom of the page.
-- Use **Annotate** and its arrow menu to annotate or grab a page element or draw on a screenshot. The **⋯** menu contains browser actions, including zoom, **Fit to Width**, viewport size, profiles, and extensions. **Fit to Width** scales the current site's content to the pane and stays saved for that site and browser profile; toggle it again or use the address-bar chip to stop. Non-default zoom and viewport sizes appear in the address field; select a chip to reset them. See [Design Mode](/docs/browser/design-mode).
-- `Cmd-T` — new tab, scoped to this worktree. On macOS, `Cmd-Option-B` opens a browser tab in a split to the right; you can change this shortcut in Settings → Keyboard.
-- `Cmd-Shift-T` — reopen last closed tab.
-- Links and `window.open` follow Chrome's routing: a page link or script-opened tab that would open a new tab in Chrome opens a new Orca tab in a visible browser pane when available, using the opener tab's browser profile. Named or OAuth-style popups can still open in a separate window.
-- New tabs load in the background even when they are not active, so their URL, title, and navigation state are ready when you switch to them. Restored inactive tabs may still load lazily.
-- HTML previews expose their document path in the address bar. Enter a web URL to convert the preview into a browser tab in place; enter a workspace HTML path in a browser tab to convert it back to a preview. **Back** crosses the conversion when the tab has no intervening history.
+- 带历史和模糊 URL 补全的地址栏。非 URL 文本用你的[默认搜索引擎](/docs/settings/reference)搜索——与[new-tab omnibox](/docs/model/quick-open#new-tab-omnibox) 相同的引擎。在 **+** 字段中给查询加 `?` 前缀强制搜索。双击单词选择它，像其他浏览器一样。
+- Back / forward / reload / stop。悬停 reload 控件查看普通重载快捷键；右键（或长按）获取 **Reload** 和 **Hard Reload** 及其快捷键——hard reload 在你迭代本地前端资产时绕过缓存。
+- `Cmd-F` — 页内查找。
+- 打开 **⋯ → Open browser devtools** 检查当前页面。你可以将工具停靠到面板一侧、调整大小，或在需要更多页面空间时弹出。
+- 播放声音的标签页显示扬声器指示器；选择它静音或取消静音该标签页。悬停或聚焦链接时，Orca 在页面底部显示其目标。
+- 使用 **Annotate** 及其箭头菜单标注页面元素、抓取元素或在截图上绘制。**⋯** 菜单包含浏览器操作，包括缩放、**Fit to Width**、viewport 大小、profiles 和 extensions。**Fit to Width** 将当前站点的内容缩放到面板并为该站点和浏览器配置文件保存；再次切换或使用地址栏 chip 停止。非默认缩放和 viewport 大小出现在地址字段中；选择 chip 重置它们。参见 [Design Mode](/docs/browser/design-mode)。
+- `Cmd-T` — 新标签页，限定到此 worktree。在 macOS 上，`Cmd-Option-B` 在右侧分屏中打开浏览器标签页；你可以在 Settings → Keyboard 中更改此快捷键。
+- `Cmd-Shift-T` — 重新打开最后关闭的标签页。
+- 链接和 `window.open` 遵循 Chrome 的路由：在 Chrome 中会打开新标签页的页面链接或脚本打开的标签页，在有可用可见浏览器面板时打开新的 Orca 标签页，使用 opener 标签页的浏览器配置文件。命名或 OAuth 风格的弹出窗口仍可在单独窗口中打开。
+- 新标签页即使在非活跃时也后台加载，所以它们的 URL、标题和导航状态在你切换时就绪。恢复的非活跃标签页可能仍懒加载。
+- HTML 预览在地址栏中暴露其文档路径。输入 web URL 将预览就地转换为浏览器标签页；在浏览器标签页中输入工作区 HTML 路径将其转换回预览。**Back** 在标签页没有中间历史时穿越转换。
 
-Orca shortcuts, split focus, and mouse back/forward buttons continue to work while a page has focus. Links opened from a terminal or chat open beside the pane that supplied them. When an agent uses the browser, its cursor and activity badge appear on the page; select the browser link in chat to jump to that page.
+Orca 快捷键、分屏焦点和鼠标 back/forward 按钮在页面有焦点时继续工作。从终端或聊天打开的链接在提供它们的旁边面板中打开。当代理使用浏览器时，其光标和活动徽标出现在页面上；选择聊天中的浏览器链接跳转到该页面。
 
-## Worktree scoping
+## Worktree 范围
 
-Tabs are filtered per worktree. Switching worktrees restores that worktree's browser tabs and scroll positions.
+标签页按 worktree 过滤。切换 worktree 恢复该 worktree 的浏览器标签页和滚动位置。
 
-*[Figure: Per-worktree browser tabs with persistent sessions — one click imports cookies from Chrome, Edge, or Vivaldi. Google logins are not imported; sign in to Google directly in Orca.]*
+*[图：按 worktree 的浏览器标签页带持久会话——一键从 Chrome、Edge 或 Vivaldi 导入 cookies。Google 登录不导入；直接在 Orca 中登录 Google。]*
 
 ## Memory Saver
 
-Memory Saver frees eligible browser pages after four hours out of view by default. The tab stays open and reloads when you return; its title, history, cookies, and saved site data remain, but scroll position and page-only state can reset. Desktop pages with unsaved edits, or whose edits cannot be safely assessed, stay loaded. Change the idle interval or turn Memory Saver off in **Settings → Browser**. It also applies to eligible tabs on an updated `orca serve` host and to hidden **This device** tabs of paired servers; those tabs also reload when an agent needs them.
+Memory Saver 默认在四小时不可见后释放符合条件的浏览器页面。标签页保持打开并在你返回时重新加载；其标题、历史、cookies 和保存的站点数据保留，但滚动位置和仅页面状态可能重置。有未保存编辑的桌面页面，或编辑无法安全评估的页面保持加载。在 **Settings → Browser** 中更改空闲间隔或关闭 Memory Saver。它也适用于更新的 `orca serve` 主机上的符合条件标签页和配对服务器的隐藏 **This device** 标签页；那些标签页在代理需要时也重新加载。
 
-## Remote workspaces
+## 远程工作区
 
-For a workspace on a paired [Remote Orca Server](/docs/remote/servers), new browser pages render on this desktop by default while HTTP(S), WebSocket, DNS, and loopback traffic still go through the remote host. Input, selection, and popups stay native to this device without changing the page's network identity. The host indicator in the browser toolbar shows where traffic is going.
+对于配对 [Remote Orca Server](/docs/remote/servers) 上的工作区，新浏览器页面默认在此桌面上渲染，而 HTTP(S)、WebSocket、DNS 和 loopback 流量仍通过远程主机。输入、选择和弹出窗口保持此设备的原生状态而不改变页面的网络身份。浏览器工具栏中的主机指示器显示流量去向。
 
-Under [Settings → Browser → Remote server workspaces](/docs/settings/reference), choose **This device** or **Server (streamed)**. The choice applies to new pages only; it does not move a page that is already open. If a locally rendered remote page cannot start, **Reopen on server** opens a new server-hosted page at its last address (signed-in or form state may differ).
+在 [Settings → Browser → Remote server workspaces](/docs/settings/reference) 下，选择 **This device** 或 **Server (streamed)**。该选择仅适用于新页面；不移动已打开的页面。如果本地渲染的远程页面无法启动，**Reopen on server** 在其最后地址打开新的服务器托管页面（登录或表单状态可能不同）。
 
-For SSH workspaces, **Browse through SSH workspace hosts** controls whether browser traffic and DNS go through the workspace's SSH host or this device. Downloads from a client-hosted remote page stay on the remote workspace host, and uploads are staged there before the page receives them.
+对于 SSH 工作区，**Browse through SSH workspace hosts** 控制浏览器流量和 DNS 是通过工作区的 SSH 主机还是此设备。从客户端托管的远程页面的下载留在远程工作区主机上，上传在页面接收前在那里 stage。
 
-## Link routing
+## 链接路由
 
-Under [Settings → Browser → Link Routing](/docs/settings/reference), choose whether http(s) links from the terminal, markdown, and editor open in Orca's per-worktree browser or the system browser.
+在 [Settings → Browser → Link Routing](/docs/settings/reference) 下，选择来自终端、markdown 和编辑器的 http(s) 链接是在 Orca 的按 worktree 浏览器中打开还是在系统浏览器中打开。
 
-Links opened in Orca first reuse an existing page for the exact destination in the same workspace, execution host, and browser profile. Otherwise, they open a new tab in a pane already showing a browser. When several browser panes are visible, the focused one wins, then the most recently used one. Browser tabs hidden behind other tabs do not attract new pages. With no browser visible, a new split opens beside the source pane, keeping its contents visible. Explicit **Open in new tab** actions use the requested pane instead.
+在 Orca 中打开的链接首先复用同一工作区、执行主机和浏览器配置文件中精确目标的已有页面。否则，它们在已显示浏览器的面板中打开新标签页。多个浏览器面板可见时，聚焦的胜出，然后最近使用的。隐藏在其他标签页后面的浏览器标签页不吸引新页面。没有浏览器可见时，新分屏在源面板旁边打开，保持其内容可见。显式的 **Open in new tab** 操作使用请求的面板。
 
-A nested **Hold Shift…** toggle inverts that default for one click with the platform modifier (`⇧⌘-click` on macOS, `Shift+Ctrl+click` on Windows / Linux):
+嵌套的 **Hold Shift…** 切换用平台修饰键（macOS 上 `⇧⌘-click`，Windows / Linux 上 `Shift+Ctrl+click`）为一次点击反转该默认值：
 
-- When links open in **Orca**, the modifier sends one link to the system browser.
-- When links open in the **system browser**, turn the toggle on so the modifier opens one link in Orca's built-in browser instead (plain click stays system).
+- 链接在 **Orca** 中打开时，修饰键将一个链接发送到系统浏览器。
+- 链接在**系统浏览器**中打开时，开启切换使修饰键在 Orca 的内置浏览器中打开一个链接（普通点击保持系统）。
 
-A capability-verified paired runtime can offer the same Orca/system-browser choice for its terminal links; links from older runtimes remain system-browser only. SSH links whose host is routed follow link routing. When the host's SSH browsing is set to **This device**, they open in an Orca tab that browses from this device only while links open in Orca; otherwise they stay system-browser only. See [Terminal → Link actions](/docs/terminal#link-actions).
+能力验证的配对运行时可以为其终端链接提供相同的 Orca/系统浏览器选择；较旧运行时的链接仍仅系统浏览器。主机路由的 SSH 链接遵循链接路由。当主机的 SSH 浏览设为 **This device** 时，它们在 Orca 标签页中打开，仅在链接在 Orca 中打开时从此设备浏览；否则保持仅系统浏览器。参见 [Terminal → Link actions](/docs/terminal#link-actions)。
 
-## Password manager
+## 密码管理器
 
-Enable the password manager in **Settings → Browser** to save and fill logins in Orca's browser. After signing in, you can save the login from the password offer in the address bar; select a saved login in a sign-in field to fill it. Use **Manage** in browser settings to edit logins or import passwords from Chrome and other supported browsers or a CSV file.
+在 **Settings → Browser** 中启用密码管理器以在 Orca 的浏览器中保存和填充登录。登录后，你可以从地址栏中的密码提示保存登录；在登录字段中选择保存的登录以填充。使用浏览器设置中的 **Manage** 编辑登录或从 Chrome 和其他支持的浏览器或 CSV 文件导入密码。
 
-Each browser profile has its own vault, encrypted using your operating system's secure storage. The vault is unavailable if secure storage is unavailable. It works for local and SSH workspace pages in the desktop browser; streamed paired-server pages and the web client do not have a vault. See [Browser profiles](/docs/browser/profiles).
+每个浏览器配置文件有自己的保险库，使用你操作系统的存储加密。安全存储不可用时保险库不可用。它在桌面浏览器中适用于本地和 SSH 工作区页面；流式传输的配对服务器页面和 web 客户端没有保险库。参见 [Browser profiles](/docs/browser/profiles)。
 
-## Chrome extensions
+## Chrome 扩展
 
-To install an extension, turn on **Settings → Experimental → Browser extensions** and restart Orca. Open the Chrome Web Store in an Orca browser tab and choose **Add to Orca**. Extensions also run in SSH workspace tabs using the desktop profile, and in **This device** tabs using a paired server's Default profile and the desktop's Default profile extensions. Other paired-server profiles and **Server (streamed)** pages do not run those extensions. Ad blockers can be installed but do not block yet, and some extensions, such as Tampermonkey, do not work.
+要安装扩展，开启 **Settings → Experimental → Browser extensions** 并重启 Orca。在 Orca 浏览器标签页中打开 Chrome Web Store 并选择 **Add to Orca**。扩展也在使用桌面配置文件的 SSH 工作区标签页中运行，以及在使用配对服务器 Default profile 和桌面 Default profile 扩展的 **This device** 标签页中运行。其他配对服务器配置文件和 **Server (streamed)** 页面不运行那些扩展。广告拦截器可以安装但尚未拦截，某些扩展（如 Tampermonkey）不工作。
 
-In local workspaces, extensions that use side panels can open a resizable panel beside the page. Side panels are not available on SSH or **This device** tabs. Select the extension's toolbar button to open its panel. Extension popups also support Paste, Copy, and Select All.
+在本地工作区中，使用侧面板的扩展可以在页面旁打开可调整大小的面板。侧面板在 SSH 或 **This device** 标签页上不可用。选择扩展的工具栏按钮打开其面板。扩展弹出窗口也支持 Paste、Copy 和 Select All。
 
-## Downloads
+## 下载
 
-Browser downloads appear in a shelf under the toolbar while they are active or recently completed, with actions to cancel an in-progress download, open a finished file, show it in its folder, or dismiss the row.
+浏览器下载在活跃或最近完成时在工具栏下方的 shelf 中出现，带有取消进行中下载、打开已完成文件、在其文件夹中显示或关闭行的操作。
 
 ## Share as artifact
 
-Local HTML files opened in the worktree browser can use **Share as artifact** in the address field to mint a public view link through your signed-in Orca account (same publishing gate and management surface as Markdown). Shared content is limited to **10 MiB** per file. Relative HTML assets are not uploaded — share a self-contained file or use absolute asset URLs. See [Settings → Artifacts](/docs/settings#artifacts) and [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+在 worktree 浏览器中打开的本地 HTML 文件可以在地址字段中使用 **Share as artifact** 通过你已登录的 Orca 账户铸造公共视图链接（与 Markdown 相同的发布门和管理界面）。共享内容限制为每文件 **10 MiB**。相对 HTML 资产不上传——共享自包含文件或使用绝对资产 URL。参见 [Settings → Artifacts](/docs/settings/reference#artifacts) 和 [CLI reference → Artifacts](/docs/cli/reference#artifacts)。
 
-## Viewport-size emulation
+## Viewport 大小模拟
 
-Set a custom viewport size on a browser tab to test responsive layouts without resizing the whole pane. Orca uses Chrome DevTools Protocol device emulation under the hood, so the page sees the emulated dimensions in `window.innerWidth` and media queries.
+在浏览器标签页上设置自定义 viewport 大小以在不调整整个面板的情况下测试响应式布局。Orca 底层使用 Chrome DevTools Protocol 设备模拟，所以页面在 `window.innerWidth` 和 media queries 中看到模拟的尺寸。
 
-## Automation
+## 自动化
 
-The browser is also scriptable by agents via the [Orca CLI](/docs/cli/overview) — `orca snapshot`, `orca click`, `orca fill`, and so on. Same browser you interact with, same tabs.
+浏览器也可以通过 [Orca CLI](/docs/cli/overview) 被代理脚本化——`orca snapshot`、`orca click`、`orca fill` 等。相同的浏览器你与之交互，相同的标签页。
 
-*[Figure: Agent driving Orca's built-in browser via the CLI — same tabs, same session]*
+*[图：代理通过 CLI 驱动 Orca 的内置浏览器——相同的标签页，相同的会话]*
 
-## Next steps
+## 下一步
 
-- [Design Mode](/docs/browser/design-mode) — turn the browser into a pointer-to-code feedback loop.
-- [Browser-use profiles](/docs/browser/profiles) — run the browser with a specific login, cookie jar, or browser identity.
+- [Design Mode](/docs/browser/design-mode) — 将浏览器变成 pointer-to-code 反馈循环。
+- [Browser-use profiles](/docs/browser/profiles) — 以特定的登录、cookie jar 或浏览器身份运行浏览器。

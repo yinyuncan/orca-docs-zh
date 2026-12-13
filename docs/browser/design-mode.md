@@ -2,35 +2,35 @@
 
 Source: https://orca.dev/docs/browser/design-mode
 
-Design Mode turns the Orca browser into a pointer-to-code tool. Toggle it on, click any UI element on the rendered page, and the element drops into the agent chat as rich context — with its DOM, computed styles, and a screenshot.
+Design Mode 将 Orca 浏览器变成 pointer-to-code 工具。开启它，点击渲染页面上的任何 UI 元素，元素就作为富上下文落入代理聊天——带其 DOM、计算样式和截图。
 
-*[Figure: Design Mode: click a button, it lands in the agent chat]*
+*[图：Design Mode：点击一个按钮，它落入代理聊天]*
 
-## Turn it on
+## 开启它
 
-Click **Annotate** in the browser toolbar. Its arrow menu also offers **Grab page element** and **Draw on screenshot**. The floating palette also works on remote browser pages, whether rendered on this device or streamed from the server. Switch tools with `A`, `G`, or `D`, and choose **Done** or press `Esc` to exit. Your cursor becomes a picker; hovering highlights the element under it. The **Annotate page element** action is also available as a rebindable shortcut under [Settings → Shortcuts](/docs/settings/reference).
+点击浏览器工具栏中的 **Annotate**。其箭头菜单还提供 **Grab page element** 和 **Draw on screenshot**。浮动调色板也在远程浏览器页面上工作，无论在此设备上渲染还是从服务器流式传输。用 `A`、`G` 或 `D` 切换工具，选择 **Done** 或按 `Esc` 退出。你的光标变成 picker；悬停高亮其下的元素。**Annotate page element** 操作也可作为可重新绑定的快捷键在 [Settings → Shortcuts](/docs/settings/reference) 下使用。
 
-## Drop into chat
+## 落入聊天
 
-Click an element. Orca captures:
+点击一个元素。Orca 捕获：
 
-- The element's HTML (outer and a small neighborhood).
-- Its computed CSS — colors, fonts, spacing.
-- A cropped screenshot of the element.
-- The source file/line if a dev-mode source map is available.
+- 元素的 HTML（outer 和一个小邻域）。
+- 其计算的 CSS——颜色、字体、间距。
+- 元素的裁剪截图。
+- dev-mode source map 可用时的源文件/行号。
 
-All of that ships into the active agent terminal as one attachment, and you type what you want changed.
+所有这些都作为单个附件发送到活跃的代理终端，你输入想更改的内容。
 
-## Review page annotations
+## 审查页面注释
 
-Use the annotation tray to keep several notes on the page before sending them to the agent. Hover a note and choose **Edit** to change its comment or intent inline; choose **Save** or **Cancel** when you're done.
+使用注释托盘在发送给代理之前在页面上保留多个笔记。悬停笔记并选择 **Edit** 内联更改其评论或意图；完成后选择 **Save** 或 **Cancel**。
 
-Send and Copy provide a short summary for each note by default, and notes can include pasted images. To include the full page details, select **Include page details** in the Send menu; Orca remembers the choice for that browser pane.
+Send 和 Copy 默认为每个笔记提供简短摘要，笔记可以包含粘贴的图片。要包含完整的页面详情，在 Send 菜单中选择 **Include page details**；Orca 为该浏览器面板记住选择。
 
-Unsent text notes return after a reload or restart. Closing a tab with unsent notes asks before discarding them. A desktop agent can read them before you send using `orca tab annotations`.
+未发送的文本笔记在重载或重启后返回。关闭有未发送笔记的标签页在丢弃前询问。桌面代理可以在你发送前用 `orca tab annotations` 读取它们。
 
-After a prompt is delivered, Orca removes the annotations it sent. Notes you add or edit while delivery is in progress stay on the page.
+Prompt 送达后，Orca 移除它发送的注释。你在送达进行中时添加或编辑的笔记留在页面上。
 
-## Use the result
+## 使用结果
 
-The agent edits the source, Orca hot-reloads, you click again to verify. The tightest version of this loop is the hero recipe [Fix a UI bug with Design Mode](/docs/recipes/design-mode-fix).
+代理编辑源文件，Orca hot-reload，你再次点击验证。此循环最紧凑的版本是核心教程 [Fix a UI bug with Design Mode](/docs/recipes/design-mode-fix)。
