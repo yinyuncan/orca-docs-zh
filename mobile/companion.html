@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile companion — Orca 中文文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-sidebar: #f6f8fa;
+  --text: #1a1a2e;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --border: #e1e4e8;
+  --accent: #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-bg: #f0edff;
+  --code-bg: #f4f4f8;
+  --code-border: #e0e0e8;
+  --sidebar-w: 280px;
+  --toc-w: 220px;
+  --header-h: 56px;
+  --content-max: 780px;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06);
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-sidebar: #0d1117;
+  --text: #e6edf3;
+  --text-secondary: #b0b8c4;
+  --text-muted: #6e7681;
+  --border: #21262d;
+  --accent: #a78bfa;
+  --accent-light: #7c3aed;
+  --accent-bg: #1a1528;
+  --code-bg: #161b22;
+  --code-border: #21262d;
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ───────────────────────────────────── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.85);
+}
+[data-theme="dark"] .site-header {
+  background: rgba(13,17,23,.85);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; max-width: 1400px; margin: 0 auto;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text);
+  font-weight: 700; font-size: 17px;
+  white-space: nowrap;
+}
+.logo svg { width: 28px; height: 28px; }
+.logo .badge {
+  font-size: 11px; font-weight: 500;
+  background: var(--accent-bg); color: var(--accent);
+  padding: 2px 8px; border-radius: 12px;
+}
+.header-nav {
+  display: flex; align-items: center; gap: 4px;
+  margin-left: auto;
+}
+.header-nav a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13.5px; font-weight: 500; padding: 6px 12px;
+  border-radius: 6px; transition: all .15s;
+}
+.header-nav a:hover { color: var(--text); background: var(--bg-secondary); }
+.header-nav a.active { color: var(--accent); }
+.theme-toggle {
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; cursor: pointer;
+  color: var(--text-secondary); font-size: 14px;
+  display: flex; align-items: center;
+  transition: all .15s;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.menu-toggle {
+  display: none; background: none; border: none;
+  cursor: pointer; color: var(--text); font-size: 20px;
+  padding: 4px 8px;
+}
+
+/* ── Layout ───────────────────────────────────── */
+.layout {
+  display: flex;
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* ── Sidebar ──────────────────────────────────── */
+.sidebar {
+  position: fixed; top: var(--header-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  overflow-y: auto; overflow-x: hidden;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-group { margin-bottom: 4px; }
+.sidebar-group-title {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px; cursor: pointer; user-select: none;
+  font-size: 12.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted);
+  transition: color .15s;
+}
+.sidebar-group-title:hover { color: var(--text); }
+.sidebar-group-title::after {
+  content: '›'; font-size: 14px; transition: transform .2s;
+  display: inline-block;
+}
+.sidebar-group.open .sidebar-group-title::after { transform: rotate(90deg); }
+.sidebar-group-items { display: none; }
+.sidebar-group.open .sidebar-group-items { display: block; }
+
+.sidebar-link {
+  display: block; padding: 5px 20px 5px 28px;
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13.5px; line-height: 1.5;
+  border-left: 2px solid transparent;
+  transition: all .12s;
+}
+.sidebar-link:hover {
+  color: var(--text); background: var(--bg);
+  border-left-color: var(--border);
+}
+.sidebar-link.active {
+  color: var(--accent); font-weight: 500;
+  border-left-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* ── Content ──────────────────────────────────── */
+.content-wrap {
+  margin-left: var(--sidebar-w);
+  flex: 1; display: flex; justify-content: center;
+  min-width: 0;
+}
+.content {
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 40px 48px 80px;
+}
+
+/* ── Typography ───────────────────────────────── */
+.content h1 {
+  font-size: 2em; font-weight: 700; line-height: 1.3;
+  margin-bottom: .6em; letter-spacing: -.02em;
+}
+.content h2 {
+  font-size: 1.45em; font-weight: 600; line-height: 1.35;
+  margin-top: 2em; margin-bottom: .5em;
+  padding-bottom: .3em; border-bottom: 1px solid var(--border);
+  letter-spacing: -.01em;
+}
+.content h3 {
+  font-size: 1.15em; font-weight: 600; line-height: 1.4;
+  margin-top: 1.5em; margin-bottom: .4em;
+}
+.content h4 {
+  font-size: 1em; font-weight: 600;
+  margin-top: 1.2em; margin-bottom: .3em;
+}
+.content p { margin-bottom: 1em; }
+.content a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+.content a:hover { border-bottom-color: var(--accent); }
+.content strong { font-weight: 600; }
+.content ul, .content ol {
+  margin-bottom: 1em; padding-left: 1.5em;
+}
+.content li { margin-bottom: .35em; }
+.content li > ul, .content li > ol { margin-top: .35em; margin-bottom: 0; }
+
+/* ── Code ─────────────────────────────────────── */
+.content code {
+  font-family: var(--font-mono);
+  font-size: .88em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  padding: 2px 6px; border-radius: 4px;
+}
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin-bottom: 1.2em;
+  line-height: 1.55;
+}
+.content pre code {
+  background: none; border: none; padding: 0;
+  font-size: .85em;
+}
+
+/* ── Tables ───────────────────────────────────── */
+.content table {
+  width: 100%; border-collapse: collapse;
+  margin-bottom: 1.2em; font-size: .92em;
+}
+.content th {
+  text-align: left; font-weight: 600;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border);
+}
+.content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.content tr:hover td { background: var(--bg-secondary); }
+
+/* ── Blockquote ───────────────────────────────── */
+.content blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 20px;
+  margin-bottom: 1em;
+  background: var(--accent-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-secondary);
+}
+.content blockquote p:last-child { margin-bottom: 0; }
+
+/* ── Horizontal rule ──────────────────────────── */
+.content hr {
+  border: none; border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+/* ── Image placeholder ────────────────────────── */
+.content em:only-child {
+  display: block; text-align: center;
+  color: var(--text-muted); font-style: normal;
+  padding: 20px; margin-bottom: 1em;
+  background: var(--bg-secondary); border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+/* ── TOC (right side) ─────────────────────────── */
+.toc {
+  position: fixed; top: calc(var(--header-h) + 24px);
+  right: 24px; width: var(--toc-w);
+  max-height: calc(100vh - var(--header-h) - 48px);
+  overflow-y: auto; font-size: 12.5px;
+}
+.toc-title {
+  font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted);
+  margin-bottom: 12px; font-size: 11px;
+}
+.toc a {
+  display: block; color: var(--text-muted);
+  text-decoration: none; padding: 3px 0 3px 12px;
+  border-left: 2px solid var(--border);
+  transition: all .12s; line-height: 1.4;
+}
+.toc a:hover { color: var(--text); }
+.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+.toc a.toc-h3 { padding-left: 24px; font-size: 12px; }
+
+/* ── Footer nav ───────────────────────────────── */
+.page-nav {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 3em; padding-top: 2em;
+  border-top: 1px solid var(--border);
+}
+.page-nav a {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius); text-decoration: none;
+  transition: all .15s; max-width: 45%;
+}
+.page-nav a:hover { border-color: var(--accent); }
+.page-nav .nav-label {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted); font-weight: 600;
+}
+.page-nav .nav-title {
+  font-size: 14px; font-weight: 500; color: var(--accent);
+}
+.page-nav a.next { text-align: right; margin-left: auto; }
+
+/* ── Search ───────────────────────────────────── */
+.search-box {
+  position: relative; margin: 0 16px 16px;
+}
+.search-input {
+  width: 100%; padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text);
+  font-size: 13px; font-family: var(--font-sans);
+  outline: none; transition: border-color .15s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+.search-icon {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); color: var(--text-muted);
+  font-size: 13px; pointer-events: none;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 1200px) {
+  .toc { display: none; }
+}
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%;
+    transition: transform .25s ease;
+    z-index: 90;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .content-wrap { margin-left: 0; }
+  .content { padding: 24px 20px 60px; }
+  .menu-toggle { display: block; }
+  .header-nav a:not(.always) { display: none; }
+}
+
+/* ── Overlay for mobile sidebar ───────────────── */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.3); z-index: 89;
+}
+.sidebar-overlay.show { display: block; }
+
+/* ── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+<div class="header-inner">
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+  <a href="./index.html" class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
+    Orca 中文文档
+    <span class="badge">ZH</span>
+  </a>
+  <nav class="header-nav">
+    <a href="./index.html" class="always">首页</a>
+    <a href="#/start/what-is-orca">文档</a>
+    <a href="https://orca.dev/changelog">更新日志</a>
+    <a href="https://orca.dev/download">下载</a>
+    <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
+  </nav>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">🌓</button>
+</div>
+</header>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="搜索文档…" id="searchInput" oninput="filterSidebar(this.value)">
+  </div>
+  <div class="sidebar-group"><div class="sidebar-group-title">Start Here</div><div class="sidebar-group-items"><a href="./start/what-is-orca.html" class="sidebar-link">什么是 Orca？</a><a href="./start/install.html" class="sidebar-link">安装</a><a href="./start/first-session.html" class="sidebar-link">你的第一个 3 代理会话</a><a href="./start/migrate-from-conductor.html" class="sidebar-link">从 Conductor 迁移</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">The Orca Model</div><div class="sidebar-group-items"><a href="./model/worktrees.html" class="sidebar-link">Worktrees</a><a href="./model/multi-repo-projects.html" class="sidebar-link">多仓库项目与任务文件夹</a><a href="./model/orca-yaml.html" class="sidebar-link">orca.yaml 与 .worktreeinclude</a><a href="./model/secrets-and-environment.html" class="sidebar-link">环境变量与密钥</a><a href="./model/tabs-panes-splits.html" class="sidebar-link">标签页、面板与分屏布局</a><a href="./model/agents-sessions.html" class="sidebar-link">代理与会话</a><a href="./model/session-restore.html" class="sidebar-link">会话恢复</a><a href="./model/quick-open.html" class="sidebar-link">快速打开与跳转面板</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Working with Agents</div><div class="sidebar-group-items"><a href="./agents/supported.html" class="sidebar-link">支持的代理</a><a href="./agents/claude-code.html" class="sidebar-link">Claude Code in Orca</a><a href="./agents/glm-agent.html" class="sidebar-link">GLM-5.2 在 Orca ADE 中</a><a href="./agents/codex.html" class="sidebar-link">Codex in Orca</a><a href="./agents/cursor-cli.html" class="sidebar-link">Cursor CLI in Orca</a><a href="./agents/codex-hot-swap.html" class="sidebar-link">Codex 账户热切换</a><a href="./agents/antigravity.html" class="sidebar-link">Antigravity CLI 设置</a><a href="./agents/antigravity-accounts.html" class="sidebar-link">Antigravity 账户</a><a href="./agents/hermes.html" class="sidebar-link">Hermes Agent 设置</a><a href="./agents/native-chat.html" class="sidebar-link">聊天 UI（原生聊天）</a><a href="./agents/mcp-servers.html" class="sidebar-link">MCP 服务器</a><a href="./agents/session-history.html" class="sidebar-link">代理会话历史</a><a href="./agents/hibernation.html" class="sidebar-link">代理休眠</a><a href="./agents/usage-tracking.html" class="sidebar-link">用量与速率限制跟踪</a><a href="./agents/hooks-memory.html" class="sidebar-link">代理钩子与记忆</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Reviewing & Shipping Code</div><div class="sidebar-group-items"><a href="./review/diff-viewer.html" class="sidebar-link">Diff 查看器</a><a href="./review/annotate-ai-diff.html" class="sidebar-link">标注 AI Diff</a><a href="./review/attribution.html" class="sidebar-link">归因</a><a href="./review/commit-push.html" class="sidebar-link">从 Orca 提交与推送</a><a href="./review/github.html" class="sidebar-link">托管审查、Issue 与 Actions</a><a href="./review/linear.html" class="sidebar-link">Linear 事项抽屉</a><a href="./review/jira.html" class="sidebar-link">Jira 事项抽屉</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Editing in Orca</div><div class="sidebar-group-items"><a href="./editing/monaco.html" class="sidebar-link">Monaco 编辑器与自动保存</a><a href="./editing/markdown.html" class="sidebar-link">富文本 Markdown 编辑器</a><a href="./editing/viewers.html" class="sidebar-link">HTML、Mermaid、PDF 与图片查看器</a><a href="./editing/file-explorer.html" class="sidebar-link">文件浏览器与外部拖放</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Browser & Design Mode</div><div class="sidebar-group-items"><a href="./browser/overview.html" class="sidebar-link">按 Worktree 的浏览器</a><a href="./browser/design-mode.html" class="sidebar-link">设计模式</a><a href="./browser/profiles.html" class="sidebar-link">浏览器配置文件</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Bots</div><div class="sidebar-group-items"><a href="./bots.html" class="sidebar-link">Bots 快速入门</a><a href="./bots/use-cases.html" class="sidebar-link">Bot 用例</a><a href="./bots/connectors.html" class="sidebar-link">Bot 连接器</a><a href="./bots/import.html" class="sidebar-link">导入 Bot</a><a href="./bots/security.html" class="sidebar-link">Bot 安全</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Terminal</div><div class="sidebar-group-items"><a href="./terminal/terminal.html" class="sidebar-link">终端</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Remote & SSH</div><div class="sidebar-group-items"><a href="./remote/ways-to-run.html" class="sidebar-link">运行 Orca 的方式</a><a href="./remote/ssh.html" class="sidebar-link">SSH Worktrees</a><a href="./remote/servers.html" class="sidebar-link">远程 Orca 服务器</a><a href="./remote/wsl-hosts.html" class="sidebar-link">WSL 主机</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">CLI & Automation</div><div class="sidebar-group-items"><a href="./cli/overview.html" class="sidebar-link">Orca CLI 概述</a><a href="./cli/reference.html" class="sidebar-link">Orca CLI 参考</a><a href="./cli/orchestration.html" class="sidebar-link">编排</a><a href="./cli/automations.html" class="sidebar-link">定时自动化</a><a href="./cli/computer-use.html" class="sidebar-link">计算机控制</a><a href="./cli/worktree-checkpoints.html" class="sidebar-link">Worktree 检查点</a><a href="./cli/skills.html" class="sidebar-link">Orca 技能注册表与 MCP</a></div></div><div class="sidebar-group open"><div class="sidebar-group-title">Mobile</div><div class="sidebar-group-items"><a href="./mobile/companion.html" class="sidebar-link active">移动伴侣</a><a href="./mobile/android-apk.html" class="sidebar-link">Android APK 安装</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Notifications & Inbox</div><div class="sidebar-group-items"><a href="./notifications/inbox.html" class="sidebar-link">通知与收件箱</a><a href="./notifications/activity.html" class="sidebar-link">Agents feed</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Recipes</div><div class="sidebar-group-items"><a href="./recipes/parallel-agents.html" class="sidebar-link">三个代理竞赛同一任务</a><a href="./recipes/review-ai-diff.html" class="sidebar-link">逐行审查 AI Diff</a><a href="./recipes/jump-worktrees.html" class="sidebar-link">在 10 个 worktree 间跳转</a><a href="./recipes/design-mode-fix.html" class="sidebar-link">用设计模式修复 UI Bug</a><a href="./recipes/remote-worktrees.html" class="sidebar-link">通过 SSH 在远程机器上工作</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Settings Reference</div><div class="sidebar-group-items"><a href="./settings/reference.html" class="sidebar-link">设置参考</a><a href="./settings/managed-configuration.html" class="sidebar-link">托管配置（MDM）</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Privacy & Telemetry</div><div class="sidebar-group-items"><a href="./telemetry.html" class="sidebar-link">隐私与遥测</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Troubleshooting & FAQ</div><div class="sidebar-group-items"><a href="./troubleshooting/faq.html" class="sidebar-link">故障排除与常见问题</a><a href="./troubleshooting/github-errors.html" class="sidebar-link">GitHub 错误排查</a></div></div>
+</aside>
+
+<!-- Content -->
+<main class="content-wrap">
+<div class="content" id="content">
+<h1>Mobile companion</h1>
+<p>Source: <a href="https://orca.dev/docs/mobile">https://orca.dev/docs/mobile</a></p>
+<p>Orca 移动端伴侣是一个 iOS/Android 应用，与你的桌面 Orca（或 Remote Orca Server）配对，让你监控和控制运行中的代理——代理状态、聊天转录、近期终端 scrollback、终端输入、文件、source control 和代理账户。配对建立对选定主机的持久访问；已配对的桌面仍是真实来源。</p>
+<p><em>[图：Orca Mobile——从手机查看代理状态、scrollback 和快速回复。]</em></p>
+<blockquote>
+<p><strong>Beta：</strong> 移动端伴侣在 beta 中。iOS 从 <a href="https://apps.apple.com/us/app/orca-ide/id6766130217">App
+  Store</a> 安装，Android 从 <a href="https://play.google.com/store/apps/details?id=dev.orca.app">Google
+  Play</a> 安装。如果 Google Play 在你的设备上不可用，安装<a href="https://orca.dev/download/android">当前 APK</a>。</p>
+</blockquote>
+<p>如果你有旧版 Android 应用，单独安装新的 <code>dev.orca.app</code>；它无法就地更新到新包。</p>
+<h2 id="你可以在移动端做什么" id="files-and-projects" id="pairing" id="chat-ui" id="quick-commands" id="session-tabs" id="account-switcher" id="create-a-workspace" id="edit-a-paired-host" id="source-control-on-mobile" id="browser-links" id="browser-view-on-mobile" id="appearance-and-language" id="terminal-settings" id="troubleshooting">你可以在移动端做什么</h2>
+<ul>
+<li>使用 <strong>Agents</strong> 标签页查看已连接桌面间的代理、标记已读或从列表清除。活动状态来自每个桌面。</li>
+<li>查看每个 worktree、其代理和当前状态（working / done / waiting on input）。移动端在单一视图中列出你连接的每个主机（本地桌面和远程 Orca 服务器）的 worktrees，所以切换不需要换设备。SSH 主机上的工作区在其行徽章上显示该主机的健康状态——与桌面相同的措辞——所以掉线的机器一目了然。</li>
+<li>在工作区列表中查看桌面项目分组。</li>
+<li>从移动端浏览工作区的完整文件树——包括深层嵌套路径——以便你可以跳转到任何文件而无需等待桌面。视频和音乐文件在手机预览中播放。</li>
+<li>在 <strong>Chat UI</strong>（聊天式转录）或原始终端中打开支持的代理会话。在 Settings → Chat UI 下设置设备默认值，或长按会话标签页仅切换该标签页。</li>
+<li>加载近期终端 scrollback 以便阅读代理做了什么或问了什么。终端流结束后视图接受新快照而非保持过期。聊天式视图中的 Markdown 在消息包含时渲染 <strong>Mermaid</strong> 图表，原生聊天显示与桌面相同的内联视觉和 subagent 行。</li>
+<li>从移动端终端视图选择、复制和粘贴文本——长按选择，share-sheet 粘贴回回复中。</li>
+<li>使用终端附件行为手机键盘上不便的按键（包括 <code>Tab</code>、<code>Shift+Tab</code> 和 Shift、Ctrl、Alt 锁存）。你可以启用 Smart rail 用于代理操作，或切换到 <strong>Live</strong> 使每个键入字符直接到达活跃终端。</li>
+<li>当代理等待输入时发送简短回复（<code>continue</code>、<code>yes</code>、自由文本）、附加照片或文件，或点击麦克风听写回复。在 <strong>Live</strong> 模式中，听写文本插入活跃终端而不替你按 Return。在 Chat UI 中，附加的图片在你的消息上显示为缩略图并可以带或不带文字发送。</li>
+<li>在工作区中运行 <strong>Quick Commands</strong>——与桌面列表同步的保存终端命令或代理提示。</li>
+<li>打开会话侧边栏切换标签页、关闭完成的标签页，或到达 Source Control 和 Files；长按会话标签页获取批量关闭操作（<strong>Close Other Tabs</strong>、<strong>Close Tabs to the Left</strong>、<strong>Close Tabs to the Right</strong>）。未保存的 markdown 标签页和固定标签页被跳过。</li>
+<li>在 <strong>Web</strong> 或 <strong>Mobile</strong> 视图中打开浏览器会话以便从手机检查响应式页面。手机上打开的浏览器标签页在桌面最小化或屏保时继续加载。</li>
+<li>打开 worktree 或文件夹工作区的 Source Control 以审查更改的文件、stage 或 unstage，并从手机 commit。</li>
+<li>切换活跃代理账户并在外出时查看 usage / rate-limit 状态。当 Codex 获得 reset credits 时从账户界面使用一个。</li>
+<li>从移动端创建工作区（与桌面相同的 Smart source modes：Smart、GitHub、Linear、GitLab、Branch 和 Name）。有<strong>多个已连接桌面</strong>时，<strong>New Workspace</strong> 先询问哪个主机应创建它（一个已连接主机跳过选择器）。</li>
+<li>长按工作区并选择 <strong>Hand over</strong> 交给托管代理（可选附带目标）。Orca 打开与该代理的新聊天。</li>
+<li>从手机在工作区上启动代理；其标签页立即出现在桌面上，启动不会将桌面窗口移到该工作区。</li>
+<li>打开主机卡片的 <strong>⋯</strong> 菜单获取 <strong>Edit</strong>、<strong>Connect</strong>、<strong>Remove</strong> 和相关操作（长按仍作为快捷方式）。</li>
+<li>编辑已保存主机的显示名称或连接地址而无需重新配对（例如桌面在家庭 LAN 和 Tailscale 之间移动时）。</li>
+<li>通过滑动过渡在主机列表和打开的会话之间移动；<strong>Back</strong> 将页面的主机堆栈滑回你所在的位置。</li>
+<li>在 iPad 上，主机从单一侧边栏保持可达，聊天草稿在主机列表和会话之间移动时保留。</li>
+<li>当代理完成时获取推送通知（镜像<a href="#/notifications/inbox">桌面通知</a>）。应用还告诉你何时可以安装更新的移动端二进制文件并链接到该版本。</li>
+</ul>
+<p>移动端应用是拥有你会话的桌面或服务器的伴侣。某些操作需要匹配的移动端构建和更新的主机。</p>
+<h2>Files and projects</h2>
+<p>从会话侧边栏打开 <strong>Files</strong> 搜索工作区文件、预览它们，或编辑和保存文本文件。使用 Files 菜单在工作区根目录创建文件或文件夹。长按文件或文件夹获取重命名或删除等操作；文件也可以复制或共享，文件夹可以包含新文件或文件夹。主机上的删除是永久性的并请求确认。你也可以从手机上传文件到工作区文件夹中。</p>
+<p>在支持的已配对电脑上，打开 <strong>New workspace</strong> 并选择 <strong>Add project…</strong> 以打开现有文件夹、从 URL clone 仓库或创建 Git 仓库。多个符合条件的主机可用时选择电脑。普通文件夹作为无 worktrees 或 source control 的文件夹项目添加。参见 <a href="#/editing/file-explorer">File explorer</a> 了解桌面视图。</p>
+<h2>Pairing</h2>
+<ol>
+<li>在桌面上，从账户/状态菜单打开 Orca 的配对流程。Orca 显示配对代码。像密钥一样对待它，仅与你想要授权的设备共享。</li>
+<li>在移动端上，打开 Orca 伴侣应用并选择 <strong>Pair</strong>，然后粘贴代码。（你也可以从桌面直接跟随深度链接到移动端配对界面。）</li>
+<li>可用时优先使用 <strong>Orca Relay</strong> 配对——Relay 仅需要登录。本地网络地址选择器在 Relay 上是可选的（想要 LAN 快速路径时展开它）；LAN 配对仍需要地址。</li>
+<li>配对交换为该手机建立设备 token；在你选择的路径上保持桌面可达。更新的客户端和桌面中，代码在已配对设备保存其自身登录后停止工作；现有已配对设备不受影响。</li>
+</ol>
+<p>要从桌面 Settings 将手机与 <strong>Remote Orca Server</strong> 配对，在 Settings 主机选择器中选择服务器、打开 <strong>Settings → Mobile</strong>，并选择手机如何到达该服务器。<strong>Relay</strong> 通过蜂窝或任何 Wi-Fi 工作但需要服务器登录到 Orca；<strong>Local only</strong> 要求手机共享服务器的网络或 Tailscale 路径。在那里生成 QR code，然后在手机上使用 <strong>Pair</strong>。同一界面列出已配对手机并允许你撤销一个。</p>
+<p>关闭桌面应用丢弃直接/LAN 会话直到你重新打开它。Relay 支持的配对跟随桌面 Relay 连接——主机离线时重新打开桌面。</p>
+<p>配对后，手机从桌面的机器名命名主机并显示其操作系统。你可以在桌面 <a href="#/settings/reference">Settings → Remote Orca Servers</a> 中更改机器名；手机在重连时获取更改。</p>
+<p>当前桌面 UI 配对的移动端过期时间为 10 分钟，运行时客户端为一小时。已配对设备的授权持续到撤销为止（超过 offer 的过期时间）。无头 offers 和较旧版本可能有不同的生命周期；不要假设每个代码都是单次使用或自动过期。如果未使用的代码可能暴露了就重新生成它。</p>
+<h3 id="access-and-trust" id="revoke-a-phone-or-respond-to-a-lost-device" id="firewalls-and-orca-relay" id="common-issues">Access and trust</h3>
+<p>已配对手机可以读取工作区文件、发送终端输入，并在已配对主机和通过其可用的已连接远程运行时上控制代理。配对不是企业只读或每仓库沙箱。使用具有适合手机用户访问权限的主机账户，并用其 OS 锁和你组织的设备控制保护手机。</p>
+<p>已配对桌面可以独立于移动端商店更新提供移动 web UI 和 JavaScript。这些资源通过认证的配对连接传输并对照 manifest hashes 检查。桌面是手机信任边界的一部分；这些检查不为每个下载的 UI bundle 提供单独的发布者签名或商店审查。</p>
+<h3>Revoke a phone or respond to a lost device</h3>
+<ol>
+<li>在每个已配对桌面上，打开 Mobile 设置并从已配对设备列表中移除手机。确认操作成功；在手机上移除已保存主机不能替代主机端撤销。</li>
+<li>主机端撤销移除设备授权并关闭其在该主机上的活跃连接。Relay 凭据清理被持久排队并需要连接性到达服务。远程运行时在同步成功时接收更新的委托设备授权。如果主机离线或清理未完成，限制其网络访问直到撤销确认；没有跨离线主机的保证即时撤销。</li>
+<li>对于丢失的手机，使用你的设备管理工具锁定或擦除它并审查任何单独授予的主机或 provider 访问。撤销 Orca 访问不远程擦除已保存在手机上的文件、截图、剪贴板内容或其他数据。</li>
+<li>如果你怀疑配对代码被共享了，重新生成它并在配对替换手机之前审查受影响主机上的已配对设备。</li>
+</ol>
+<h2>Chat UI</h2>
+<p>对于支持的代理，移动端可以在 <strong>Chat UI</strong> 中打开会话而非原始终端——与桌面的 <a href="#/agents/native-chat">Chat UI</a> 相同理念：可读的转录、编辑器、权限/问题，和图片附件。</p>
+<ul>
+<li><strong>Device default</strong> — 首次启动时，移动端询问会话应如何在此手机上打开。之后在 <strong>Settings → Chat UI → Open sessions in Chat UI</strong> 下更改。默认是终端直到你选择 Chat UI。</li>
+<li><strong>Per-session</strong> — 长按会话标签页并选择 <strong>Switch to chat view</strong> 或 <strong>Switch to terminal view</strong>。该覆盖对该标签页保持而不改变设备默认值。</li>
+<li><strong>Composer</strong> — 输入回复、<code>@</code> 提及工作区文件或文件夹、使用共享目录中的代理感知 <code>/</code> slash commands（Claude vs Codex 集合，带描述）、附加照片或听写。附加的图片显示为可移除的缩略图并随发送一起到达（包括仅图片和多图附件）。</li>
+<li><strong>Model and session options</strong> — composer 显示当前模型和会话选项的药丸行。点击它选择模型或选项（包括直接 Codex 模型选择和活跃模型支持时的 provider 感知 <strong>Fast mode</strong>）而无需进入原始终端。</li>
+<li><strong>Desktop still owns the agent</strong> — Chat UI 是已配对桌面会话上的视图，而非单独的云代理。</li>
+</ul>
+<p>有匹配的移动端构建时，你可以编辑代理的自动化任务、管理其连接器、通过链接分享它，或从另一个应用导入代理。你也可以读取其灵魂、编辑其记忆、管理其 skills 和谁能问，并将历史会话交给另一个代理。参见 <a href="#/bots">Bots quickstart</a> 和 <a href="#/agents/session-history">Agent session history</a>。</p>
+<p>在代理的 Home 上，<strong>Needs you</strong> 收集工具审批和访问请求。打开请求审查并回复。在代理的设置中，<strong>Tools</strong> 让你添加、检查、登录或移除工具；某些登录要求你将浏览器回调地址粘贴回 Orca。</p>
+<p>当桌面不可达时，聊天发送在手机排队并在重连时按序发送。近期聊天消息在重新启动后手机重连时出现。聊天草稿、附件、未发送的消息、自动化任务草稿、tasks、新工作区草稿，以及 commit、PR 和 review 文本在应用重启后存活。Orca 还提供在应用被杀死后恢复未保存的文件和 Markdown 编辑。</p>
+<p>手机听写可以在 Android 设备和 iOS 26 或更新版本的 iPhone 上本地运行（电脑作为回退）。手机、桌面和已配对 web 客户端可以同时听写。浮动听写药丸让你在移动到应用中另一个屏幕时继续说话。更新移动端应用和桌面以使用这些功能。</p>
+<h2>Quick Commands</h2>
+<p>Quick Commands 使用与桌面相同的保存列表并双向同步。</p>
+<ul>
+<li><strong>Terminal Command</strong> — 在新标签页中粘贴或运行 shell 命令（可选不按 Enter 以便先编辑）。</li>
+<li><strong>Agent Prompt</strong> — 用保存的提示体打开选定的代理。</li>
+<li>从行的复制控件将命令体复制到剪贴板（体为空时禁用）。</li>
+<li>全局或当前项目范围限定命令。从 sheet 中添加、编辑和删除；桌面主机强制共享列表上限。</li>
+</ul>
+<p>如果已配对桌面太旧，启动器被禁用直到你更新桌面。</p>
+<h2>Session tabs</h2>
+<p>点击会话标题中的标签页计数打开侧边栏。它按是否需要你、正在工作或空闲分组标签页；点击标签页打开它。侧边栏还提供 <strong>Source Control</strong>、<strong>Files</strong>、<strong>Checks</strong> 和 <strong>New tab</strong>。</p>
+<p>点击当前标签页标题或长按侧边栏标签页获取其操作（包括 <strong>Close</strong>、<strong>Close Other Tabs</strong>、<strong>Close Tabs to the Left</strong> 和 <strong>Close Tabs to the Right</strong>）。批量关闭跳过脏的 markdown 标签页（移动端关闭时没有保存提示）和固定标签页。对于支持聊天的代理标签页，同一 sheet 可以在 Chat UI 和终端之间切换；对于 Pi 终端选择 <strong>Continue in chat</strong> 将对话带入聊天，或从 Pi 聊天选择 <strong>Continue in terminal</strong>。参见 <a href="#/agents/native-chat">Chat UI</a> 了解更多在视图之间移动对话。</p>
+<h2>Account switcher</h2>
+<p>移动端应用暴露与桌面状态栏相同的账户切换器（包括非活跃账户的内联 usage）。账户界面在 provider 报告其会话或每周窗口的 reset timestamps 时显示 reset 倒计时。在这里切换在已配对桌面上也切换。</p>
+<p>当活跃的 Codex 账户获得 <strong>rate-limit reset</strong> credits 时，账户界面显示可用数量（和下一个何时过期）以及 <strong>Use reset</strong> 操作。确认花费一个 credit 用于当前 Codex 目标（主机或 WSL distro）并刷新符合条件的 rate-limit 窗口。与桌面一样，你的电脑跟踪该尝试（所以不稳定连接后重试显示真实结果且永不花费第二个 credit）。结果包括成功、没有符合条件的可重置、没有 credit 剩余，或 reset 已应用。另参见 <a href="#/agents/usage-tracking">Usage &amp; rate-limit tracking</a>。</p>
+<h2>Create a workspace</h2>
+<p>从移动端主屏幕打开 <strong>Create Workspace</strong> / <strong>New Workspace</strong> 并选择 source mode。<strong>Smart</strong> 跨支持的任务 provider 和分支搜索；provider 特定模式将创建缩小到 GitHub、Linear、GitLab、分支或普通工作区名称。选择源后，使用 <strong>Advanced</strong> 进行命名和分支控制然后在已配对桌面上创建工作区。多个桌面连接时先选择主机（选择器显示每个端点以便相似名称保持可区分）。没有已连接桌面时操作保持禁用。</p>
+<p>要在文件夹支持的项目分组上创建文件夹工作区，在项目选择器中选择分组并输入工作区名称。在 Tasks 的 GitHub Projects 视图中，如果 item 的仓库不在 Orca 中，选择 <strong>Clone to</strong> 电脑或 <strong>Choose its folder…</strong> 添加它并继续创建工作区。这些选项需要支持的主机。</p>
+<h2>Edit a paired host</h2>
+<p>在主机列表上，点击主机卡片的 <strong>⋯</strong> 按钮（或长按卡片）并选择 <strong>Edit host</strong>。</p>
+<ul>
+<li><strong>Name</strong> — 仅在此手机上的显示名称。这覆盖桌面的机器名；清除它重新使用桌面名称。</li>
+<li><strong>Address</strong> — IP、<code>host:port</code> 或 <code>ws://</code> / <code>wss://</code>。缺失端口保持当前端口（或默认 <code>6768</code>）。地址编辑仅改变此手机连接的位置；<strong>不</strong>重新配对。当同一桌面通过不同路径可达时使用它（例如家庭 LAN vs Tailscale）。</li>
+</ul>
+<p>保存地址更改重连到新端点。配对 token 保持不变。</p>
+<p>在支持的电脑上，<strong>Edit computer</strong> 还提供 Orca 和代理命令行工具的更新。当 Orca 更新可用时选择 <strong>Update</strong> 下载它并审查重启将停止什么。电脑仅在你确认后重启。无法以此方式更新的主机显示手动更新说明。参见 <a href="#/install#updates">Install → Updates</a>。</p>
+<p><strong>Updates</strong> 区域还可以提供该电脑到达的服务器的更新。自更新的服务器打开更新 sheet；对于通过 SSH 管理的服务器，电脑执行更新。如果 SSH 管理的服务器上有终端在运行，在选择 <strong>Update anyway</strong> 前审查提示。</p>
+<h2>Source control on mobile</h2>
+<p>从 worktree 会话打开会话侧边栏并点击 <strong>Source Control</strong>。用它做小型后续工作：检查分支状态、检查更改的路径、stage 或 unstage 文件，并在 staged 集合就绪后 commit。浏览分支 commits 并在 diff 视图中打开其更改的文件。在 diffs 中跳转文件、折叠上下文，并在代码旁边读取或添加 pull-request review comments。你还可以解决冲突和完成合并。如果分支已有 GitHub pull request，从空 PR 状态使用 <strong>Link an existing PR</strong> 附加它而非创建新的。</p>
+<h2>Browser links</h2>
+<p>在手机 <strong>Settings → Browser → Open links</strong> 下为聊天和终端输出中的 web 链接选择 <strong>Ask each time</strong>、<strong>Orca browser on desktop</strong> 或 <strong>Phone browser</strong>。Ask each time 还提供 <strong>Copy link</strong>。如果桌面无法打开浏览器标签页，Orca 回退到手机浏览器。更新手机应用和桌面以使用共享设置。</p>
+<p>当手机控制桌面浏览器标签页时，在桌面横幅上选择 <strong>Take back all</strong> 归还控制。</p>
+<h2>Browser view on mobile</h2>
+<p>移动端浏览器面板有 <strong>Web / Mobile</strong> 切换。使用 <strong>Web</strong> 查看正常页面，使用 <strong>Mobile</strong> 要求已配对桌面浏览器提供手机大小的响应式 viewport。</p>
+<h2>Appearance and language</h2>
+<p>在移动端 <strong>Settings</strong> 中，在 Appearance 下选择 <strong>Light</strong>、<strong>Dark</strong> 或 <strong>System</strong>，在 Language 下选择显示语言。更新 Orca Mobile 和桌面或服务器以使用最新移动端设置。</p>
+<h2>Terminal settings</h2>
+<p>移动端终端有专门的 <strong>Terminal settings</strong> 界面（Settings → Terminal）：</p>
+<ul>
+<li><strong>Text size</strong> — WebView 在 fit-to-width 之上应用的 50%–200% 基线缩放。终端中的捏合缩放吸附到相同预设并持久化。该设置是每设备的且不改变桌面终端。</li>
+<li><strong>Autocomplete &amp; autocorrect</strong> — 默认关闭使 OS 永不重写命令栏中的命令、标志或路径。为手机风格输入开启它；实时键盘捕获输入在两种情况下仍流式传输原始按键。</li>
+</ul>
+<p>键盘以与原生屏幕相同的方式覆盖页面，页面报告其高度以便 composer 和活跃字段在你输入时保持可见。</p>
+<h2>Troubleshooting</h2>
+<h3>Firewalls and Orca Relay</h3>
+<p>对于 Orca Relay 和登录，从桌面和手机允许出站 TCP 端口 <code>443</code> 到这些主机：</p>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Purpose</th>
+<th>Protocol</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>login.onorca.dev</code></td>
+<td>Orca sign-in and Relay credentials</td>
+<td>HTTPS</td>
+</tr>
+<tr>
+<td><code>auth.onorca.dev</code></td>
+<td>Hosted sign-in pages</td>
+<td>HTTPS</td>
+</tr>
+<tr>
+<td><code>relay.onorca.dev</code></td>
+<td>Relay director, which assigns a regional cell</td>
+<td>HTTPS and secure WebSockets (WSS)</td>
+</tr>
+<tr>
+<td><code>*.relay.onorca.dev</code>, including <code>c1.relay.onorca.dev</code> and <code>c27.relay.onorca.dev</code></td>
+<td>Regional Relay cells</td>
+<td>HTTPS and secure WebSockets (WSS)</td>
+</tr>
+</tbody></table>
+<p>允许到 <code>relay.onorca.dev</code> 和 Relay cells 的 WebSocket upgrades 和长连接。Cell assignments 可能改变，所以允许 cell hostname pattern 以及 director。Relay 使用出站连接；不需要入站端口或路由器端口转发。</p>
+<p>对于直接 LAN 或 Tailscale 连接，改为允许已配对桌面的监听端口。默认是 <code>6768</code>，但使用其他端口的桌面需要允许该端口。<strong>Settings → Troubleshooting</strong> 在其防火墙建议中显示已配对端点的端口。</p>
+<h3>Common issues</h3>
+<ul>
+<li><strong>Stuck spinner on a worktree</strong> — 手机跟踪来自桌面代理进程的心跳。如果桌面说 idle 但手机显示 working，强制刷新 worktree 行同步状态。</li>
+<li><strong>Pairing fails</strong> — Relay 需要桌面登录；local-only 配对需要可达的 LAN 或 Tailscale 端点。Offer 过期时生成新代码并检查连接模式和主机地址。</li>
+<li><strong>Authentication failed / pairing invalid</strong> — 桌面不再接受此设备 token（例如桌面清除已配对设备后）。先尝试横幅上的 <strong>Retry</strong>（临时拒绝可以不重新配对恢复）。如果持续失败，从桌面使用 <strong>Re-pair</strong>，或 <strong>Remove</strong> 主机并重新配对。</li>
+<li><strong>Update Orca Mobile / Update Orca on your computer</strong> — 手机和桌面说版本化的移动协议。如果任一方太旧，移动端阻止该主机并指向 App Store（iOS）、<a href="https://github.com/stablyai/orca/releases">GitHub Releases</a>（Android APK 或桌面），然后回到主机。更新后刷新连接；如果消息仍在，移除主机并重新配对。</li>
+<li><strong>A chat tab says Update mobile</strong> — 会话在桌面 Chat UI 中启动且此手机的应用太旧无法显示它（标签页打开到空面板）。更新移动端应用，然后重连到主机使其看到新应用。如果应用已是最新但重连后标签页仍说 Update mobile，用你的移动端应用版本和桌面 Orca 版本报告它。</li>
+<li><strong>Quick Commands unavailable</strong> — 更新已配对桌面使其广告 quick-commands capability。</li>
+<li><strong>Can&#39;t reach desktop</strong> — 手机和桌面必须共享网络路径（LAN、Tailscale 或你使用的配对新路径）。关闭桌面应用丢弃连接；重新打开桌面手机自动重连。</li>
+</ul>
+<blockquote>
+<p><strong>Next steps：</strong> 将移动端通知与<a href="#/notifications/inbox">桌面通知</a>配对以便代理完成
+  提醒到达正确的设备。对于无头机器，使用 <a href="#/remote/servers">Remote Orca
+  Server</a> 移动配对。在桌面和移动端跟踪 provider usage：
+  <a href="#/agents/usage-tracking">Usage &amp; rate-limit tracking</a>。</p>
+</blockquote>
+
+<div class="page-nav"><a href="./cli/skills.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">Orca 技能注册表与 MCP</span></a><a href="./mobile/android-apk.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">Android APK 安装</span></a></div>
+</div>
+</main>
+</div>
+
+<!-- TOC -->
+<nav class="toc" id="toc"><div class="toc-title">On this page</div><a href="#你可以在移动端做什么">你可以在移动端做什么</a><a href="#files-and-projects">Files and projects</a><a href="#pairing">Pairing</a><a href="#access-and-trust" class="toc-h3">Access and trust</a><a href="#revoke-a-phone-or-respond-to-a-lost-device" class="toc-h3">Revoke a phone or respond to a lost device</a><a href="#chat-ui">Chat UI</a><a href="#quick-commands">Quick Commands</a><a href="#session-tabs">Session tabs</a><a href="#account-switcher">Account switcher</a><a href="#create-a-workspace">Create a workspace</a><a href="#edit-a-paired-host">Edit a paired host</a><a href="#source-control-on-mobile">Source control on mobile</a><a href="#browser-links">Browser links</a><a href="#browser-view-on-mobile">Browser view on mobile</a><a href="#appearance-and-language">Appearance and language</a><a href="#terminal-settings">Terminal settings</a><a href="#troubleshooting">Troubleshooting</a><a href="#firewalls-and-orca-relay" class="toc-h3">Firewalls and Orca Relay</a><a href="#common-issues" class="toc-h3">Common issues</a></nav>
+
+<script>
+// ── Theme toggle ────────────────────────────────
+function toggleTheme() {
+  const b = document.body;
+  const next = b.dataset.theme === 'dark' ? '' : 'dark';
+  if (next) b.dataset.theme = 'dark'; else delete b.dataset.theme;
+  localStorage.setItem('orca-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('orca-theme');
+  if (saved) document.body.dataset.theme = saved;
+  else if (matchMedia('(prefers-color-scheme:dark)').matches) document.body.dataset.theme = 'dark';
+})();
+
+// ── Sidebar toggle ──────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+// ── Sidebar group collapse ──────────────────────
+document.querySelectorAll('.sidebar-group-title').forEach(el => {
+  el.addEventListener('click', () => el.parentElement.classList.toggle('open'));
+});
+
+// Auto-open group containing active link
+(function() {
+  const active = document.querySelector('.sidebar-link.active');
+  if (active) {
+    const group = active.closest('.sidebar-group');
+    if (group) group.classList.add('open');
+  }
+})();
+
+// ── Search filter ───────────────────────────────
+function filterSidebar(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.sidebar-group').forEach(g => {
+    let any = false;
+    g.querySelectorAll('.sidebar-link').forEach(a => {
+      const match = !q || a.textContent.toLowerCase().includes(q);
+      a.style.display = match ? '' : 'none';
+      if (match) any = true;
+    });
+    g.style.display = any ? '' : 'none';
+    if (q && any) g.classList.add('open');
+  });
+}
+
+// ── TOC active tracking ─────────────────────────
+(function() {
+  const tocLinks = document.querySelectorAll('.toc a');
+  if (!tocLinks.length) return;
+  const headings = [];
+  tocLinks.forEach(a => {
+    const id = a.getAttribute('href')?.slice(1);
+    if (id) { const el = document.getElementById(id); if (el) headings.push({ el, a }); }
+  });
+  if (!headings.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const h = headings.find(h => h.el === e.target);
+      if (h) h.a.classList.toggle('active', e.isIntersecting);
+    });
+  }, { rootMargin: '-80px 0px -80% 0px' });
+  headings.forEach(h => obs.observe(h.el));
+})();
+
+// ── Keyboard shortcut for search ────────────────
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+</script>
+</body>
+</html>

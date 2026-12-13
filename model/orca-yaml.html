@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>orca.yaml 与 .worktreeinclude — Orca 中文文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-sidebar: #f6f8fa;
+  --text: #1a1a2e;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --border: #e1e4e8;
+  --accent: #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-bg: #f0edff;
+  --code-bg: #f4f4f8;
+  --code-border: #e0e0e8;
+  --sidebar-w: 280px;
+  --toc-w: 220px;
+  --header-h: 56px;
+  --content-max: 780px;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06);
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-sidebar: #0d1117;
+  --text: #e6edf3;
+  --text-secondary: #b0b8c4;
+  --text-muted: #6e7681;
+  --border: #21262d;
+  --accent: #a78bfa;
+  --accent-light: #7c3aed;
+  --accent-bg: #1a1528;
+  --code-bg: #161b22;
+  --code-border: #21262d;
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ───────────────────────────────────── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.85);
+}
+[data-theme="dark"] .site-header {
+  background: rgba(13,17,23,.85);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; max-width: 1400px; margin: 0 auto;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text);
+  font-weight: 700; font-size: 17px;
+  white-space: nowrap;
+}
+.logo svg { width: 28px; height: 28px; }
+.logo .badge {
+  font-size: 11px; font-weight: 500;
+  background: var(--accent-bg); color: var(--accent);
+  padding: 2px 8px; border-radius: 12px;
+}
+.header-nav {
+  display: flex; align-items: center; gap: 4px;
+  margin-left: auto;
+}
+.header-nav a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13.5px; font-weight: 500; padding: 6px 12px;
+  border-radius: 6px; transition: all .15s;
+}
+.header-nav a:hover { color: var(--text); background: var(--bg-secondary); }
+.header-nav a.active { color: var(--accent); }
+.theme-toggle {
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; cursor: pointer;
+  color: var(--text-secondary); font-size: 14px;
+  display: flex; align-items: center;
+  transition: all .15s;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.menu-toggle {
+  display: none; background: none; border: none;
+  cursor: pointer; color: var(--text); font-size: 20px;
+  padding: 4px 8px;
+}
+
+/* ── Layout ───────────────────────────────────── */
+.layout {
+  display: flex;
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* ── Sidebar ──────────────────────────────────── */
+.sidebar {
+  position: fixed; top: var(--header-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  overflow-y: auto; overflow-x: hidden;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-group { margin-bottom: 4px; }
+.sidebar-group-title {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px; cursor: pointer; user-select: none;
+  font-size: 12.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted);
+  transition: color .15s;
+}
+.sidebar-group-title:hover { color: var(--text); }
+.sidebar-group-title::after {
+  content: '›'; font-size: 14px; transition: transform .2s;
+  display: inline-block;
+}
+.sidebar-group.open .sidebar-group-title::after { transform: rotate(90deg); }
+.sidebar-group-items { display: none; }
+.sidebar-group.open .sidebar-group-items { display: block; }
+
+.sidebar-link {
+  display: block; padding: 5px 20px 5px 28px;
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13.5px; line-height: 1.5;
+  border-left: 2px solid transparent;
+  transition: all .12s;
+}
+.sidebar-link:hover {
+  color: var(--text); background: var(--bg);
+  border-left-color: var(--border);
+}
+.sidebar-link.active {
+  color: var(--accent); font-weight: 500;
+  border-left-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* ── Content ──────────────────────────────────── */
+.content-wrap {
+  margin-left: var(--sidebar-w);
+  flex: 1; display: flex; justify-content: center;
+  min-width: 0;
+}
+.content {
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 40px 48px 80px;
+}
+
+/* ── Typography ───────────────────────────────── */
+.content h1 {
+  font-size: 2em; font-weight: 700; line-height: 1.3;
+  margin-bottom: .6em; letter-spacing: -.02em;
+}
+.content h2 {
+  font-size: 1.45em; font-weight: 600; line-height: 1.35;
+  margin-top: 2em; margin-bottom: .5em;
+  padding-bottom: .3em; border-bottom: 1px solid var(--border);
+  letter-spacing: -.01em;
+}
+.content h3 {
+  font-size: 1.15em; font-weight: 600; line-height: 1.4;
+  margin-top: 1.5em; margin-bottom: .4em;
+}
+.content h4 {
+  font-size: 1em; font-weight: 600;
+  margin-top: 1.2em; margin-bottom: .3em;
+}
+.content p { margin-bottom: 1em; }
+.content a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+.content a:hover { border-bottom-color: var(--accent); }
+.content strong { font-weight: 600; }
+.content ul, .content ol {
+  margin-bottom: 1em; padding-left: 1.5em;
+}
+.content li { margin-bottom: .35em; }
+.content li > ul, .content li > ol { margin-top: .35em; margin-bottom: 0; }
+
+/* ── Code ─────────────────────────────────────── */
+.content code {
+  font-family: var(--font-mono);
+  font-size: .88em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  padding: 2px 6px; border-radius: 4px;
+}
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin-bottom: 1.2em;
+  line-height: 1.55;
+}
+.content pre code {
+  background: none; border: none; padding: 0;
+  font-size: .85em;
+}
+
+/* ── Tables ───────────────────────────────────── */
+.content table {
+  width: 100%; border-collapse: collapse;
+  margin-bottom: 1.2em; font-size: .92em;
+}
+.content th {
+  text-align: left; font-weight: 600;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border);
+}
+.content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.content tr:hover td { background: var(--bg-secondary); }
+
+/* ── Blockquote ───────────────────────────────── */
+.content blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 20px;
+  margin-bottom: 1em;
+  background: var(--accent-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-secondary);
+}
+.content blockquote p:last-child { margin-bottom: 0; }
+
+/* ── Horizontal rule ──────────────────────────── */
+.content hr {
+  border: none; border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+/* ── Image placeholder ────────────────────────── */
+.content em:only-child {
+  display: block; text-align: center;
+  color: var(--text-muted); font-style: normal;
+  padding: 20px; margin-bottom: 1em;
+  background: var(--bg-secondary); border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+/* ── TOC (right side) ─────────────────────────── */
+.toc {
+  position: fixed; top: calc(var(--header-h) + 24px);
+  right: 24px; width: var(--toc-w);
+  max-height: calc(100vh - var(--header-h) - 48px);
+  overflow-y: auto; font-size: 12.5px;
+}
+.toc-title {
+  font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted);
+  margin-bottom: 12px; font-size: 11px;
+}
+.toc a {
+  display: block; color: var(--text-muted);
+  text-decoration: none; padding: 3px 0 3px 12px;
+  border-left: 2px solid var(--border);
+  transition: all .12s; line-height: 1.4;
+}
+.toc a:hover { color: var(--text); }
+.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+.toc a.toc-h3 { padding-left: 24px; font-size: 12px; }
+
+/* ── Footer nav ───────────────────────────────── */
+.page-nav {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 3em; padding-top: 2em;
+  border-top: 1px solid var(--border);
+}
+.page-nav a {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius); text-decoration: none;
+  transition: all .15s; max-width: 45%;
+}
+.page-nav a:hover { border-color: var(--accent); }
+.page-nav .nav-label {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted); font-weight: 600;
+}
+.page-nav .nav-title {
+  font-size: 14px; font-weight: 500; color: var(--accent);
+}
+.page-nav a.next { text-align: right; margin-left: auto; }
+
+/* ── Search ───────────────────────────────────── */
+.search-box {
+  position: relative; margin: 0 16px 16px;
+}
+.search-input {
+  width: 100%; padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text);
+  font-size: 13px; font-family: var(--font-sans);
+  outline: none; transition: border-color .15s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+.search-icon {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); color: var(--text-muted);
+  font-size: 13px; pointer-events: none;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 1200px) {
+  .toc { display: none; }
+}
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%;
+    transition: transform .25s ease;
+    z-index: 90;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .content-wrap { margin-left: 0; }
+  .content { padding: 24px 20px 60px; }
+  .menu-toggle { display: block; }
+  .header-nav a:not(.always) { display: none; }
+}
+
+/* ── Overlay for mobile sidebar ───────────────── */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.3); z-index: 89;
+}
+.sidebar-overlay.show { display: block; }
+
+/* ── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+<div class="header-inner">
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+  <a href="./index.html" class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
+    Orca 中文文档
+    <span class="badge">ZH</span>
+  </a>
+  <nav class="header-nav">
+    <a href="./index.html" class="always">首页</a>
+    <a href="#/start/what-is-orca">文档</a>
+    <a href="https://orca.dev/changelog">更新日志</a>
+    <a href="https://orca.dev/download">下载</a>
+    <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
+  </nav>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">🌓</button>
+</div>
+</header>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="搜索文档…" id="searchInput" oninput="filterSidebar(this.value)">
+  </div>
+  <div class="sidebar-group"><div class="sidebar-group-title">Start Here</div><div class="sidebar-group-items"><a href="./start/what-is-orca.html" class="sidebar-link">什么是 Orca？</a><a href="./start/install.html" class="sidebar-link">安装</a><a href="./start/first-session.html" class="sidebar-link">你的第一个 3 代理会话</a><a href="./start/migrate-from-conductor.html" class="sidebar-link">从 Conductor 迁移</a></div></div><div class="sidebar-group open"><div class="sidebar-group-title">The Orca Model</div><div class="sidebar-group-items"><a href="./model/worktrees.html" class="sidebar-link">Worktrees</a><a href="./model/multi-repo-projects.html" class="sidebar-link">多仓库项目与任务文件夹</a><a href="./model/orca-yaml.html" class="sidebar-link active">orca.yaml 与 .worktreeinclude</a><a href="./model/secrets-and-environment.html" class="sidebar-link">环境变量与密钥</a><a href="./model/tabs-panes-splits.html" class="sidebar-link">标签页、面板与分屏布局</a><a href="./model/agents-sessions.html" class="sidebar-link">代理与会话</a><a href="./model/session-restore.html" class="sidebar-link">会话恢复</a><a href="./model/quick-open.html" class="sidebar-link">快速打开与跳转面板</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Working with Agents</div><div class="sidebar-group-items"><a href="./agents/supported.html" class="sidebar-link">支持的代理</a><a href="./agents/claude-code.html" class="sidebar-link">Claude Code in Orca</a><a href="./agents/glm-agent.html" class="sidebar-link">GLM-5.2 在 Orca ADE 中</a><a href="./agents/codex.html" class="sidebar-link">Codex in Orca</a><a href="./agents/cursor-cli.html" class="sidebar-link">Cursor CLI in Orca</a><a href="./agents/codex-hot-swap.html" class="sidebar-link">Codex 账户热切换</a><a href="./agents/antigravity.html" class="sidebar-link">Antigravity CLI 设置</a><a href="./agents/antigravity-accounts.html" class="sidebar-link">Antigravity 账户</a><a href="./agents/hermes.html" class="sidebar-link">Hermes Agent 设置</a><a href="./agents/native-chat.html" class="sidebar-link">聊天 UI（原生聊天）</a><a href="./agents/mcp-servers.html" class="sidebar-link">MCP 服务器</a><a href="./agents/session-history.html" class="sidebar-link">代理会话历史</a><a href="./agents/hibernation.html" class="sidebar-link">代理休眠</a><a href="./agents/usage-tracking.html" class="sidebar-link">用量与速率限制跟踪</a><a href="./agents/hooks-memory.html" class="sidebar-link">代理钩子与记忆</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Reviewing & Shipping Code</div><div class="sidebar-group-items"><a href="./review/diff-viewer.html" class="sidebar-link">Diff 查看器</a><a href="./review/annotate-ai-diff.html" class="sidebar-link">标注 AI Diff</a><a href="./review/attribution.html" class="sidebar-link">归因</a><a href="./review/commit-push.html" class="sidebar-link">从 Orca 提交与推送</a><a href="./review/github.html" class="sidebar-link">托管审查、Issue 与 Actions</a><a href="./review/linear.html" class="sidebar-link">Linear 事项抽屉</a><a href="./review/jira.html" class="sidebar-link">Jira 事项抽屉</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Editing in Orca</div><div class="sidebar-group-items"><a href="./editing/monaco.html" class="sidebar-link">Monaco 编辑器与自动保存</a><a href="./editing/markdown.html" class="sidebar-link">富文本 Markdown 编辑器</a><a href="./editing/viewers.html" class="sidebar-link">HTML、Mermaid、PDF 与图片查看器</a><a href="./editing/file-explorer.html" class="sidebar-link">文件浏览器与外部拖放</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Browser & Design Mode</div><div class="sidebar-group-items"><a href="./browser/overview.html" class="sidebar-link">按 Worktree 的浏览器</a><a href="./browser/design-mode.html" class="sidebar-link">设计模式</a><a href="./browser/profiles.html" class="sidebar-link">浏览器配置文件</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Bots</div><div class="sidebar-group-items"><a href="./bots.html" class="sidebar-link">Bots 快速入门</a><a href="./bots/use-cases.html" class="sidebar-link">Bot 用例</a><a href="./bots/connectors.html" class="sidebar-link">Bot 连接器</a><a href="./bots/import.html" class="sidebar-link">导入 Bot</a><a href="./bots/security.html" class="sidebar-link">Bot 安全</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Terminal</div><div class="sidebar-group-items"><a href="./terminal/terminal.html" class="sidebar-link">终端</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Remote & SSH</div><div class="sidebar-group-items"><a href="./remote/ways-to-run.html" class="sidebar-link">运行 Orca 的方式</a><a href="./remote/ssh.html" class="sidebar-link">SSH Worktrees</a><a href="./remote/servers.html" class="sidebar-link">远程 Orca 服务器</a><a href="./remote/wsl-hosts.html" class="sidebar-link">WSL 主机</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">CLI & Automation</div><div class="sidebar-group-items"><a href="./cli/overview.html" class="sidebar-link">Orca CLI 概述</a><a href="./cli/reference.html" class="sidebar-link">Orca CLI 参考</a><a href="./cli/orchestration.html" class="sidebar-link">编排</a><a href="./cli/automations.html" class="sidebar-link">定时自动化</a><a href="./cli/computer-use.html" class="sidebar-link">计算机控制</a><a href="./cli/worktree-checkpoints.html" class="sidebar-link">Worktree 检查点</a><a href="./cli/skills.html" class="sidebar-link">Orca 技能注册表与 MCP</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Mobile</div><div class="sidebar-group-items"><a href="./mobile/companion.html" class="sidebar-link">移动伴侣</a><a href="./mobile/android-apk.html" class="sidebar-link">Android APK 安装</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Notifications & Inbox</div><div class="sidebar-group-items"><a href="./notifications/inbox.html" class="sidebar-link">通知与收件箱</a><a href="./notifications/activity.html" class="sidebar-link">Agents feed</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Recipes</div><div class="sidebar-group-items"><a href="./recipes/parallel-agents.html" class="sidebar-link">三个代理竞赛同一任务</a><a href="./recipes/review-ai-diff.html" class="sidebar-link">逐行审查 AI Diff</a><a href="./recipes/jump-worktrees.html" class="sidebar-link">在 10 个 worktree 间跳转</a><a href="./recipes/design-mode-fix.html" class="sidebar-link">用设计模式修复 UI Bug</a><a href="./recipes/remote-worktrees.html" class="sidebar-link">通过 SSH 在远程机器上工作</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Settings Reference</div><div class="sidebar-group-items"><a href="./settings/reference.html" class="sidebar-link">设置参考</a><a href="./settings/managed-configuration.html" class="sidebar-link">托管配置（MDM）</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Privacy & Telemetry</div><div class="sidebar-group-items"><a href="./telemetry.html" class="sidebar-link">隐私与遥测</a></div></div><div class="sidebar-group"><div class="sidebar-group-title">Troubleshooting & FAQ</div><div class="sidebar-group-items"><a href="./troubleshooting/faq.html" class="sidebar-link">故障排除与常见问题</a><a href="./troubleshooting/github-errors.html" class="sidebar-link">GitHub 错误排查</a></div></div>
+</aside>
+
+<!-- Content -->
+<main class="content-wrap">
+<div class="content" id="content">
+<h1>orca.yaml 与 .worktreeinclude</h1>
+<p>Source: <a href="https://orca.dev/docs/model/orca-yaml">https://orca.dev/docs/model/orca-yaml</a></p>
+<p>将 <code>orca.yaml</code> 和 <code>.worktreeinclude</code> 放在仓库根目录。<code>orca.yaml</code> 提供项目默认值；<code>.worktreeinclude</code> 列出要带入新 worktrees 的忽略文件。提交这些配置文件，让其他用户使用相同的规则。密钥保留在它们引用的被忽略文件中。</p>
+<p>本参考涵盖<strong>本地 Git worktrees</strong>。<a href="#/model/worktrees#multi-repo-project-groups--folder-workspaces">Folder workspaces</a> 不创建 Git checkout 也不运行这些复制/共享步骤。其他执行目标参见 <a href="#/remote/ways-to-run">Ways to run Orca</a>。</p>
+<h2 id="示例" id="接受的键和默认值" id="哪个-checkout-提供配置" id="setuparchive-和命令选择" id="共享与复制被忽略的路径" id="配置似乎没有效果时">示例</h2>
+<p>对于使用 pnpm 的项目，这在 setup 期间安装依赖并打开一个代理标签页和一个 Git status 标签页：</p>
+<pre><code class="language-yaml">scripts:
+  setup: |
+    pnpm install
+  archive: |
+    echo Workspace archived
+setupAgentStartupPolicy: wait-for-setup
+defaultTabs:
+  - title: Agent
+  - title: Git status
+    command: git status --short
+worktree:
+  sharedDirectories:
+    - .cache
+</code></pre>
+<p><code>.cache</code> 目录必须已存在于主 checkout 中并被 gitignore。第一个标签页故意没有命令：当桌面创建组合器启动代理时，其启动优先于第一个标签页配置的命令。</p>
+<h2>接受的键和默认值</h2>
+<p>所有键都是可选的。Script、title、command 和 path 值必须是字符串；Orca 修剪它们并丢弃空值或超大值。无效字段被跳过而有效的兄弟字段仍然生效。未知键不配置额外行为。</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>接受的值</th>
+<th>省略时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>scripts.setup</code></td>
+<td>非空脚本字符串，包括 YAML block scalar（<code>|</code>）。setup 启用时在新 worktree 中运行。</td>
+<td>无项目 setup 脚本。</td>
+</tr>
+<tr>
+<td><code>scripts.archive</code></td>
+<td>非空脚本字符串。钩子启用时在 archive/移除前在 worktree 中运行。</td>
+<td>无项目 archive 脚本。</td>
+</tr>
+<tr>
+<td><code>setupAgentStartupPolicy</code></td>
+<td>恰好为 <code>start-immediately</code> 或 <code>wait-for-setup</code>。</td>
+<td><code>start-immediately</code>；本地 <strong>wait</strong> 设置仍优先。</td>
+</tr>
+<tr>
+<td><code>issueCommand</code></td>
+<td>创建组合器中链接的 GitHub/GitLab 项的非空命令模板。</td>
+<td>无项目模板；组合器仍可提供其内置代理 prompt。</td>
+</tr>
+<tr>
+<td><code>defaultTabs</code></td>
+<td>带有可选 <code>title</code>、<code>command</code> 和 <code>color</code> 的映射列表。每个条目至少需要一个有效字段。<code>color</code> 接受 <code>#RGB</code> 或 <code>#RRGGBB</code>。</td>
+<td>正常的初始终端行为。</td>
+</tr>
+<tr>
+<td><code>worktree.sharedDirectories</code></td>
+<td>仓库相对目录路径列表。仅共享已存在且被 gitignore 的目录。</td>
+<td>仅用户的 Settings 共享路径生效。</td>
+</tr>
+<tr>
+<td><code>environmentRecipes</code></td>
+<td>按工作区的环境 recipes 列表。参见 <a href="#/remote/ways-to-run#4-cloud-vms-per-workspace-environments">Cloud VMs</a> 和 <code>orca-per-workspace-env</code> 技能了解 recipe 字段和生命周期命令。</td>
+<td>无项目 recipes。</td>
+</tr>
+</tbody></table>
+<p><code>scripts</code> 和 <code>worktree</code> 必须是映射；<code>defaultTabs</code>、<code>environmentRecipes</code> 和 <code>sharedDirectories</code> 必须是列表。<code>setupRunPolicy</code> 和 <code>commandSourcePolicy</code> 是 <strong>Settings 值</strong>，不是接受的 <code>orca.yaml</code> 键。</p>
+<h3 id="解析失败和限制" id="终端默认值和-issue-命令" id="worktreeinclude-格式和复制预算">解析失败和限制</h3>
+<p><strong>无效 YAML 或任何位置的重复映射键会拒绝整个文件。</strong> Orca 不保留最后一个重复值。非映射根、过度 alias 展开或超大文件也不产生配置。接受重复键的 YAML 检查器不能证明 Orca 会接受该文件。</p>
+<table>
+<thead>
+<tr>
+<th>限制</th>
+<th>超出时的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>整个文件：256 KiB（262,144 UTF-8 字节）<strong>且</strong> 262,144 UTF-16 代码单元</td>
+<td>整个文件被拒绝。</td>
+</tr>
+<tr>
+<td>每个字符串字段：64 KiB（65,536 UTF-8 字节）<strong>且</strong> 65,536 UTF-16 代码单元，修剪前测量</td>
+<td>字段被丢弃。</td>
+</tr>
+<tr>
+<td><code>defaultTabs</code>：256 个输入条目</td>
+<td>整个标签页列表被丢弃。</td>
+</tr>
+<tr>
+<td><code>environmentRecipes</code>：256 个输入条目</td>
+<td>整个 recipe 列表被丢弃，附带 recipe 诊断。</td>
+</tr>
+<tr>
+<td><code>worktree.sharedDirectories</code>：前 100 个输入条目</td>
+<td>后续条目被忽略，即使前面的条目无效或重复。</td>
+</tr>
+<tr>
+<td>YAML alias 展开：解析器 <code>maxAliasCount</code> 为 100</td>
+<td>如果解析器的展开预算超出则整个文件被拒绝；这不是 alias token 的简单计数。</td>
+</tr>
+</tbody></table>
+<h2>哪个 checkout 提供配置？</h2>
+<p><strong>主 checkout</strong> 是在 Orca 中注册的仓库文件夹。它可能与新 worktree 在不同的分支上。</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>读取自</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Setup 脚本、setup 启动策略和 <code>defaultTabs</code></td>
+<td><strong>新 worktree 的</strong> <code>orca.yaml</code>。</td>
+</tr>
+<tr>
+<td>共享目录规则及其源目录</td>
+<td><strong>主 checkout 的</strong> <code>orca.yaml</code> 和文件系统。</td>
+</tr>
+<tr>
+<td>复制规则及其源文件</td>
+<td><strong>主 checkout 的</strong> <code>.worktreeinclude</code> 和文件系统。</td>
+</tr>
+<tr>
+<td>Archive 脚本</td>
+<td><strong>主 checkout 的</strong> <code>orca.yaml</code>，以 worktree 作为工作目录执行。</td>
+</tr>
+<tr>
+<td>Issue 命令</td>
+<td><strong>主 checkout 的</strong> <code>.orca/issue-command</code>，然后是其 <code>orca.yaml</code>。</td>
+</tr>
+</tbody></table>
+<p>更改功能分支的 <code>.worktreeinclude</code> 或共享目录列表不会更新主 checkout。创建另一个 worktree 前，确保主 checkout 有所需的规则和被忽略的源路径。Setup 和标签页默认值则跟随新 worktree 中 checkout 的版本。这些默认值在创建期间应用；它们不同步已有的标签页或文件。</p>
+<h2>Setup、archive 和命令选择</h2>
+<p>在 <strong>Settings → Repository</strong> 中，setup 可以自动运行、每次询问或默认跳过。新仓库默认为运行 setup。<a href="#/cli/reference#worktrees">CLI</a> 接受 <code>--setup run|skip|inherit</code>；<code>inherit</code> 跟随该 Settings 策略。有效文件不会绕过 Orca 的命令审批。</p>
+<p><strong>Command source &amp; orca.yaml</strong> 控制 setup 和 archive 脚本：</p>
+<table>
+<thead>
+<tr>
+<th>Settings 选择</th>
+<th>使用的脚本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>orca.yaml only</strong>（<code>shared-only</code>）</td>
+<td>仅 YAML 钩子；本地钩子被忽略。</td>
+</tr>
+<tr>
+<td><strong>Local only</strong>（<code>local-only</code>）</td>
+<td>仅本地钩子；YAML 钩子被忽略。</td>
+</tr>
+<tr>
+<td><strong>Run both</strong>（<code>run-both</code>）</td>
+<td>先 YAML 后本地，合并为一个脚本。</td>
+</tr>
+</tbody></table>
+<p>没有保存源选择时，非空本地钩子为该钩子选择 <strong>Local only</strong>；否则 Orca 使用 <strong>orca.yaml only</strong>。共享目录与此命令源选择无关。</p>
+<p>Setup 在 <strong>Setup</strong> 终端中运行。在 macOS/Linux 上，Orca 写入带 <code>set -e</code> 的 Bash runner；前导 <code>#!</code> 行上的受支持 shell 选项会被重放。在原生 Windows 上，runner 使用 <code>.cmd</code> 语法。<code>if</code>、<code>for</code>、<code>( )</code> 块、<code>rem</code>、<code>::</code>、标签和 <code>^</code> 续行按原样运行，Orca 在每个命令前放 <code>call</code>，使 npm 和 pnpm 的 <code>.cmd</code> shims 返回脚本。Setup 在任何失败行之后停止，包括块内的行；单行 <code>for</code> 在其最后一次迭代后检查。<code>exit /b N</code> 设置 setup 退出码。前导 POSIX-shell <code>#!</code> 行仅在 Git Bash 已配置且可用时选择 Bash；否则 <code>.cmd</code> runner 在运行任何命令前拒绝脚本。选择 PowerShell 作为终端不会将 setup 脚本变为 PowerShell 代码。</p>
+<p>Setup runner 接收：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ORCA_ROOT_PATH</code></td>
+<td>主 checkout 路径。</td>
+</tr>
+<tr>
+<td><code>ORCA_WORKTREE_PATH</code></td>
+<td>新 worktree 路径。</td>
+</tr>
+<tr>
+<td><code>ORCA_WORKSPACE_NAME</code></td>
+<td>Worktree 目录 basename，而非重命名的显示标题。</td>
+</tr>
+<tr>
+<td><code>CONDUCTOR_ROOT_PATH</code>、<code>GHOSTX_ROOT_PATH</code></td>
+<td><code>ORCA_ROOT_PATH</code> 的兼容性别名。</td>
+</tr>
+</tbody></table>
+<p>路径和 shell 语法因平台而异。在 Bash 中使用 <code>$ORCA_WORKTREE_PATH</code>，在 <code>.cmd</code> 脚本中使用 <code>%ORCA_WORKTREE_PATH%</code>。<code>wait-for-setup</code> 等待 setup 成功后再启动代理；YAML 或本地 wait 设置任一启用即可。这控制启动顺序，而非 setup 是否运行。</p>
+<p>Archive 钩子在本地移除前运行；CLI 需要 <code>--run-hooks</code> 来启用它们。失败的 archive 钩子阻止移除，除非调用方明确接受该失败。</p>
+<h3>终端默认值和 issue 命令</h3>
+<p><code>defaultTabs</code> 为新 worktree 创建终端标签页。命令被跳过时标题和颜色仍生效。标签页命令跟随 setup 运行决定并被 <strong>Local only</strong> 抑制（使用 setup 命令源策略）。</p>
+<p>在<strong>桌面创建组合器</strong>中，代理/启动命令占用第一个模板标签页，所以<strong>第一个标签页的模板命令不会运行</strong>。将该标签页留给代理，将其他命令放在后续标签页中。本地 CLI 创建带 <code>--agent</code> 则在配置的标签页旁创建单独启动终端；每个允许的模板命令都可以运行。标签页命令不等待 setup 完成，所以需要已安装依赖的命令应在 setup 完成后运行。示例中的 Git status 命令不依赖安装。</p>
+<p><code>issueCommand</code> 有自己的覆盖：非空的 <code>.orca/issue-command</code> 内容优先于 YAML。清除该本地文件恢复共享模板。这与 setup/archive 命令源选择分开。模板支持 <code>{{artifact_url}}</code>（链接项的 URL）和旧版 <code>{{issue}}</code>（其编号）；组合器决定是否使用模板。共享 YAML 命令使用 Orca 的审批流程，可以复用保存的信任；本地覆盖被视为用户编写，不触发该共享命令提示。</p>
+<pre><code class="language-yaml">issueCommand: |
+  echo &quot;Linked item: {{artifact_url}}&quot;
+</code></pre>
+<h2>共享与复制被忽略的路径</h2>
+<p>所有三种机制都接受相对于主 checkout 的路径并保留已有目标。Settings 路径先应用，然后 YAML 共享目录，然后 include 复制。已通过共享存在的路径不会再次复制。</p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>源条目</th>
+<th>新本地 worktree 中的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Settings → Repository → Worktree Shared Paths</strong></td>
+<td>个人仓库设置；已有文件或目录。</td>
+<td>macOS 上可用时使用 APFS clone-copy；否则为链接。克隆有独立内容，链接共享编辑。</td>
+</tr>
+<tr>
+<td><code>worktree.sharedDirectories</code></td>
+<td>主 <code>orca.yaml</code> 中列出的已存在、<strong>被 gitignore 的目录</strong>。追加到 Settings 路径。</td>
+<td>始终链接到主目录，包括 APFS 上。Windows 在 symlink 前尝试目录 junction。编辑影响共享源。</td>
+</tr>
+<tr>
+<td><code>.worktreeinclude</code></td>
+<td>主 checkout 中列出的已存在、<strong>被 gitignore 的文件或目录</strong>。</td>
+<td>私有副本，可用时使用 APFS clone-copy，否则普通复制。永远不会回退到共享链接。</td>
+</tr>
+</tbody></table>
+<p>YAML 共享路径将反斜杠规范化为 <code>/</code>，移除前导 <code>./</code> 和尾部 <code>/</code>，并去重。绝对路径、驱动器前缀路径、空路径段、<code>.</code>/<code>..</code> 段和任何 <code>.git</code> 段被拒绝。文件、缺失目录或未忽略的目录被跳过。</p>
+<h3>.worktreeinclude 格式和复制预算</h3>
+<pre><code class="language-text"># .worktreeinclude
+.env
+.env.local
+.vscode/settings.json
+</code></pre>
+<p>每行使用<strong>一个字面路径</strong>，锚定到仓库根目录。空行和以 <code>#</code> 开头的行被忽略；内联注释不被剥离。反斜杠、前导 <code>./</code> 和尾部 <code>/</code> 被规范化，重复项被移除。包含 <code>*</code> 或 <code>?</code> 的 glob 模式和以 <code>!</code> 开头的取反被跳过。使用不含遍历或 <code>.git</code> 的相对路径；仅复制已存在且被 gitignore 的条目。include 文件必须是不超过 256 KiB 的常规文件；Orca 最多考虑 1,000 个有效字面路径候选。</p>
+<p>普通 include 复制限制为每个新 worktree <strong>总计 2 GiB 文件字节和 50,000 个文件系统条目</strong>，复制前测量。APFS 克隆不消耗字节预算，但仍消耗条目预算；回退到普通复制必须适合字节预算。超出剩余预算的条目被跳过，创建报告警告。先前被拒绝的条目也可能耗尽有限的尺寸遍历，使后续条目未被测量。这些是准入门槛，不是防止文件在复制期间增长的配额。</p>
+<p>复制顶层源 symlink 使用其目标的內容。嵌套 symlinks 保持为链接，所以通过它编辑仍可影响其引用目标。大型依赖树通常属于 setup 或有意共享，而非 <code>.worktreeinclude</code>。</p>
+<h2>配置似乎没有效果时</h2>
+<ol>
+<li>检查上表中正确的 checkout、确切的键拼写、值类型、重复键和限制。解析器失败可以同时禁用 setup、标签页和共享目录。</li>
+<li>检查 setup 的运行策略、命令源选择、审批和第一个标签页启动行为。<code>--setup run</code> 改变运行决定；不覆盖 <strong>Local only</strong>。</li>
+<li>检查源路径在主 checkout 中存在且对 <code>sharedDirectories</code> 是目录。用 <code>git check-ignore -- path/to/entry</code> 验证忽略状态；已跟踪或未忽略的路径不符合 YAML 共享或 include 复制的条件。</li>
+<li>检查已有目标或复制预算警告。缺失的共享目录被跳过而无警告；并非每个被跳过的字段/路径都有可见错误。没有警告不能证明被接受。</li>
+</ol>
+<p>参见 <a href="#/model/worktrees#shared-directories--gitignored-files">Worktrees</a> 了解创建流程和 <a href="#/settings/reference#repository">Settings</a> 了解仓库偏好设置。</p>
+
+<div class="page-nav"><a href="./model/multi-repo-projects.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">多仓库项目与任务文件夹</span></a><a href="./model/secrets-and-environment.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">环境变量与密钥</span></a></div>
+</div>
+</main>
+</div>
+
+<!-- TOC -->
+<nav class="toc" id="toc"><div class="toc-title">On this page</div><a href="#示例">示例</a><a href="#接受的键和默认值">接受的键和默认值</a><a href="#解析失败和限制" class="toc-h3">解析失败和限制</a><a href="#哪个-checkout-提供配置">哪个 checkout 提供配置？</a><a href="#setuparchive-和命令选择">Setup、archive 和命令选择</a><a href="#终端默认值和-issue-命令" class="toc-h3">终端默认值和 issue 命令</a><a href="#共享与复制被忽略的路径">共享与复制被忽略的路径</a><a href="#worktreeinclude-格式和复制预算" class="toc-h3">.worktreeinclude 格式和复制预算</a><a href="#配置似乎没有效果时">配置似乎没有效果时</a></nav>
+
+<script>
+// ── Theme toggle ────────────────────────────────
+function toggleTheme() {
+  const b = document.body;
+  const next = b.dataset.theme === 'dark' ? '' : 'dark';
+  if (next) b.dataset.theme = 'dark'; else delete b.dataset.theme;
+  localStorage.setItem('orca-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('orca-theme');
+  if (saved) document.body.dataset.theme = saved;
+  else if (matchMedia('(prefers-color-scheme:dark)').matches) document.body.dataset.theme = 'dark';
+})();
+
+// ── Sidebar toggle ──────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+// ── Sidebar group collapse ──────────────────────
+document.querySelectorAll('.sidebar-group-title').forEach(el => {
+  el.addEventListener('click', () => el.parentElement.classList.toggle('open'));
+});
+
+// Auto-open group containing active link
+(function() {
+  const active = document.querySelector('.sidebar-link.active');
+  if (active) {
+    const group = active.closest('.sidebar-group');
+    if (group) group.classList.add('open');
+  }
+})();
+
+// ── Search filter ───────────────────────────────
+function filterSidebar(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.sidebar-group').forEach(g => {
+    let any = false;
+    g.querySelectorAll('.sidebar-link').forEach(a => {
+      const match = !q || a.textContent.toLowerCase().includes(q);
+      a.style.display = match ? '' : 'none';
+      if (match) any = true;
+    });
+    g.style.display = any ? '' : 'none';
+    if (q && any) g.classList.add('open');
+  });
+}
+
+// ── TOC active tracking ─────────────────────────
+(function() {
+  const tocLinks = document.querySelectorAll('.toc a');
+  if (!tocLinks.length) return;
+  const headings = [];
+  tocLinks.forEach(a => {
+    const id = a.getAttribute('href')?.slice(1);
+    if (id) { const el = document.getElementById(id); if (el) headings.push({ el, a }); }
+  });
+  if (!headings.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const h = headings.find(h => h.el === e.target);
+      if (h) h.a.classList.toggle('active', e.isIntersecting);
+    });
+  }, { rootMargin: '-80px 0px -80% 0px' });
+  headings.forEach(h => obs.observe(h.el));
+})();
+
+// ── Keyboard shortcut for search ────────────────
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+</script>
+</body>
+</html>
