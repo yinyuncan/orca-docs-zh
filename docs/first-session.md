@@ -1,52 +1,51 @@
-# Your first 3-agent session
+# 你的第一个 3 代理会话
 
 Source: https://orca.dev/docs/first-session
 
-This is the single most important page in the docs. By the end you'll have three agents running in parallel on three different approaches to the same task, with one PR shipped.
+这是整个文档中最重要的页面。完成后你将拥有三个代理并行运行，各自用不同的方法处理同一个任务，最终发布一个 PR。
 
-*[Figure: Hero walkthrough — split pane with three agents, one per worktree]*
+*[图：核心流程演示——分屏面板中三个代理，每个 worktree 一个]*
 
-## 1. Add a repository
+## 1. 添加仓库
 
-Click **Add Repo** on the sidebar and point Orca at a local checkout. Orca reads the repo's git state and picks up your default branch as its **base ref** — the ref every new worktree branches from.
+点击侧边栏的 **Add Repo**，将 Orca 指向一个本地 checkout。Orca 读取仓库的 git 状态，将你的默认分支作为 **base ref**——每个新 worktree 都从它分支出来。
 
-You can change the base ref later under the repo's settings.
+之后可以在仓库设置中更改 base ref。
 
-## 2. Create a worktree
+## 2. 创建 worktree
 
-Click the **+** next to the repo name. Type a task name ("fix-login-race" is fine — if you leave it blank, Orca names it after a marine creature).
+点击仓库名称旁边的 **+**。输入任务名称（"fix-login-race" 就行——如果留空，Orca 会用一种海洋生物命名）。
 
-*[Figure: One-click workspace launcher — pick an agent or open an empty terminal. Customize the default in Settings.]*
+*[图：一键工作区启动器——选择代理或打开空终端。在 Settings 中自定义默认值。]*
 
-The launcher opens with your **default agent** preselected (configurable under [Settings → Agents](/docs/settings)) or an empty terminal if you'd rather start cold. Pinned worktrees stand out in the sidebar so the ones you actually live in stay visible.
+启动器打开时预选了你的**默认代理**（可在 [Settings → Agents](/docs/settings) 中配置），或者如果你更喜欢从零开始则为空终端。固定的 worktree 在侧边栏中突出显示，让你实际使用的 worktree 保持可见。
 
-Pick a **start-from** ref. Most of the time this is your base ref (`origin/main`), but you can start from any branch or commit.
+选择一个 **start-from** ref。大多数情况下这是你的 base ref（`origin/main`），但你可以从任何分支或 commit 开始。
 
-Orca creates a real git worktree under its managed directory, checks out the branch, and opens it.
+Orca 在其管理目录下创建一个真正的 git worktree，checkout 分支并打开它。
 
-## 3. Pick an agent
+## 3. 选择代理
 
-Choose an agent in the workspace launcher, or open a terminal and use its **agent combobox**. Pick Claude Code, Codex, Cursor CLI, or any of the [supported agents](/docs/agents/supported). Orca launches the agent in the worktree with the correct working directory and forwards your subscription credentials; supported agents can also use [Chat UI](/docs/agents/native-chat) when you choose Chat during setup or in Settings.
+在工作区启动器中选择一个代理，或打开终端使用其**代理组合框**。选择 Claude Code、Codex、Cursor CLI 或任何[支持的代理](/docs/agents/supported)。Orca 在 worktree 中以正确的工作目录启动代理，并转发你的订阅凭据；支持的代理还可以在设置期间或 Settings 中选择 Chat 时使用 [Chat UI](/docs/agents/native-chat)。
 
-## 4. Race three agents on the same task
+## 4. 让三个代理竞赛同一任务
 
-Now repeat steps 2–3 twice more. You now have three worktrees:
+现在再重复步骤 2–3 两次。你现在有三个 worktree：
 
 - `fix-login-race` → Claude Code
 - `fix-login-race-2` → Codex
 - `fix-login-race-3` → Cursor CLI
 
-Paste the same prompt into each. Three branches. Three diffs. Same prompt. Let them work.
+将相同的 prompt 粘贴到每一个中。三个分支，三个 diff，同一个 prompt。让它们工作。
 
-## 5. Watch all three agents
+## 5. 观察所有三个代理
 
-Each worktree keeps its own pane layout, so switching worktrees swaps the whole view. Watch the sidebar's [status indicators](/docs/model/agents-sessions#state-indicators) to see which agent is working, done, or waiting on you, then jump to it from the sidebar or with `Cmd-J` (macOS) / `Ctrl-Shift-J` (Windows / Linux). Inside a worktree, drag a tab to a pane edge to split it — see [Tabs, panes & split layouts](/docs/model/tabs-panes-splits).
+每个 worktree 保留自己的面板布局，所以切换 worktree 会交换整个视图。观察侧边栏的[状态指示器](/docs/model/agents-sessions#state-indicators)查看哪个代理在工作、已完成或在等你，然后从侧边栏跳转或用 `Cmd-J`（macOS）/ `Ctrl-Shift-J`（Windows / Linux）切换。在 worktree 内部，将标签页拖到面板边缘即可分屏——参见 [Tabs, panes & split layouts](/docs/model/tabs-panes-splits)。
 
-## 6. Pick a winner, review the diff, ship it
+## 6. 选出赢家，审查 diff，发布
 
-Once agents settle, open each worktree's diff view. Use [Annotate AI Diff](/docs/review/annotate-ai-diff) to leave inline comments and send them back to whichever agent got closest.
+代理完成后，打开每个 worktree 的 diff 视图。使用 [Annotate AI Diff](/docs/review/annotate-ai-diff) 留下行内评论并发送回最接近的那个代理。
 
-Commit and push directly from Orca — see [Commit & push from Orca](/docs/review/commit-push). The other two worktrees can be deleted with one click; their branches go with them.
+直接从 Orca 提交和推送——参见 [Commit & push from Orca](/docs/review/commit-push)。另外两个 worktree 可以一键删除；它们的分支也随之删除。
 
-> **That's it:** This flow — add → worktree → agent → watch → diff → ship — is the whole of Orca. Every other page
->   in these docs is a deeper look at one of those steps.
+> **就是这样：** 这个流程——添加 → worktree → 代理 → 观察 → diff → 发布——就是 Orca 的全部。文档中的其他每一页都是对这些步骤中某一步的深入探讨。
