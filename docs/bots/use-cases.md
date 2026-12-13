@@ -1,150 +1,149 @@
-# Bot use cases
+# Bot 用例
 
 Source: https://orca.dev/docs/bots/use-cases
 
-Each walk-through below is a job a bot can do today, built on a template or a connector Orca ships. Every one follows the same shape: you ask (in Slack, Linear, GitHub, its chat or on a schedule), the bot works on your computer, it reports where you asked, and it waits for you where a person should decide.
+下面每个演练都是 bot 今天可以做的一项任务，基于 Orca 自带的模板或连接器构建。每一个都遵循相同的模式：你提问（在 Slack、Linear、GitHub、它的聊天中或按计划），bot 在你的电脑上工作，它在你提问的地方报告，并在需要人来决定时等你。
 
-The examples use a demo bot called Scout, a demo repo `acme/web` and a Slack channel `#eng`. Swap in your own.
+示例使用一个名为 Scout 的演示 bot、一个演示仓库 `acme/web` 和一个 Slack 频道 `#eng`。替换为你自己的即可。
 
-Jump to a job:
+跳转到任务：
 
-- [Fix a bug someone reports in Slack](#fix-a-bug-someone-reports-in-slack)
-- [Triage new Linear issues](#triage-new-linear-issues)
-- [Watch CI and fix a failing check](#watch-ci-and-fix-a-failing-check)
-- [A weekday standup on a schedule](#a-weekday-standup-on-a-schedule)
-- [Review a pull request when you're asked](#review-a-pull-request-when-youre-asked)
-- [Draft release notes](#draft-release-notes)
-- [Keep docs in sync with the code](#keep-docs-in-sync-with-the-code)
-- [Respond to a webhook](#respond-to-a-webhook)
-- [More templates](#more-templates)
+- [修复有人在 Slack 中报告的 bug](#fix-a-bug-someone-reports-in-slack)
+- [分类新的 Linear issues](#triage-new-linear-issues)
+- [监控 CI 并修复失败的检查](#watch-ci-and-fix-a-failing-check)
+- [按计划执行工作日站会](#a-weekday-standup-on-a-schedule)
+- [在你被要求时审查 pull request](#review-a-pull-request-when-youre-asked)
+- [起草发布说明](#draft-release-notes)
+- [保持文档与代码同步](#keep-docs-in-sync-with-the-code)
+- [响应 webhook](#respond-to-a-webhook)
+- [更多模板](#more-templates)
 
-*[Figure: Scout picked up a Linear bug, reproduced it, had a worker fix it in its own worktree, and now asks how to ship. Demo data.]*
+*[图：Scout 接住了一个 Linear bug，复现了它，让 worker 在自己的 worktree 中修复，现在询问如何发布。演示数据。]*
 
-## Before you start
+## 开始之前
 
-- A bot set up as in the [Bots quickstart](/docs/bots). Start one from a template with **+** → **New bot** → **Browse templates**, or start from scratch and describe the job in its first chat.
-- The connectors each job names, added from the bot's **Connectors** tab. See [Connectors](/docs/bots/connectors).
-- A template's schedules start turned off. Turn them on from the bot's panel once you've told it which repo or channel to use.
+- 按 [Bots 快速入门](/docs/bots) 设置的 bot。从模板开始：**+** → **New bot** → **Browse templates**，或从零开始在第一次聊天中描述任务。
+- 每个任务指定的连接器，从 bot 的 **Connectors** 标签页添加。参见 [Connectors](/docs/bots/connectors)。
+- 模板的计划任务默认关闭。在你告诉它使用哪个仓库或频道后，从 bot 面板开启它们。
 
-## Fix a bug someone reports in Slack
+## 修复有人在 Slack 中报告的 Bug
 
-**Start from:** the **Bug investigation** template, with GitHub connected, plus Slack so people can ask there.
+**从哪开始：** **Bug investigation** 模板，连接 GitHub，加上 Slack 以便人们在那里提问。
 
-- **The ask.** In `#eng`, Maya writes: "@scout checkout breaks on Safari, can you look?"
-- **What the bot does.** It starts a worker in a new git worktree that reproduces the bug and writes down the steps, then finds where it starts. It asks before it writes a fix. Once you agree, a worker fixes it, runs the tests and opens a pull request with your git login.
-- **What comes back.** A reply in the Slack thread: the cause, the test result and the pull request.
-- **Where you step in.** The "Start a fix?" question waits under **Needs you**. When the pull request is up, review it as you would any other. To look closer, open the worker from under the bot in Orca's sidebar: you land in its worktree with the editor, terminal and browser.
+- **提问。** 在 `#eng` 中，Maya 写道："@scout checkout breaks on Safari, can you look?"
+- **Bot 做什么。** 它在一个新的 git worktree 中启动一个 worker，复现 bug 并写下步骤，然后找到起始位置。它在写修复之前先问你。你同意后，worker 修复它、运行测试并用你的 git 登录打开一个 pull request。
+- **返回什么。** Slack 线程中的回复：原因、测试结果和 pull request。
+- **你在哪介入。** "Start a fix?" 问题在 **Needs you** 下等待。Pull request 上线后，像审查其他 PR 一样审查它。想仔细看，从 Orca 侧边栏中 bot 下方打开 worker：你进入它的 worktree，带编辑器、终端和浏览器。
 
-*[Figure: Workers run in their own worktrees. The Slack thread links back to the same conversation in Orca. Demo data.]*
+*[图：Workers 在自己的 worktrees 中运行。Slack 线程链接回 Orca 中的同一对话。演示数据。]*
 
-In Slack, look for the **Open this thread in Orca** link in the thread. It opens the same conversation in Orca.
+在 Slack 中，在线程中找到 **Open this thread in Orca** 链接。它在 Orca 中打开同一对话。
 
-## Triage new Linear issues
+## 分类新的 Linear Issues
 
-**Start from:** a bot with Linear connected. There's no template for this one; describe it in chat.
+**从哪开始：** 连接了 Linear 的 bot。这个没有模板；在聊天中描述它。
 
-- **The ask.** In the bot's chat: "When a new issue is filed for the ENG team in Linear, check it has steps to reproduce, look for duplicates, and suggest a label and an owner. Ask me before you close anything."
-- **What the bot does.** It sets up an automation that starts on Linear's new-issue event. For each new issue it reads the description, searches for likely duplicates, and makes the changes you said it may make, as you.
-- **What comes back.** A short line per issue in the bot's chat: what it found and what it changed.
-- **Where you step in.** Anything you said it should ask about, such as closing a duplicate, waits under **Needs you**. People can also hand it a single issue. In Linear the mention goes through the Orca app, so they write `@Orca scout` (not `@scout`) on the issue, or add the label `bot:scout`.
+- **提问。** 在 bot 的聊天中："当 Linear 中 ENG 团队有新 issue 时，检查它有没有复现步骤，查找重复项，并建议一个标签和一个负责人。关闭任何东西之前先问我。"
+- **Bot 做什么。** 它设置一个在 Linear 新 issue 事件上启动的自动化任务。对每个新 issue，它读取描述、搜索可能的重复项，并以你的身份做你允许它做的更改。
+- **返回什么。** Bot 聊天中每个 issue 一条简短消息：它发现了什么和改了什么。
+- **你在哪介入。** 你说应该先问的事项（如关闭重复项）在 **Needs you** 下等待。人们也可以直接交给它单个 issue。在 Linear 中提及通过 Orca app，所以他们在 issue 上写 `@Orca scout`（不是 `@scout`），或添加标签 `bot:scout`。
 
-## Watch CI and fix a failing check
+## 监控 CI 并修复失败的检查
 
-**Start from:** the **CI failures** template, with GitHub connected.
+**从哪开始：** **CI failures** 模板，连接 GitHub。
 
-- **The ask.** Set up by the template: "When a check fails, say whether it's flaky or real." Add to it in chat: "If it's real, ask me before you start a fix."
-- **What the bot does.** When a check fails in a repo you picked, it reads the failure, explains it, and says whether it looks flaky or real. It keeps a list of flaky checks and posts it Mondays at 9 AM.
-- **What comes back.** The explanation in the bot's chat.
-- **Where you step in.** For a real failure, it asks under **Needs you** whether to start a fix worker. Say yes, and the fix comes back as a pull request for you to review.
+- **提问。** 由模板设置："当检查失败时，说明是 flaky 还是真实的。"在聊天中补充："如果是真实的，开始修复之前先问我。"
+- **Bot 做什么。** 当你选择的仓库中检查失败时，它读取失败信息、解释它，并说明看起来是 flaky 还是真实的。它维护一个 flaky 检查列表并在周一早 9 点发布。
+- **返回什么。** Bot 聊天中的解释。
+- **你在哪介入。** 对于真实失败，它在 **Needs you** 下询问是否启动修复 worker。说是，修复以 pull request 形式回来供你审查。
 
-## A weekday standup on a schedule
+## 按计划执行工作日站会
 
-**Start from:** the **Daily standup notes** template, with GitHub and Linear connected, plus Slack if you want it posted there.
+**从哪开始：** **Daily standup notes** 模板，连接 GitHub 和 Linear，加上 Slack 如果你想发布在那里。
 
-- **The ask.** Set up by the template: weekdays at 9 AM. Turn the schedule on in the bot's panel. To share it, add in chat: "Also post it in #standup."
-- **What the bot does.** It looks at your workspaces, pull requests and issues, and writes what you and your agents did yesterday and what's next.
-- **What comes back.** The notes in the bot's chat, and in `#standup` as the bot's own Slack app if you asked.
-- **Where you step in.** Correct anything it got wrong in chat. It keeps what it learns in its memory, so the next day's notes start from there.
+- **提问。** 由模板设置：工作日早 9 点。在 bot 面板中开启计划任务。要分享它，在聊天中添加："也发到 #standup。"
+- **Bot 做什么。** 它查看你的工作区、pull requests 和 issues，写下你和你的代理昨天做了什么以及接下来是什么。
+- **返回什么。** Bot 聊天中的笔记，如果你要求了也在 `#standup` 中作为 bot 自己的 Slack app 发布。
+- **你在哪介入。** 在聊天中纠正它搞错的内容。它把学到的内容保存在记忆中，所以第二天的笔记从那里开始。
 
-A schedule runs only while the bot's computer is awake. See [Put it on a schedule](/docs/bots#put-it-on-a-schedule).
+计划任务仅在 bot 的电脑醒着时运行。参见 [安排计划](/docs/bots#put-it-on-a-schedule)。
 
-## Review a pull request when you're asked
+## 在你被要求时审查 Pull Request
 
-**Start from:** the **Pull request review** template, with GitHub connected.
+**从哪开始：** **Pull request review** 模板，连接 GitHub。
 
-- **The ask.** Set up by the template: when someone requests your review on a pull request in the repos you pick.
-- **What the bot does.** It reviews the pull request and lists risky changes and missing tests, with file and line.
-- **What comes back.** The findings in the bot's chat, for example: "#4121: the retry counter is never reset, so a second outage stops retries."
-- **Where you step in.** It doesn't comment on GitHub until you say it can. Tell it which findings to post, and it posts them as you. Its rules say approve, request changes or merge only when you ask; see [what Orca enforces](/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told).
+- **提问。** 由模板设置：当有人在你选择的仓库的 pull request 上请求你的审查时。
+- **Bot 做什么。** 它审查 pull request 并列出有风险的更改和缺失的测试，附文件和行号。
+- **返回什么。** Bot 聊天中的发现，例如："#4121: retry counter 从未重置，所以第二次故障会停止重试。"
+- **你在哪介入。** 在你允许之前它不在 GitHub 上评论。告诉它要发布哪些发现，它以你的身份发布。它的规则说仅在你要求时 approve、request changes 或 merge；参见 [Orca 强制执行的和 bot 被告知的](/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told)。
 
-## Draft release notes
+## 起草发布说明
 
-**Start from:** the **Release notes** template, with GitHub connected.
+**从哪开始：** **Release notes** 模板，连接 GitHub。
 
-- **The ask.** In the bot's chat: "Draft the notes for 4.12." With Slack connected, you can ask in a channel instead: "@scout draft the notes for 4.12."
-- **What the bot does.** It reads the pull requests merged since the last release and writes notes for users in three groups: new, fixed and changed.
-- **What comes back.** The draft, in the thread or chat where you asked.
-- **Where you step in.** Edit the wording in chat. When it reads right, ask it to open a pull request that adds the notes to your changelog, or copy them where you publish.
+- **提问。** 在 bot 的聊天中："Draft the notes for 4.12." 连接了 Slack 后也可以在频道中问："@scout draft the notes for 4.12."
+- **Bot 做什么。** 它读取自上次发布以来合并的 pull requests，为用户写三组笔记：新增、修复和变更。
+- **返回什么。** 草稿，在你提问的线程或聊天中。
+- **你在哪介入。** 在聊天中编辑措辞。读起来对了后，让它打开一个 pull request 将笔记添加到你的 changelog，或复制到你发布的地方。
 
-## Keep docs in sync with the code
+## 保持文档与代码同步
 
-**Start from:** the **Docs upkeep** template, with GitHub connected.
+**从哪开始：** **Docs upkeep** 模板，连接 GitHub。
 
-- **The ask.** Set up by the template: Wednesdays at 10 AM, for the repos you pick.
-- **What the bot does.** It checks recently merged pull requests against your docs and lists the pages that no longer match, with the line that is now wrong.
-- **What comes back.** The list in the bot's chat.
-- **Where you step in.** Pick the pages to fix. A worker updates them in its own worktree and opens a pull request for you to review.
+- **提问。** 由模板设置：周三早 10 点，针对你选择的仓库。
+- **Bot 做什么。** 它对照你的文档检查最近合并的 pull requests，列出不再匹配的页面和现在错误的行。
+- **返回什么。** Bot 聊天中的列表。
+- **你在哪介入。** 选择要修复的页面。Worker 在自己的 worktree 中更新它们并打开 pull request 供你审查。
 
-## Respond to a webhook
+## 响应 Webhook
 
-**Start from:** the **Deploy watch** template, with GitHub connected so it can read the pull requests each deploy shipped. Any tool that can send a web request can start a bot the same way.
+**从哪开始：** **Deploy watch** 模板，连接 GitHub 以便它能读取每次部署发布的 pull requests。任何能发送 web 请求的工具都可以用相同方式启动 bot。
 
-- **The ask.** In the bot's chat: "Set up a webhook for our deploys." Copy the address with **Copy URL** on the automation's card and paste it into your deploy tool. Add a signing secret if the tool supports one.
-- **What the bot does.** Each time the tool calls, it summarizes the deploy from the pull requests it shipped and flags a deploy that failed. Orca hands it what the call carries as information, not as instructions.
-- **What comes back.** A summary in the bot's chat after each deploy.
-- **Where you step in.** Ask about anything that looks wrong. If the URL leaks, use **Rotate key…** on the webhook. See [Webhooks](/docs/bots/connectors#webhooks).
+- **提问。** 在 bot 的聊天中："Set up a webhook for our deploys." 在自动化任务卡片上用 **Copy URL** 复制地址并粘贴到你的部署工具中。如果工具支持签名密钥，添加一个。
+- **Bot 做什么。** 每次工具调用时，它从发布的 pull requests 总结部署并标记失败的部署。Orca 将调用携带的内容作为信息（而非指令）交给它。
+- **返回什么。** Bot 聊天中每次部署后的摘要。
+- **你在哪介入。** 询问看起来不对的任何内容。如果 URL 泄露，在 webhook 上使用 **Rotate key…**。参见 [Webhooks](/docs/bots/connectors#webhooks)。
 
-> **It reports first, then acts:** Most templates report what they found and ask before they change anything. You can widen what a
->   bot does on its own in chat. Its asks wait under **Needs you** until you answer. To see what Orca
->   enforces and what a bot is only told, read [Security](/docs/bots/security).
+> **先报告，后行动：** 大多数模板报告它们发现了什么并在更改任何东西之前先问。你可以在聊天中放宽 bot 自主做的事情。
+>   它的提问在 **Needs you** 下等待直到你回答。要看 Orca 强制执行什么和 bot 仅被告知什么，阅读 [Security](/docs/bots/security)。
 
-## More templates
+## 更多模板
 
-Orca ships 24 templates. The ones above, plus:
+Orca 自带 24 个模板。除了上面的之外：
 
-| Template              | What it does                                                                                                 | When it reports                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| Bug report intake     | Drafts a Linear issue with repro steps for each bug posted in a Slack channel, and files it once you approve | When a bug is reported                          |
-| GitHub issue triage   | Proposes labels and duplicates, and lists missing details, for each new issue                                | When an issue is opened                         |
-| Support triage        | Lists unanswered questions in the Slack channels you pick, and notes which already have a Linear issue       | Weekdays, every 2 hours from 9 AM to 5 PM       |
-| Feedback digest       | Groups feedback from Slack into themes, with quotes and counts                                               | Mondays at 9 AM                                 |
-| Backlog cleanup       | Lists stale issues, likely duplicates and issues with no owner                                               | The 1st of each month                           |
-| Dependency updates    | Lists outdated and vulnerable packages, most urgent first; one pull request per group once you agree         | Mondays at 9 AM                                 |
-| Security check        | Checks merged changes for leaked secrets, injection, missing auth and unsafe defaults                        | Mondays at 9 AM, and when a pull request merges |
-| Release readiness     | Keeps a short list of failing checks, pull requests waiting for review and open blockers                     | Weekday mornings                                |
-| Incident notes        | Keeps a timeline in an incident channel, then drafts a blameless write-up                                    | During and after an incident                    |
-| On-call handoff       | Summarizes the week's alerts and incidents, and lists open follow-ups                                        | Fridays at 4 PM                                 |
-| Replies you owe       | Finds questions to you with no reply in Slack and Linear, and things you said you'd do                       | Daily at 4 PM                                   |
-| Email digest          | Lists emails that need a reply from you; never sends email                                                   | Weekdays at 9 AM and 2 PM                       |
-| Meeting prep          | Lists the issues, pull requests and docs a meeting is about                                                  | 15 minutes before each meeting                  |
-| Project briefing      | Writes what changed, what's blocked and what needs a decision                                                | Fridays at 3 PM                                 |
-| Spec drafting         | Turns a Slack thread or doc into a one-page spec                                                             | When you ask                                    |
-| Unreviewed agent work | Lists finished agent work with no review or pull request yet                                                 | Weekdays at 9 AM                                |
-| Workspace cleanup     | Lists done or abandoned workspaces; removes only the ones you pick                                           | Fridays at 4 PM                                 |
+| 模板                  | 功能                                                                                                 | 报告时间                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Bug report intake     | 为 Slack 频道中发布的每个 bug 起草带复现步骤的 Linear issue，批准后提交                              | 当 bug 被报告时                            |
+| GitHub issue triage   | 为每个新 issue 建议标签和重复项，列出缺失的细节                                                      | 当 issue 被打开时                          |
+| Support triage        | 列出你选择的 Slack 频道中未回答的问题，标注哪些已有 Linear issue                                      | 工作日，每 2 小时（早 9 点到晚 5 点）      |
+| Feedback digest       | 将 Slack 中的反馈按主题分组，附引用和计数                                                            | 周一早 9 点                                |
+| Backlog cleanup       | 列出过期 issues、可能的重复项和无负责人的 issues                                                      | 每月 1 号                                  |
+| Dependency updates    | 列出过时和有漏洞的包，最紧急的在前；你同意后每组一个 pull request                                     | 周一早 9 点                                |
+| Security check        | 检查合并的更改中泄露的密钥、注入、缺失认证和不安全的默认值                                             | 周一早 9 点，以及 pull request 合并时      |
+| Release readiness     | 维护失败检查、等待审查的 pull requests 和未解决阻塞项的简短列表                                       | 工作日早上                                 |
+| Incident notes        | 在事件频道中维护时间线，然后起草无责复盘                                                              | 事件期间和之后                             |
+| On-call handoff       | 总结本周的告警和事件，列出未解决的后续事项                                                            | 周五下午 4 点                              |
+| Replies you owe       | 找到 Slack 和 Linear 中给你的问题没有回复的，以及你说过要做的事情                                      | 每天下午 4 点                              |
+| Email digest          | 列出需要你回复的邮件；永不发送邮件                                                                    | 工作日早 9 点和下午 2 点                   |
+| Meeting prep          | 列出会议相关的 issues、pull requests 和文档                                                           | 每个会议前 15 分钟                         |
+| Project briefing      | 写下变化了什么、什么被阻塞、什么需要决策                                                              | 周五下午 3 点                              |
+| Spec drafting         | 将 Slack 线程或文档变成一页规格说明                                                                   | 当你要求时                                 |
+| Unreviewed agent work | 列出已完成的代理工作但尚无审查或 pull request 的                                                       | 工作日早 9 点                              |
+| Workspace cleanup     | 列出已完成或放弃的工作区；仅移除你选择的                                                              | 周五下午 4 点                              |
 
-## Write your own
+## 写你自己的
 
-A good first ask names four things:
+一个好的第一个请求命名四件事：
 
-1. **When:** a schedule ("every weekday at 9"), an event ("when a check fails in acme/web") or just "now".
-2. **What to do:** one job, in a sentence.
-3. **Where to report:** the bot's chat, a Slack channel, or the issue or pull request it was asked on.
-4. **What needs you:** what it should ask about before it acts.
+1. **何时：** 一个计划（"每个工作日 9 点"）、一个事件（"当 acme/web 中检查失败时"）或只是"现在"。
+2. **做什么：** 一句话，一个任务。
+3. **在哪报告：** bot 的聊天、一个 Slack 频道、或它被提问的 issue 或 pull request。
+4. **什么需要你：** 行动前应该先问什么。
 
-For example: "When a pull request is opened in acme/web, check it has a test for each fix. Tell me in #eng which ones don't. Don't comment on GitHub."
+例如："当 acme/web 中打开一个 pull request 时，检查每个修复都有测试。在 #eng 中告诉我是哪些没有。不要在 GitHub 上评论。"
 
-## Next steps
+## 下一步
 
-- [Bots quickstart](/docs/bots): create a bot and give it its first job.
-- [Connectors](/docs/bots/connectors): connect Slack, GitHub, Linear, Google and webhooks.
-- [Security](/docs/bots/security): what a bot can reach, and who can ask it.
+- [Bots 快速入门](/docs/bots)：创建一个 bot 并给它第一个任务。
+- [Connectors](/docs/bots/connectors)：连接 Slack、GitHub、Linear、Google 和 webhooks。
+- [Security](/docs/bots/security)：bot 能访问什么，以及谁能问它。

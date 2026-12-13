@@ -1,115 +1,114 @@
-# Bot connectors
+# Bot 连接器
 
 Source: https://orca.dev/docs/bots/connectors
 
-Connectors do three things: let people ask your bot from Slack, GitHub and Linear; start its automations when something happens there, or when a webhook is called; and let it work in your other apps, such as Google.
+连接器做三件事：让人们从 Slack、GitHub 和 Linear 问你的 bot；当那里发生某事或 webhook 被调用时启动它的自动化任务；以及让它在你的其他应用（如 Google）中工作。
 
-To add one, open the bot's **Connectors** tab, select **Add a connector** (or **Add** once it has one), and pick the service. Slack, GitHub and Linear cards have a **How to ask** line that shows exactly how to reach that bot.
+要添加一个，打开 bot 的 **Connectors** 标签页，选择 **Add a connector**（有了之后为 **Add**），然后选择服务。Slack、GitHub 和 Linear 卡片有一个 **How to ask** 行，显示确切的访问方式。
 
-You can also ask the bot to connect something. It shows you a **Connect** card in its chat, and nothing connects until you finish it.
+你也可以让 bot 连接某个东西。它在聊天中向你显示一个 **Connect** 卡片，在你完成之前什么都不会连接。
 
-## At a glance
+## 一览
 
-| Connector | How people ask the bot                                                        | Who the bot acts as                                                                                                 | Goes through                      |
-| --------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| Slack     | Mention `@bot-name` in a channel, or send it a direct message                 | The bot, as its own Slack app (`@bot-name`)                                                                         | Orca Cloud                        |
-| GitHub    | Mention the bot on an issue or pull request, as its **How to ask** line shows | The Orca app, for its replies where it was asked; you, for other GitHub work, and it pushes with your own git login | Orca Cloud                        |
-| Linear    | Mention `@Orca <handle>` on an issue, or add the label `bot:<handle>`         | The Orca app, for its replies where it was asked; you, for other Linear work                                        | Orca Cloud                        |
-| Google    | Not a place to ask; it can start automations on new mail and upcoming events  | You, in Gmail, Calendar, Drive, Docs and Sheets                                                                     | Your computer, straight to Google |
-| Webhooks  | Any tool or script calls the bot's URL                                        | Starts an automation; no identity of its own                                                                        | Orca Cloud                        |
+| 连接器    | 人们如何问 bot                                                          | Bot 以谁的身份行动                                                                                              | 通过什么                          |
+| --------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Slack     | 在频道中提及 `@bot-name`，或发私信                                       | Bot 本身，作为自己的 Slack app（`@bot-name`）                                                                    | Orca Cloud                        |
+| GitHub    | 在 issue 或 pull request 上提及 bot，如 **How to ask** 行所示            | Orca app（在被提问处的回复）；你（其他 GitHub 工作），它用你自己的 git 登录推送                                    | Orca Cloud                        |
+| Linear    | 在 issue 上提及 `@Orca <handle>`，或添加标签 `bot:<handle>`              | Orca app（在被提问处的回复）；你（其他 Linear 工作）                                                             | Orca Cloud                        |
+| Google    | 不是提问的地方；可以在新邮件和即将到来的事件上启动自动化任务              | 你，在 Gmail、Calendar、Drive、Docs 和 Sheets 中                                                                  | 你的电脑，直连 Google             |
+| Webhooks  | 任何工具或脚本调用 bot 的 URL                                            | 启动自动化任务；没有自己的身份                                                                                    | Orca Cloud                        |
 
-`<handle>` is the bot's short name, shown in its **How to ask** line.
+`<handle>` 是 bot 的短名称，显示在其 **How to ask** 行中。
 
-> **Sign in to Orca first:** Slack, GitHub, Linear and webhooks connect through Orca Cloud, so you need to **Sign in to Orca**
->   before you add them. Signed out, a bot keeps its chat and schedules, and its events pause until
->   you sign in again. Google connects from your computer straight to Google, not through Orca Cloud;
->   see [Google](#google).
+> **先登录 Orca：** Slack、GitHub、Linear 和 webhooks 通过 Orca Cloud 连接，所以你需要在添加它们之前
+>   **登录 Orca**。登出状态下，bot 保留其聊天和计划任务，事件暂停直到你重新登录。Google 从你的电脑直连 Google，不通过 Orca Cloud；
+>   参见 [Google](#google)。
 
-## Who the bot acts as
+## Bot 以谁的身份行动
 
-A bot always works on its own computer, with your files, commands and accounts there. On top of that:
+Bot 始终在自己的电脑上工作，用你的文件、命令和账户。在此基础上：
 
-- **Slack:** the bot posts and reacts as itself, through its own Slack app.
-- **GitHub and Linear:** the bot's replies and reviews in the issue, pull request or thread where it was asked come from the Orca app. Other work, such as commenting elsewhere, labeling, assigning, reviewing or moving issues, uses your account.
-- **Google:** the bot uses your Gmail, Calendar, Drive, Docs and Sheets as you.
+- **Slack：** bot 作为自己发帖和反应，通过自己的 Slack app。
+- **GitHub 和 Linear：** bot 在被提问的 issue、pull request 或线程中的回复和审查来自 Orca app。其他工作（如在别处评论、添加标签、分配、审查或移动 issues）使用你的账户。
+- **Google：** bot 以你的身份使用你的 Gmail、Calendar、Drive、Docs 和 Sheets。
 
-When Orca can tell that someone other than you asked for the work, it adds a line such as "asked by Maya via Scout" to the text of new Linear comments, Gmail drafts, new calendar events that have a description, and Docs comments the bot writes through Orca. A draft keeps that line when it's sent, unless someone edits it first. Orca also notes who asked in the description of Drive files, folders and Docs the bot creates, and in Drive share emails. If Orca can't tell who asked, it adds nothing. Orca doesn't add it to edits such as issue changes. To see exactly what a bot can reach, and to change it, see [Security](/docs/bots/security).
+当 Orca 能判断出不是你在提问时，它在新的 Linear 评论、Gmail 草稿、有描述的新日历事件和 Docs 评论（bot 通过 Orca 写的）的文本中添加一行如 "asked by Maya via Scout"。草稿发送时保留该行，除非有人先编辑了它。Orca 还在 bot 创建的 Drive 文件、文件夹和 Docs 的描述中以及 Drive 分享邮件中标注谁问了。如果 Orca 无法判断谁问了，就不添加。Orca 不在编辑（如 issue 更改）中添加。要看确切的内容，参见 [Security](/docs/bots/security)。
 
-## How a request reaches your computer
+## 请求如何到达你的电脑
 
-Your computer connects out to Orca Cloud and picks up new requests; nothing has to reach in. If the computer is asleep or offline, a person's request waits up to a day and then runs when it's back. A bot answers in the thread, pull request or issue where it was asked.
+你的电脑连接到 Orca Cloud 并获取新请求；不需要任何入站连接。如果电脑在休眠或离线，人的请求最多等待一天然后在回来后运行。Bot 在被提问的线程、pull request 或 issue 中回答。
 
 ## Slack
 
-Each bot gets its own Slack app, so people see it as `@bot-name` and can mention it in a channel or DM it. When they do, the bot starts working on its computer.
+每个 bot 获得自己的 Slack app，所以人们看到它作为 `@bot-name` 并可以在频道中提及或私信它。当他们这样做时，bot 开始在自己的电脑上工作。
 
-The first time you add a bot to a Slack workspace, Orca asks for a Slack **App Configuration Token**. This is a token Slack gives you so a tool can create apps for you; Orca uses it to make one Slack app per bot, with its own name and picture.
+第一次将 bot 添加到 Slack workspace 时，Orca 请求一个 Slack **App Configuration Token**。这是 Slack 给你的一个 token，让工具可以为你创建 apps；Orca 用它为每个 bot 创建一个 Slack app，有自己的名称和头像。
 
-1. In Orca, select **Get your configuration token**. In Slack app settings, find **Your App Configuration Tokens** and choose **Generate Token**.
-2. Select the workspace for your bot.
-3. Copy the **Refresh Token** (it starts with `xoxe-`) and paste it into Orca.
+1. 在 Orca 中，选择 **Get your configuration token**。在 Slack app 设置中找到 **Your App Configuration Tokens** 并选择 **Generate Token**。
+2. 选择你的 bot 的 workspace。
+3. 复制 **Refresh Token**（以 `xoxe-` 开头）并粘贴到 Orca 中。
 
-Orca Cloud keeps the token encrypted, for your Orca account and that workspace, so you don't paste it again for your next bots there. Then approve the bot's app in Slack as yourself. If your workspace needs an admin to approve new apps, the bot joins once they do.
+Orca Cloud 加密保存 token，关联你的 Orca 账户和该 workspace，所以你不需要为下一个 bot 再次粘贴。然后以你自己的身份在 Slack 中批准 bot 的 app。如果你的 workspace 需要管理员批准新 apps，bot 在他们批准后加入。
 
-If a turn fails in a linked Slack thread, the thread can offer **Resume** to retry it and continue queued work. You can also use **Open this thread in Orca** for bots on paired servers.
+如果链接的 Slack 线程中一个回合失败，线程可以提供 **Resume** 来重试并继续排队的工作。你也可以对已配对服务器上的 bots 使用 **Open this thread in Orca**。
 
-You can forget a workspace's token at any time. Bots already in Slack stay there; new bots need a new token. Removing the Slack connector stops new work from Slack. It does not delete the app in Slack.
+你可以随时忘记 workspace 的 token。已在 Slack 中的 bots 保留在那里；新 bots 需要新 token。移除 Slack 连接器停止来自 Slack 的新工作。它不删除 Slack 中的 app。
 
 ## GitHub
 
-1. Sign in to Orca. Then, in the bot's **Connectors**, pick GitHub and select **Connect GitHub**. Sign in with GitHub in your browser.
-2. Select **Install the Orca app** and install it on the repositories the bot may work in. In an organization, an owner may need to approve it.
-3. Select **Turn on** for your bot.
+1. 登录 Orca。然后在 bot 的 **Connectors** 中，选择 GitHub 并选择 **Connect GitHub**。在浏览器中用 GitHub 登录。
+2. 选择 **Install the Orca app** 并在 bot 可以工作的仓库上安装它。在组织内，owner 可能需要批准。
+3. 为你的 bot 选择 **Turn on**。
 
-To link another GitHub account, choose **Add another GitHub account** from the connector row menu. Manage each linked account under **Settings → GitHub**.
+要链接另一个 GitHub 账户，从连接器行菜单中选择 **Add another GitHub account**。在 **Settings → GitHub** 下管理每个已链接的账户。
 
-Use **Add repositories or organizations** later to give the bot more places to work. People then mention the bot on an issue or pull request, as its **How to ask** line shows.
+之后使用 **Add repositories or organizations** 给 bot 更多工作场所。然后人们在 issue 或 pull request 上提及 bot，如其 **How to ask** 行所示。
 
-The bot answers where it was asked through the Orca app. For other GitHub work, it uses your own `gh` sign-in on its computer. It is told to approve, request changes or merge only when you ask. Orca doesn't enforce this; see [Security](/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told).
+Bot 通过 Orca app 在被提问处回答。对于其他 GitHub 工作，它使用其电脑上你自己的 `gh` 登录。它被告知仅在你要求时 approve、request changes 或 merge。Orca 不强制执行这一点；参见 [Security](/docs/bots/security#what-orca-enforces-and-what-the-bot-is-told)。
 
-GitHub events can start automations:
+GitHub 事件可以启动自动化任务：
 
-- New issues and pull requests, pushes, comments and reviews, review requests, and labels.
-- CI failing or passing, merge conflicts, merges, deploys, security alerts and finished workflow runs.
+- 新 issues 和 pull requests、pushes、评论和审查、审查请求，以及标签。
+- CI 失败或通过、合并冲突、合并、部署、安全告警和完成的 workflow runs。
 
-Things you do yourself on GitHub, such as comments, reviews or pushes, don't start the bot, since it works as you there. A rule for pull requests you open, such as "review my new PRs", is the exception. Changes GitHub reports, such as CI results, merge conflicts, merges, closed pull requests, deploys, security alerts and finished workflow runs, start a matching rule that's on, even when you caused them.
+你自己在 GitHub 上做的事情（如评论、审查或 pushes）不启动 bot，因为它在那里以你的身份工作。例外是你打开的 pull requests 的规则（如 "review my new PRs"）。GitHub 报告的变化（如 CI 结果、合并冲突、合并、关闭的 pull requests、部署、安全告警和完成的 workflow runs）启动匹配的已开启规则，即使是你引起的。
 
-### GitHub IP allow list
+### GitHub IP 白名单
 
-If your GitHub organization uses an IP allow list, add these two addresses so Orca can reach GitHub:
+如果你的 GitHub 组织使用 IP 白名单，添加这两个地址以便 Orca 可以访问 GitHub：
 
 - `35.255.205.119`
 - `136.115.103.177`
 
 ## Linear
 
-1. Sign in to Orca. Then, in the bot's **Connectors**, pick Linear and select **Connect Linear**. Sign in to Linear in your browser and pick the workspace.
-2. If Orca isn't installed in that workspace yet, a Linear admin installs it once for everyone.
-3. Select **Turn on** for your bot.
+1. 登录 Orca。然后在 bot 的 **Connectors** 中，选择 Linear 并选择 **Connect Linear**。在浏览器中登录 Linear 并选择 workspace。
+2. 如果 Orca 尚未安装在该 workspace 中，Linear 管理员为所有人安装一次。
+3. 为你的 bot 选择 **Turn on**。
 
-People then mention `@Orca <handle>` on an issue or add the label `bot:<handle>`, and the bot starts working. Linear events can start automations: an issue assigned, a mention, a new issue, or an issue moved. Ask the bot to limit a rule to a Linear project or exclude selected people from Linear, Slack, or GitHub event triggers.
+然后人们在 issue 上提及 `@Orca <handle>` 或添加标签 `bot:<handle>`，bot 开始工作。Linear 事件可以启动自动化任务：issue 被分配、提及、新 issue 或 issue 被移动。让 bot 限制规则到某个 Linear 项目或从 Linear、Slack 或 GitHub 事件触发中排除特定的人。
 
 ## Google
 
-Google lets a bot work in your Gmail, Calendar, Drive, Docs and Sheets, and start automations on new mail or an event starting soon. It is off for each bot until you turn it on from that bot's **Connectors**.
+Google 让 bot 在你的 Gmail、Calendar、Drive、Docs 和 Sheets 中工作，并在新邮件或即将开始的事件上启动自动化任务。对每个 bot 默认关闭，直到你从该 bot 的 **Connectors** 开启它。
 
-To set Google up, you create your own Google Cloud app, and the bot walks you through it in chat. It can do the clicks for you in Orca's browser, guide you there, or guide you in your own browser. You tick Google's terms box yourself. Because the app is yours, your Google sign-in stays on your computer, and the bot calls Google directly from there. What it reads can still reach its agent's model provider, and any answer it posts in Slack, GitHub or Linear. New-mail and calendar rules are checked on your computer about once a minute.
+设置 Google 时，你创建自己的 Google Cloud app，bot 在聊天中引导你完成。它可以在 Orca 的浏览器中替你点击、引导你到那里，或在你的浏览器中引导你。你自己勾选 Google 的条款框。因为 app 是你的，你的 Google 登录留在你的电脑上，bot 直接从那里调用 Google。它读取的内容仍可能到达其代理的模型提供商，以及它在 Slack、GitHub 或 Linear 中发布的回答。新邮件和日历规则在你的电脑上大约每分钟检查一次。
 
-A bot is told to draft mail rather than send it, unless you asked it to send. Orca doesn't enforce this. You can turn Google off for a bot at any time; Google stays connected on the computer for your other bots.
+Bot 被告知起草邮件而非发送，除非你要求它发送。Orca 不强制执行这一点。你可以随时为 bot 关闭 Google；Google 在电脑上保持连接供你的其他 bots 使用。
 
 ## Webhooks
 
-A webhook lets any tool or script start the bot with a web request. Ask the bot to set one up in chat; you copy the URL with **Copy URL** on the automation's card in Orca. The call goes to Orca Cloud, which passes it to your computer. Orca hands what the call carries to the bot as information, not instructions.
+Webhook 让任何工具或脚本用 web 请求启动 bot。在聊天中让 bot 设置一个；你在 Orca 的自动化任务卡片上用 **Copy URL** 复制 URL。调用发送到 Orca Cloud，Orca Cloud 传递给你的电脑。Orca 将调用携带的内容作为信息（而非指令）交给 bot。
 
-Treat a webhook's URL like a password: anyone who has it can start the automation. To require more than the URL, add a signing secret. If a URL leaks, use **Rotate key…** or **Delete hook…** on the webhook.
+像密码一样对待 webhook 的 URL：任何拥有它的人都可以启动自动化任务。要要求更多，添加签名密钥。如果 URL 泄露，在 webhook 上使用 **Rotate key…** 或 **Delete hook…**。
 
-## Other apps and tools
+## 其他应用和工具
 
-- **Composio:** for apps Orca doesn't connect itself, such as Outlook, Notion or HubSpot, add your own Composio key. Your app sign-ins are held by Composio, and Orca keeps the key; the bot never sees it.
-- **MCP servers:** ask the bot to add an MCP server that only it gets. For a server it reaches over the web, Orca stores the keys and sign-ins encrypted and adds them to each call, so the bot doesn't hold them. A server that runs as a command gets its keys from its saved settings, which aren't encrypted. See [Security](/docs/bots/security#secrets).
+- **Composio：** 对于 Orca 不自己连接的应用（如 Outlook、Notion 或 HubSpot），添加你自己的 Composio key。你的应用登录由 Composio 保存，Orca 保留 key；bot 永远看不到它。
+- **MCP servers：** 让 bot 添加一个只有它获取的 MCP server。对于通过 web 访问的 server，Orca 加密存储密钥和登录并在每次调用时添加它们，所以 bot 不持有它们。作为命令运行的 server 从其保存的设置中获取密钥（未加密）。参见 [Security](/docs/bots/security#secrets)。
 
-## Next steps
+## 下一步
 
-- [Use cases](/docs/bots/use-cases): jobs that use these connectors, step by step.
-- [Security](/docs/bots/security): what each connector lets a bot reach, and how to take it back.
-- [Bots quickstart](/docs/bots): create a bot and give it its first job.
+- [Use cases](/docs/bots/use-cases)：使用这些连接器的任务，逐步说明。
+- [Security](/docs/bots/security)：每个连接器让 bot 访问什么，以及如何收回。
+- [Bots 快速入门](/docs/bots)：创建一个 bot 并给它第一个任务。

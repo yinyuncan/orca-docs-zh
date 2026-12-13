@@ -1,120 +1,117 @@
-# Bots quickstart
+# Bots 快速入门
 
 Source: https://orca.dev/docs/bots
 
-A bot takes jobs from its chat, Slack, Linear, GitHub or a schedule. It works on your computer with your own Claude Code or Codex, or another supported agent, and reports back where you asked. When it needs a decision, it waits for you in Orca.
+一个 bot 从它的聊天、Slack、Linear、GitHub 或计划任务中接收工作。它在你自己的电脑上用你自己的 Claude Code 或 Codex（或其他支持的代理）运行，并在你指定的地方报告结果。当它需要决策时，它在 Orca 中等你。
 
-This page gets you from no bot to one with a first job, a schedule and a way for teammates to reach it. For ideas, see [Use cases](/docs/bots/use-cases).
+本页带你从零开始，到拥有第一个 bot、一份工作计划和一个让队友找到它的方式。更多灵感见[用例](/docs/bots/use-cases)。
 
-Each bot has a name, a purpose, a memory and automations, and lives in a folder on one computer.
+每个 bot 有一个名称、一个用途、一份记忆和自动化任务，并驻留在某台电脑上的一个文件夹中。
 
-## Before you start
+## 开始之前
 
-- Orca on your computer, on the latest version.
-- Claude Code, Codex or another supported agent, installed and signed in on that computer. The bot runs on it, so its work counts against that plan.
-- To reach the bot from Slack, GitHub or Linear: sign in to Orca. Chat, schedules and Google work without it.
+- 你的电脑上安装了最新版本的 Orca。
+- Claude Code、Codex 或其他支持的代理已安装并在该电脑上登录。Bot 在其上运行，所以它的工作计入该计划的用量。
+- 要从 Slack、GitHub 或 Linear 访问 bot：需要登录 Orca。聊天、计划任务和 Google 不需要登录。
 
-## Create a bot
+## 创建一个 Bot
 
-1. In the sidebar's **Bots** section, select **+** (**New bot or group**), then **New bot** → **Start from scratch**. To start from one of the 24 templates instead, pick **Browse templates**.
-2. Give it a name and a picture.
-3. In the box that says _Who it is and what it does_, describe its job in a sentence. This is optional; you can also tell it in its first chat.
-4. Check the line that says where it runs: which computer, agent, model, and reasoning option. Select **Change** to pick another. A bot stays on the computer you pick.
-5. Select **Create**. Nothing is created until you do.
+1. 在侧边栏的 **Bots** 区域中，选择 **+**（**新建 bot 或分组**），然后选择 **New bot** → **Start from scratch**。如果想从 24 个模板中开始，选择 **Browse templates**。
+2. 给它一个名称和头像。
+3. 在写着 _Who it is and what it does_ 的框中，用一句话描述它的工作。这是可选的；你也可以在第一次聊天中告诉它。
+4. 检查写着运行位置的行：哪台电脑、哪个代理、哪个模型和推理选项。选择 **Change** 来换选。Bot 固定在你选择的电脑上。
+5. 选择 **Create**。在此之前什么都不会创建。
 
-## Change its launch settings
+## 更改启动设置
 
-Open a bot's **Settings** and use the **Agent** picker to change the agent, model, or reasoning option used for its conversations and automations. Changes to a model or option reach an existing Home Chat on its next message; a new run uses the updated choice.
+打开 bot 的 **Settings**，使用 **Agent** 选择器更改其对话和自动化任务使用的代理、模型或推理选项。对模型或选项的更改在现有 Home Chat 的下一条消息时生效；新的运行使用更新后的选择。
 
-> **Don't see Bots?:** Bots are on by default. If the sidebar has no **Bots** section, turn on **Settings → Bots → Enable
->   bots**. Turning bots off hides them and stops new messages and automation runs. Their folders,
->   memory and chats stay where they are.
+> **看不到 Bots？** Bots 默认开启。如果侧边栏没有 **Bots** 区域，请开启 **Settings → Bots → Enable
+>   bots**。关闭 bots 会隐藏它们并停止新消息和自动化运行。它们的文件夹、记忆和聊天保持原位。
 
-## Give it a first job
+## 给它第一个任务
 
-A bot you start from scratch greets you and asks what to work on first. Answer with one real task, for example:
+一个从零开始的 bot 会跟你打招呼并问你第一件事做什么。用一个真实任务回答，例如：
 
-- "Every morning, summarize what changed in acme/web and what needs my review."
-- "When CI fails on a pull request, tell me if it's flaky or real."
+- "每天早上总结 acme/web 中变化了什么以及需要我审查的内容。"
+- "当 CI 在 pull request 上失败时，告诉我是 flaky 还是真实的。"
 
-The bot looks at what that task needs, does one small piece of it right away and shows you the result. Then it writes down what it's for, so every later chat starts from the same place. It keeps what it learns in its memory, so you can start a new chat for each job without repeating yourself.
+Bot 查看该任务需要什么，立即做一小部分并展示结果。然后它写下自己的用途，这样之后的每次聊天都从同一位置开始。它把学到的内容保存在记忆中，所以你可以为每个任务开启新聊天而无需重复说明。
 
-For code changes, the bot hands the work to a worker: a Claude Code or Codex session in its own new workspace (a git worktree), so its changes stay out of your checkout. Workers show up under the bot in the sidebar, and their pull requests come back to the bot.
+对于代码更改，bot 将工作交给一个 worker：一个在自己的新工作区（git worktree）中运行的 Claude Code 或 Codex 会话，这样其更改不会污染你的 checkout。Workers 出现在侧边栏 bot 下方，它们的 pull request 回到 bot。
 
-A template comes with a purpose and, for some, abilities and schedules. Its schedules start turned off. Its automations and connectors are set up in the bot's first chat, once you pick the repo or channel.
+模板自带用途，有些还带能力和计划任务。模板的计划任务默认关闭。自动化任务和连接器在 bot 的第一次聊天中设置——在你选择仓库或频道之后。
 
-## Talk to it
+## 与它对话
 
-Select the bot in the sidebar to open its chat and ask it anything. In any Orca chat, type `@` to mention a bot and bring it into the conversation.
+在侧边栏中选择 bot 打开其聊天并问它任何问题。在任何 Orca 聊天中输入 `@` 来提及一个 bot 并将其带入对话。
 
-On macOS and Linux, supported local bot chats can keep running and retain their tools across an Orca restart or update. Tool calls made while Orca is restarting may need to be retried. This depends on the agent and background service; chats on Windows or remote hosts still end with the app.
+在 macOS 和 Linux 上，支持的本地 bot 聊天可以在 Orca 重启或更新后继续运行并保留工具。Orca 重启期间的工具调用可能需要重试。这取决于代理和后台服务；Windows 或远程主机上的聊天仍随应用结束。
 
-When the bot needs you, for a decision, a sign-in or an approval, it says so, and the request waits under **Needs you** on the bot's **Home** until you answer. Pick one of the replies it suggests, or answer in your own words. Items waiting on something else, such as CI, a review or a deploy, can show **Waiting** with the reason.
+当 bot 需要你——一个决策、一次登录或一次审批——它会说明，请求在 bot 的 **Home** 页面上 **Needs you** 下等待直到你回答。选择它建议的回复之一，或者用自己的话回答。在其他东西上等待的项目（如 CI、审查或部署）可以显示 **Waiting** 并附上原因。
 
-*[Figure: A bot's Home, simplified: what needs you first, then what it's working on, then its automations. Demo data.]*
+*[图：Bot 的 Home 页面简化版：首先是需要你处理的，然后是正在进行的，最后是自动化任务。演示数据。]*
 
-## Reassign an item
+## 重新分配项目
 
-In an open item, use **Assignee** to assign it to yourself or another bot on the same host. The item keeps its links, comments, and status. Reassigning to a bot wakes it with the handoff; assigning it to yourself does not wake a bot.
+在打开的项目中，使用 **Assignee** 将其分配给你自己或同一主机上的另一个 bot。项目保留其链接、评论和状态。重新分配给一个 bot 会唤醒它并附带交接；分配给你自己不会唤醒 bot。
 
-## Work together in a group
+## 在分组中协作
 
-A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's Orca window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if Orca asks you to before adding its bot. See [Remote Orca Server](/docs/remote/servers).
+Bot 分组可以包含来自此电脑和已配对电脑的 bots。至少一个 bot 必须驻留在托管分组的那台电脑上，且成员名称必须不同。在分组中提及远程 bot 向其在它自己的电脑上发送问题；它的回答出现在你的帖子下方。从托管电脑的 Orca 窗口发帖。手机和已配对窗口可以读取分组，但不能在有远程成员的分组中发帖。帖子中的图片不会到达远程成员，停止房间也不会停止它们的工作。如果 Orca 在添加其 bot 之前要求更新已配对的电脑，请先更新。参见 [Remote Orca Server](/docs/remote-servers)。
 
-An automation created from a group room can run in that room. Its member can mention other members in the room as it works; if that member leaves the room, the run is refused. See [Scheduled automations](/docs/cli/automations).
+从分组房间创建的自动化任务可以在该房间中运行。其成员可以在工作时在房间中提及彼此；如果该成员离开房间，运行被拒绝。参见 [Scheduled automations](/docs/cli/automations)。
 
-## Put it on a schedule
+## 安排计划
 
-Ask the bot in chat to do something on a schedule ("every weekday at 9") or when something happens ("when a pull request is opened in acme/web"). It sets up the automation and tells you where it runs and where the results go. The automation shows in the bot's panel, where you can pause or resume it.
+在聊天中让 bot 按计划或在某事发生时做点什么（"每个工作日 9 点"或"当 acme/web 中有 pull request 被打开时"）。它设置自动化任务并告诉你它在哪运行以及结果去哪。自动化任务显示在 bot 的面板中，你可以在那里暂停或恢复。
 
-Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bot can start on depend on the connectors you've added. See [Connectors](/docs/bots/connectors) and [Scheduled automations](/docs/cli/automations).
+计划可以是每小时、每天、工作日、每周、cron 或 RRULE。Bot 可以触发的事件取决于你添加的连接器。参见 [Connectors](/docs/bots/connectors) 和 [Scheduled automations](/docs/cli/automations)。
 
-*[Figure: A job can start from Slack, Linear, GitHub or a schedule. Demo data.]*
+*[图：一个任务可以从 Slack、Linear、GitHub 或计划任务开始。演示数据。]*
 
-> **The computer has to be on:** A bot works while the computer it lives on is awake and online. The **Keep computer awake**
->   setting in Orca prevents idle sleep while agents work; on a Mac, closing the lid still sleeps it.
->   Requests from Slack, GitHub and Linear wait up to a day for the computer to come back. To keep a
->   bot reachable, run it on a [server you've paired with Orca](/docs/remote/servers) and keep that
->   server awake.
+> **电脑必须开机：** Bot 在其驻留的电脑醒着且在线时工作。**Keep computer awake**
+>   设置在代理工作时防止空闲休眠；在 Mac 上，合盖仍会休眠。来自 Slack、GitHub 和 Linear 的请求最多等待一天直到电脑回来。要保持
+>   bot 可达，在[已配对 Orca 的服务器](/docs/remote-servers)上运行它并保持该服务器醒着。
 
-## Step in
+## 介入
 
-A bot's work stays in Orca, so you can pick it up at any point:
+Bot 的工作留在 Orca 中，所以你可以在任何时间点接手：
 
-- **A worker's workspace:** select the worker under the bot in the sidebar. You get its worktree with the editor, terminal and browser, where the worker left off.
-- **A conversation from Slack, GitHub or Linear:** it has its own chat under the bot. In Slack, look for the **Open this thread in Orca** link in the thread. In Linear, open the bot's agent session on the issue and select **Open in Orca**.
-- **Its pull requests:** review them like any other. They come from a worker's branch, not from your checkout.
+- **Worker 的工作区：** 在侧边栏中选择 bot 下方的 worker。你得到它的 worktree，带编辑器、终端和浏览器，停在 worker 离开的地方。
+- **来自 Slack、GitHub 或 Linear 的对话：** 它在 bot 下方有自己的聊天。在 Slack 中，在线程中找到 **Open this thread in Orca** 链接。在 Linear 中，打开 issue 上 bot 的代理会话并选择 **Open in Orca**。
+- **它的 pull requests：** 像审查其他 PR 一样审查它们。它们来自 worker 的分支，不是你的 checkout。
 
-## Reach it from Slack, GitHub and Linear
+## 从 Slack、GitHub 和 Linear 访问
 
-Add a connector from the bot's **Connectors** tab. Then people ask it where they already work:
+从 bot 的 **Connectors** 标签页添加连接器。然后人们在你已经工作的地方问它：
 
-- **Slack:** `@scout` in a channel, or a direct message. Each bot is its own Slack app.
-- **GitHub:** a mention on an issue or pull request, as the bot's **How to ask** line shows.
-- **Linear:** `@Orca scout` on an issue (Linear mentions go through the Orca app), or the label `bot:scout`.
+- **Slack：** 在频道中 `@scout`，或直接发消息。每个 bot 都有自己的 Slack app。
+- **GitHub：** 在 issue 或 pull request 上提及，如 bot 的 **How to ask** 行所示。
+- **Linear：** 在 issue 上 `@Orca scout`（Linear 提及通过 Orca app），或标签 `bot:scout`。
 
-Slack needs a one-time App Configuration Token per workspace. Your workspace may also need an admin to approve the bot's app. [Connectors](/docs/bots/connectors#slack) walks through it.
+Slack 需要每个 workspace 一次性的 App Configuration Token。你的 workspace 可能还需要管理员批准 bot 的 app。[Connectors](/docs/bots/connectors#slack) 会逐步说明。
 
-## Decide who can ask
+## 决定谁能问
 
-By default, only you can ask your bot. To let teammates ask it from Slack, Linear or GitHub, add them under **Who can ask**. Their requests run on your access, on your computer, so add only people you'd trust at your keyboard. When someone who isn't on the list asks, Orca normally replies with a note to ask you: privately on Slack, publicly on GitHub and Linear. You decide in Orca.
+默认情况下，只有你能问你的 bot。要让队友从 Slack、Linear 或 GitHub 提问，在 **Who can ask** 下添加他们。他们的请求使用你的访问权限在你的电脑上运行，所以只添加你信任到可以坐在你键盘前的人。当不在列表中的人提问时，Orca 通常回复一条消息请你来问：Slack 上私聊，GitHub 和 Linear 上公开回复。你在 Orca 中决定。
 
-Before you add anyone, read [Security](/docs/bots/security). Consider switching the bot to **Ask for approval**, if its agent supports it; see [Permissions](/docs/bots/security#permissions).
+在添加任何人之前，阅读 [Security](/docs/bots/security)。考虑将 bot 切换为 **Ask for approval**（如果其代理支持的话）；参见 [Permissions](/docs/bots/security#permissions)。
 
-## What runs without you asking
+## 不需要你问就运行的任务
 
-Besides your asks and automations, a bot does two small jobs on its own. Both use your agent's plan:
+除了你的请求和自动化任务外，bot 自己还做两件小事。两者都使用你的代理计划：
 
-- **Look around:** a few times a day, a bot on Claude Code or Codex reads what's waiting for you in Slack, Linear, GitHub and your projects, and lists next steps under **Suggestions**. It is read-only: it can't post or change files. By default it is scheduled every 4 hours from 8 AM to 8 PM on weekdays, and runs while Orca is running on the bot's computer. Change how often, or turn it off, under **Look around** in the bot's settings.
-- **Memory upkeep:** by default, after a day with new chats, a bot on Claude Code or Codex tidies its memory that night after 3 AM, when it isn't paused or busy. A run missed while the computer was asleep can catch up once it wakes. You can review the changes, and restore `MEMORY.md` with **Undo** when it's available. Switch it to once a week, or turn it off, under **Memory upkeep** in the bot's settings.
+- **Look around：** 每天几次，Claude Code 或 Codex 上的 bot 读取 Slack、Linear、GitHub 和你项目中等待你的内容，并在 **Suggestions** 下列出后续步骤。它是只读的：不能发帖或更改文件。默认在每 4 小时的工作日早 8 点到晚 8 点调度，在 Orca 于 bot 电脑上运行时执行。在 bot 设置中的 **Look around** 下更改频率或关闭它。
+- **Memory upkeep：** 默认情况下，在有新聊天的日子之后，Claude Code 或 Codex 上的 bot 在那天晚上 3 AM 之后（当它未暂停或不忙时）整理其记忆。电脑休眠期间错过的运行可以在醒来后补执行一次。你可以审查更改，并在可用时用 **Undo** 恢复 `MEMORY.md`。在 bot 设置中的 **Memory upkeep** 下切换为每周一次或关闭它。
 
-## Bring over a bot you already have
+## 导入你已有的 Bot
 
-If you run a bot in another bot app, select **+** in the **Bots** section, then **New bot** → **Import from another app…**. Your new bot reads the old one, shows you a plan and sets itself up. Import skips key and login files, and you reconnect each service in Orca. See [Import a bot](/docs/bots/import).
+如果你在其他 bot app 中运行一个 bot，在 **Bots** 区域选择 **+**，然后 **New bot** → **Import from another app…**。你的新 bot 读取旧的，向你展示计划并自行设置。导入跳过密钥和登录文件，你在 Orca 中重新连接每个服务。参见 [Import a bot](/docs/bots/import)。
 
-## Next steps
+## 下一步
 
-- [Use cases](/docs/bots/use-cases): eight jobs to hand a bot, step by step.
-- [Connectors](/docs/bots/connectors): reach your bot from Slack, GitHub and Linear, and let it work in Google.
-- [Import a bot](/docs/bots/import): bring over a bot you already have in another app.
-- [Security](/docs/bots/security): what a bot can reach, who can ask it, and where its data stays.
+- [Use cases](/docs/bots/use-cases)：八个可以交给 bot 的任务，逐步说明。
+- [Connectors](/docs/bots/connectors)：从 Slack、GitHub 和 Linear 访问你的 bot，并让它在 Google 中工作。
+- [Import a bot](/docs/bots/import)：导入你在其他 app 中已有的 bot。
+- [Security](/docs/bots/security)：bot 能访问什么、谁能问它、以及数据存放在哪。
