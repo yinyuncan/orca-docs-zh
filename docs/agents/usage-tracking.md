@@ -1,71 +1,71 @@
-# Usage & rate-limit tracking
+# 用量与速率限制跟踪
 
 Source: https://orca.dev/docs/agents/usage-tracking
 
-Orca tracks usage for Claude Code, Codex, Muse Code, Gemini, Antigravity, OpenCode / OpenCode Go, Kimi Code, MiniMax, Grok, Cursor, DeepSeek, GitHub Copilot CLI, ZCode, and GLM Coding Plans and surfaces it in the status bar, so you know how close you are to a rate limit before an agent stalls.
+Orca 为 Claude Code、Codex、Muse Code、Gemini、Antigravity、OpenCode / OpenCode Go、Kimi Code、MiniMax、Grok、Cursor、DeepSeek、GitHub Copilot CLI、ZCode 和 GLM Coding Plans 跟踪用量，并在状态栏中显示，使你在代理停滞前知道距离速率限制有多近。
 
-Antigravity usage is read via `agy -p /usage` (requires `agy` 1.1.11 or newer) and appears by default whenever `agy` is installed. To stop background usage checks, hide Antigravity from the status bar menu (**Settings → Appearance → Status bar**) or disable the agent. The choice applies to the host running Antigravity.
+Antigravity 用量通过 `agy -p /usage` 读取（需要 `agy` 1.1.11 或更新版本），在 `agy` 已安装时默认出现。要停止后台用量检查，从状态栏菜单隐藏 Antigravity（**Settings → Appearance → Status bar**）或禁用代理。该选择适用于运行 Antigravity 的主机。
 
-## What's shown
+## 显示内容
 
-- Current usage against the active account's plan.
-- Time to reset for 5-hour, daily, weekly, and Claude Fable weekly windows (where applicable).
-- A warning chip when you cross 80% of a limit.
-- Provider credit balances when the provider reports one — Claude usage credits, OpenCode Zen balance, and Codex credits — alongside the usage limits. A provider that returns no balance reads as unavailable rather than zero.
+- 当前用量对比活跃账户的计划。
+- 5 小时、每日、每周和 Claude Fable 每周窗口的重置时间（适用时）。
+- 超过限制 80% 时的警告 chip。
+- 提供商报告余额时的提供商信用额度——Claude 使用信用额度、OpenCode Zen 余额和 Codex 信用额度——与用量限制并列。不返回余额的提供商读取为不可用而非零。
 
-## How it works
+## 工作原理
 
-The source depends on the provider. For most providers, Orca fetches your usage over the network using the login that agent already has, or a key or session cookie you add in Orca Settings. Where a provider exposes local state — such as Muse Code's local session logs — Orca reads that locally; Muse usage is local token accounting and does not include a price estimate.
+源取决于提供商。对于大多数提供商，Orca 使用该代理已有的登录通过网络获取你的用量，或你在 Orca Settings 中添加的 key 或会话 cookie。在提供商暴露本地状态的地方（如 Muse Code 的本地会话日志），Orca 本地读取；Muse 用量是本地 token 记账，不包含价格估计。
 
-- **OpenCode Go**: usage comes from its console API and needs your full `opencode.ai` Cookie header, including `__Host-console_session`, under **Settings → Accounts**. An `auth` cookie alone can find workspaces but cannot fetch Go usage.
-- **Cursor**: Orca reads the existing Cursor sign-in on your computer and shows the plan's monthly usage in the status bar, Usage popover, and **Settings → Accounts → Cursor**. It does not sign you in; if the saved session expires, run `cursor-agent login`. A refused usage request reads as a usage failure, not an expired login.
-- **DeepSeek prepaid balance**: add an API key under **Settings → Accounts → DeepSeek API**. Orca also uses `DEEPSEEK_API_KEY` when no key is saved in Orca. The balance appears in the Usage popover and on the paired mobile Accounts screen.
-- **GitHub Copilot CLI**: AI credits appear in the status bar and Accounts.
-- **ZCode**: the **Coding Plan** quota appears alongside the session history it reads from on-disk transcripts.
-- **GLM Coding Plan**: link a plan directly under **Settings → Accounts → GLM Coding Plan** by picking the plan site (Z.AI or Zhipu BigModel) and saving the plan API key. No ZCode CLI sign-in is required, and a saved key takes priority over the ZCode CLI sign-in. The plan appears in the usage roster like any other provider.
+- **OpenCode Go**：用量来自其 console API，需要你在 **Settings → Accounts** 下的完整 `opencode.ai` Cookie header，包括 `__Host-console_session`。单独的 `auth` cookie 可以找到工作区但不能获取 Go 用量。
+- **Cursor**：Orca 读取你计算机上现有的 Cursor 登录并在状态栏、Usage 弹出框和 **Settings → Accounts → Cursor** 中显示计划的月度用量。它不登录你；如果保存的会话过期，运行 `cursor-agent login`。被拒绝的用量请求读取为用量失败而非过期的登录。
+- **DeepSeek 预付余额**：在 **Settings → Accounts → DeepSeek API** 下添加 API key。Orca 还在 Orca 中未保存 key 时使用 `DEEPSEEK_API_KEY`。余额出现在 Usage 弹出框和配对移动端的 Accounts 屏幕上。
+- **GitHub Copilot CLI**：AI 信用额度出现在状态栏和 Accounts 中。
+- **ZCode**：**Coding Plan** 配额与其从磁盘转录读取的会话历史并列出现。
+- **GLM Coding Plan**：在 **Settings → Accounts → GLM Coding Plan** 下通过选择计划站点（Z.AI 或 Zhipu BigModel）并保存计划 API key 直接链接计划。不需要 ZCode CLI 登录，保存的 key 优先于 ZCode CLI 登录。计划像任何其他提供商一样出现在用量名册中。
 
-### Claude usage polling
+### Claude 用量轮询
 
-**Settings → Accounts → Claude → Claude usage polling** is on by default. Turn it off to stop Orca's requests to `https://api.anthropic.com/api/oauth/usage`, including manual refreshes, account switching, inactive-account previews, and refreshes from mobile or web clients. Turning it off cancels pending usage requests and removes their cached figures while retaining live terminal readings. A request already sent cannot be recalled.
+**Settings → Accounts → Claude → Claude usage polling** 默认开启。关闭它停止 Orca 对 `https://api.anthropic.com/api/oauth/usage` 的请求，包括手动刷新、账户切换、非活跃账户预览和来自移动端或 web 客户端的刷新。关闭它取消待处理的用量请求并移除其缓存的数字，同时保留活跃终端读数。已发送的请求无法召回。
 
-With polling off, the meter uses Claude Code's [status-line data](https://code.claude.com/docs/en/statusline#rate-limit-usage): five-hour and weekly percentages and reset times. This requires a supported Claude Code version and Orca's status-line feed. Orca preserves a user-owned status line, so those sessions do not supply this feed. Without a reading, usage is unavailable until a terminal session reports it. Model-specific weekly windows, credits, and inactive-account readings require polling.
+轮询关闭时，计量表使用 Claude Code 的[状态行数据](https://code.claude.com/docs/en/statusline#rate-limit-usage)：五小时和每周百分比及重置时间。这需要受支持的 Claude Code 版本和 Orca 的状态行 feed。Orca 保留用户拥有的状态行，所以那些会话不提供此 feed。没有读数时，用量不可用直到终端会话报告它。特定模型的每周窗口、信用额度和非活跃账户读数需要轮询。
 
-The persisted setting is `claudeOAuthUsageEnabled: false` to disable polling. It applies on the host running the agents, including a headless Orca server; configure each host separately. Hiding the Claude status-bar item controls visibility independently.
+持久化设置为 `claudeOAuthUsageEnabled: false` 禁用轮询。它适用于运行代理的主机，包括无头 Orca 服务器；分别配置每个主机。隐藏 Claude 状态栏项独立控制可见性。
 
-When polling is enabled, Orca uses the token from your existing Claude Code login. Triggers include:
+轮询启用时，Orca 使用你现有 Claude Code 登录的 token。触发器包括：
 
-- Once the Orca window is active after startup, then about every 15 minutes while it stays visible and focused.
-- Bringing the window back to the front when the last check is more than 5 minutes old (sooner after a failed check).
-- Switching the active Claude account or the runtime it runs in.
-- Refreshing usage from the **Usage** popover or a Settings control that refreshes all usage, or changing OpenCode Go, MiniMax, or GLM Coding Plan usage credentials or settings. These refresh every provider, Claude included.
-- Expanding the account list in the status bar's Claude account switcher, which fetches your other saved Claude accounts. The list opens expanded when an account needs sign-in.
-- Orca Mobile or the web client connecting to this host or refreshing usage, which also fetches your other saved Claude accounts.
+- Orca 窗口在启动后活跃一次，然后在保持可见和聚焦时约每 15 分钟一次。
+- 上次检查超过 5 分钟时将窗口带回前面（失败检查后更快）。
+- 切换活跃的 Claude 账户或其运行的运行时。
+- 从 **Usage** 弹出框或刷新所有用量的 Settings 控件刷新用量，或更改 OpenCode Go、MiniMax 或 GLM Coding Plan 的用量凭据或设置。这些刷新每个提供商，包括 Claude。
+- 展开状态栏 Claude 账户切换器中的账户列表，获取你其他保存的 Claude 账户。当账户需要登录时列表以展开状态打开。
+- Orca Mobile 或 web 客户端连接到此主机或刷新用量，也获取你其他保存的 Claude 账户。
 
-## Multi-account accounting
+## 多账户记账
 
-The status bar always reflects the _active_ account. Other configured accounts are visible in the account switcher with their own usage.
+状态栏始终反映_活跃_账户。其他配置的账户在账户切换器中可见，带有自己的用量。
 
-When **Switch accounts automatically** is on, a confirmed limit can move an eligible Codex terminal or worker to the next saved account on that host. Orca waits for the current turn to finish before restarting the session on the selected account; the chat shows **Switching accounts automatically** while it works. Manual account changes still follow the provider's normal restart rules.
+当 **Switch accounts automatically** 开启时，确认的限制可以将符合条件的 Codex 终端或工作器移到该主机上的下一个保存账户。Orca 等待当前轮次完成后再在选定账户上重启会话；聊天在工作时显示 **Switching accounts automatically**。手动账户更改仍遵循提供商的正常重启规则。
 
-## Usage roster
+## Usage 名册
 
-Click the usage segment in the status bar to open the **Usage** popover. It lists every tracked provider (icon · name · plan · soonest reset · per-window bars), sorted so the tightest limit is first. Use the header refresh control to fetch usage again, or refresh an individual row.
+点击状态栏中的用量段打开 **Usage** 弹出框。它列出每个跟踪的提供商（图标 · 名称 · 计划 · 最近重置 · 每窗口条），排序使最紧的限制在前。使用标题刷新控件重新获取用量，或刷新单个行。
 
-When an eligible account has a usage reset available, choose **Use reset** from its usage row. Saved Claude and Codex account cards in **Settings → Accounts** also show usage, offer refresh, and show **Use reset** when the account has hit a limit that a reset can refill.
+当符合条件的账户有可用的用量重置时，从其用例行选择 **Use reset**。**Settings → Accounts** 中保存的 Claude 和 Codex 账户卡片也显示用量、提供刷新，并在账户达到限制且重置可以补充时显示 **Use reset**。
 
-In a narrow window, the status bar keeps one line by hiding mini bars and labels, then showing one percentage per provider. If space is still tight, some provider chips become a **+N** chip. Click it to see every provider in the **Usage** popover. Providers at 80% usage or higher are collapsed last. When a provider reports a balance, it shows next to that provider's limits; in the narrow **Compact** segment, a provider that has hit a plan cap reveals its spendable balance.
+在窄窗口中，状态栏通过隐藏 mini bars 和标签保持一行，然后每个提供商显示一个百分比。如果空间仍然紧张，某些提供商 chips 变为 **+N** chip。点击它在 **Usage** 弹出框中查看每个提供商。80% 或更高用量的提供商最后折叠。当提供商报告余额时，它显示在该提供商的限制旁边；在窄的 **Compact** 段中，达到计划上限的提供商显示其可用余额。
 
-- **Detailed** — full bars, labels, and percentages for every window
-- **Compact** — only the tightest window per provider
+- **Detailed** — 每个窗口的完整条、标签和百分比
+- **Compact** — 仅每个提供商最紧的窗口
 
-Under [Settings → Appearance](/docs/settings/reference), choose **% used** vs **% remaining** for how those numbers read.
+在 [Settings → Appearance](/docs/settings/reference) 下选择 **% used** 或 **% remaining** 作为这些数字的读取方式。
 
-Rows without live numbers show a short status instead: **Loading usage…**, **not signed in**, **Usage unavailable**, **No usage data**, or a provider-specific error. Claude and Codex rows can drill into account switching; **Manage accounts** opens Settings.
+没有活跃数字的行显示短状态代替：**Loading usage…**、**not signed in**、**Usage unavailable**、**No usage data** 或提供商特定错误。Claude 和 Codex 行可以深入账户切换；**Manage accounts** 打开 Settings。
 
-### Mobile
+### 移动端
 
-On the companion app, open the host **Accounts** screen for the same switcher/usage readout. When Codex has earned **rate-limit reset** credits, spend one from that screen (see [Mobile companion](/docs/mobile/companion)).
+在伴侣应用中，打开主机 **Accounts** 屏幕获取相同的切换器/用量读数。当 Codex earned **rate-limit reset** 信用额度时，从该屏幕花费一个（参见 [Mobile companion](/docs/mobile/companion)）。
 
-## Estimated cost (Stats)
+## 估计成本（Stats）
 
-The Stats breakdown may show **estimated cost** for known model families, including Claude Opus 5.5, Fable 5.1, and Codex GPT-5.6 and GPT-6 Astra, Sol, and Luna. Orca uses a local price table, not a live bill from the provider. **• inferred pricing** marks an estimate where Orca inferred the model. A Codex cost marked **• excludes unpriced models** leaves those models out of the estimate; the Overview also flags a partial total. Prefer the provider console for authoritative spend.
+Stats 明细可能对已知模型家族显示**估计成本**，包括 Claude Opus 5.5、Fable 5.1 和 Codex GPT-5.6 及 GPT-6 Astra、Sol 和 Luna。Orca 使用本地价格表，而非提供商的实时账单。**• inferred pricing** 标记 Orca 推断模型的估计。标记 **• excludes unpriced models** 的 Codex 成本将这些模型排除在估计之外；Overview 也标记部分总计。优先使用提供商控制台获取权威支出。

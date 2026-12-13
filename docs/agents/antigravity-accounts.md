@@ -1,32 +1,32 @@
-# Antigravity accounts
+# Antigravity 账户
 
 Source: https://orca.dev/docs/agents/antigravity-accounts
 
-Orca can remember more than one Antigravity CLI (`agy`) account and switch between them. Unlike [Codex](/docs/agents/codex-hot-swap), this is **switching one shared login**, not running isolated accounts side by side.
+Orca 可以记住多个 Antigravity CLI（`agy`）账户并在它们之间切换。与 [Codex](/docs/agents/codex-hot-swap) 不同，这是**切换一个共享登录**，而非并行运行隔离账户。
 
-## Save accounts
+## 保存账户
 
-1. Run `agy` in a terminal on the machine that runs your agents and complete its browser sign-in.
-1. Open **Settings → AI Provider Accounts → Antigravity** and click **Save current account**.
-1. To add another account, run `/logout` inside `agy`, sign in with the next account, click **Refresh accounts**, then **Save current account** again.
-1. Repeat for each account.
+1. 在运行代理的机器上的终端中运行 `agy` 并完成其浏览器登录。
+2. 打开 **Settings → AI Provider Accounts → Antigravity** 并点击 **Save current account**。
+3. 要添加另一个账户，在 `agy` 内运行 `/logout`，用下一个账户登录，点击 **Refresh accounts**，然后再次 **Save current account**。
+4. 对每个账户重复。
 
-## Switch accounts
+## 切换账户
 
-Click **Select** on a saved account. Orca writes that login into `agy`'s own credential store on this machine and checks that `agy` now reports it. New `agy` sessions use the selected account. Sessions already running may keep their previous account until restarted.
+点击保存的账户上的 **Select**。Orca 将该登录写入此机器上 `agy` 自己的凭据存储并检查 `agy` 现在是否报告它。新的 `agy` 会话使用选定的账户。已运行的会话可能保留其先前的账户直到重启。
 
-## Concurrency limits
+## 并发限制
 
-- `agy` keeps a single login per machine, so new Antigravity terminals on that machine all use whichever account is selected. Running sessions may keep their previous account, but you cannot pin two new sessions to two different accounts at once.
-- Saving several accounts does not give you parallel, isolated identities, and Orca does not pool quota across them.
-- The Antigravity usage meter reflects the account currently signed in to `agy` (via `agy -p /usage`). Select another account and refresh usage to see its quota.
+- `agy` 每台机器保持单个登录，所以该机器上的新 Antigravity 终端都使用选定的账户。运行中的会话可能保留其先前的账户，但你不能同时将两个新会话固定到两个不同的账户。
+- 保存多个账户不给你并行的隔离身份，Orca 也不跨它们池化配额。
+- Antigravity 用量计反映当前登录到 `agy` 的账户（通过 `agy -p /usage`）。选择另一个账户并刷新用量以查看其配额。
 
-## Antigravity chats
+## Antigravity 聊天
 
-Antigravity in [Chat UI](/docs/agents/native-chat) uses its own sign-in, separate from your `agy` account. Saved `agy` accounts do not choose which account chats use; sign chats in from the **Antigravity** chat row in the same Settings section.
+[Chat UI](/docs/agents/native-chat) 中的 Antigravity 使用自己的登录，与你的 `agy` 账户分开。保存的 `agy` 账户不选择聊天使用哪个账户；从同一 Settings 部分的 **Antigravity** 聊天行登录聊天。
 
-## Where accounts live
+## 账户存储位置
 
-- Accounts belong to the machine that runs `agy`. On a [Remote Orca Server](/docs/remote/servers), save and select them on that server.
-- On Windows, Orca manages the Windows `agy` login, or the `agy` login inside the WSL distro selected as the account location. Each distro keeps its own saved accounts. Start the distro before managing its accounts; Orca does not start it for you.
-- On Linux desktops, `agy` keeps its login in the system keyring (Secret Service). Orca needs `secret-tool` (from `libsecret-tools` or your distribution's equivalent) and an unlocked keyring to switch it. Hosts where the keyring can't be reached or has no default collection (for example a headless server), containers, and SSH sessions use `agy`'s credential file instead, as `agy` does. For an hour after `agy` times out on a locked keyring it uses only its credential file, and Orca reads that file too, but doesn't switch accounts until `agy` goes back to the keyring. To keep both on the file, for example on a server whose keyring stays locked, set `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` for Orca and for the shells that run `agy`.
+- 账户属于运行 `agy` 的机器。在 [Remote Orca Server](/docs/remote/servers) 上，在该服务器上保存和选择。
+- 在 Windows 上，Orca 管理 Windows `agy` 登录，或选为账户位置的 WSL 分发版内的 `agy` 登录。每个分发版保留自己的保存账户。管理其账户前启动分发版；Orca 不会为你启动。
+- 在 Linux 桌面上，`agy` 将其登录保存在系统 keyring（Secret Service）中。Orca 需要 `secret-tool`（来自 `libsecret-tools` 或你的分发版的等效工具）和解锁的 keyring 来切换。Keyring 不可达或没有默认集合的主机（例如无头服务器）、容器和 SSH 会话使用 `agy` 的凭据文件代替，与 `agy` 相同。在 `agy` 在锁定的 keyring 上超时后的一小时内它仅使用其凭据文件，Orca 也读取该文件，但在 `agy` 回到 keyring 之前不切换账户。要让两者都在文件上，例如在 keyring 保持锁定的服务器上，为 Orca 和运行 `agy` 的 shell 设置 `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`。

@@ -1,46 +1,46 @@
-# Hot-swap Codex accounts
+# Codex 账户热切换
 
 Source: https://orca.dev/docs/agents/codex-hot-swap
 
-Running multiple Codex accounts to maximize tokens is common. Orca lets you add each account once and hot-swap the active one in a click, with no re-login and no config editing. The same flow works for Claude Code accounts.
+运行多个 Codex 账户以最大化 token 很常见。Orca 让你添加每个账户一次，然后一键热切换活跃账户，无需重新登录或编辑配置。同样的流程也适用于 Claude Code 账户。
 
-*[Figure: Codex account switcher dropdown in the status bar]*
+*[图：状态栏中的 Codex 账户切换器下拉菜单]*
 
-## Add accounts
+## 添加账户
 
-1. Open [Settings → AI Provider Accounts → Codex](/docs/settings#ai-provider-accounts).
-1. Click **Add Account** and finish the Codex sign-in in your browser.
-1. Repeat for each account. Every account Orca adds keeps its own sign-in context, so adding one never signs another out.
+1. 打开 [Settings → AI Provider Accounts → Codex](/docs/settings/reference#ai-provider-accounts)。
+2. 点击 **Add Account** 并在浏览器中完成 Codex 登录。
+3. 对每个账户重复。Orca 添加的每个账户保留自己的登录上下文，所以添加一个永远不会使另一个退出。
 
-Accounts are optional: without any, Orca uses your normal Codex login (**System default**).
+账户是可选的：没有任何账户时，Orca 使用你的常规 Codex 登录（**System default**）。
 
-## Swap accounts
+## 切换账户
 
-Click the Codex chip in the status bar to open the account switcher, or pick an account in Settings. Any new Codex session launched after that uses it, and open Codex chats move to it before their next message (a reply already running finishes first). A manual switch leaves already-running terminal sessions on their original account until they restart.
+点击状态栏中的 Codex chip 打开账户切换器，或在 Settings 中选择账户。之后启动的任何新 Codex 会话使用它，打开的 Codex 聊天在下一条消息前移到该账户（已运行的回复先完成）。手动切换将已运行的终端会话留在其原始账户上直到重启。
 
-To let Orca switch for you when an account reaches a confirmed usage limit, turn on **Switch accounts automatically** under **Settings → AI Provider Accounts**. Orca can restart eligible Codex terminals and workers on the next saved account after the current turn ends. The active chat shows the account switch while it happens.
+要让 Orca 在账户达到确认的用量限制时自动切换，在 **Settings → AI Provider Accounts** 下开启 **Switch accounts automatically**。Orca 可以在当前轮次结束后在下一个保存的账户上重启符合条件的 Codex 终端和工作器。活跃聊天在切换发生时显示账户切换。
 
-## Running accounts side by side
+## 并行运行账户
 
-Because each added account has its own isolated home, two Codex terminal sessions can run under different accounts at the same time: start one, switch accounts, start the next. Each terminal session keeps the account it launched with; chats always follow the selected account. Usage still counts against each account's own plan; Orca does not pool quota across accounts.
+因为每个添加的账户有自己的隔离主目录，两个 Codex 终端会话可以同时在不同账户下运行：启动一个，切换账户，启动下一个。每个终端会话保留其启动时的账户；聊天始终跟随选定的账户。用量仍计入每个账户自己的计划；Orca 不跨账户池化配额。
 
 ## System default
 
-The **System default** row is your current host Codex login under `~/.codex`. Managed accounts added in Orca do not rewrite that login; they run in isolated homes. Select System default when you want launches to match a terminal `codex` outside Orca.
+**System default** 行是你的当前主机 Codex 登录（`~/.codex` 下）。Orca 中管理的账户不会重写该登录；它们在隔离的主目录中运行。当你希望启动与 Orca 外部终端 `codex` 匹配时选择 System default。
 
-## When config edits seem ignored
+## 配置编辑似乎被忽略时
 
-For managed Codex accounts, Orca mirrors settings from your real `~/.codex/config.toml` into the active runtime home. If that source file is missing, empty (e.g. cloud-sync still downloading), or unreadable, Accounts shows a warning: Codex keeps the **last successfully synced** settings until the source is healthy again. Fix the file at the path named in the banner, then relaunch or reselect the account.
+对于管理的 Codex 账户，Orca 将设置从你真实的 `~/.codex/config.toml` 镜像到活跃运行时主目录。如果该源文件缺失、为空（如云同步仍在下载）或不可读，Accounts 显示警告：Codex 保留**最后成功同步**的设置直到源恢复健康。修复 banner 中命名的路径处的文件，然后重新启动或重新选择账户。
 
-## Rules & gotchas
+## 规则与注意事项
 
-- Swapping does not re-authenticate; Orca launches new sessions in the selected account's home.
-- Manual account changes leave existing Codex terminal processes on their current account until restart. Chats switch on their next message; automatic limit switching can restart eligible terminals and workers for you.
-- Usage readouts in the status bar follow the currently-active account.
-- The restart chip preserves the active account at the time of restart.
-- Accounts belong to the machine that runs the agent. On a [Remote Orca Server](/docs/remote/servers), add them on that server.
+- 切换不会重新认证；Orca 在选定账户的主目录中启动新会话。
+- 手动账户更改将现有 Codex 终端进程留在其当前账户上直到重启。聊天在下一条消息时切换；自动限制切换可以为你重启符合条件的终端和工作器。
+- 状态栏中的用量读数跟随当前活跃账户。
+- Restart chip 保留重启时的活跃账户。
+- 账户属于运行代理的机器。在 [Remote Orca Server](/docs/remote/servers) 上，在该服务器上添加。
 
-## Other providers
+## 其他提供商
 
-- **Claude Code** accounts are added the same way under **Settings → AI Provider Accounts → Claude** (`~/.claude`), and switching applies to the next Claude session you start while keeping shared MCP server sign-ins.
-- **Antigravity** works differently: it switches one shared `agy` login rather than running isolated accounts. See [Antigravity accounts](/docs/agents/antigravity-accounts).
+- **Claude Code** 账户以相同方式在 **Settings → AI Provider Accounts → Claude**（`~/.claude`）下添加，切换应用于你启动的下一个 Claude 会话，同时保留共享 MCP 服务器登录。
+- **Antigravity** 工作方式不同：它切换一个共享的 `agy` 登录而非运行隔离账户。参见 [Antigravity accounts](/docs/agents/antigravity-accounts)。

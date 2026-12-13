@@ -1,27 +1,23 @@
-# How to use GLM-5.2 in Orca ADE
+# 在 Orca ADE 中使用 GLM-5.2
 
 Source: https://orca.dev/docs/agents/glm-agent
 
-GLM-5.2 works in Orca through the agent harness you already use. Configure GLM-5.2 in Claude Code, OpenCode, Cline, Kilo Code, Roo Code, Droid, OpenClaw, or another CLI agent, then launch that agent from Orca's picker.
+GLM-5.2 通过你已使用的代理 harness 在 Orca 中工作。在 Claude Code、OpenCode、Cline、Kilo Code、Roo Code、Droid、OpenClaw 或其他 CLI 代理中配置 GLM-5.2，然后从 Orca 的选择器启动该代理。
 
-Orca supplies the isolated worktree, terminal panes, browser tab, review flow, and session management. Your [Z.ai CodePlan subscription](https://z.ai/subscribe) and agent config supply the model access.
+Orca 提供隔离的 worktree、终端面板、浏览器标签页、审查流程和会话管理。你的 [Z.ai CodePlan 订阅](https://z.ai/subscribe)和代理配置提供模型访问。
 
-> **Prerequisite:** You need an active [Z.ai CodePlan subscription](https://z.ai/subscribe) with GLM Coding Plan
->   access before configuring GLM-5.2 in an agent harness. OpenAI-compatible harnesses also need a
->   Z.ai API key. Orca does not include or resell GLM access.
+> **前提条件：** 你需要一个活跃的 [Z.ai CodePlan 订阅](https://z.ai/subscribe)，带有 GLM Coding Plan 访问权限，才能在代理 harness 中配置 GLM-5.2。OpenAI 兼容的 harness 还需要 Z.ai API key。Orca 不包含或转售 GLM 访问。
 
-> **Source:** This page documents the GLM-5.2 configuration tested with Orca. Z.ai's [model
->   guide](https://docs.z.ai/devpack/latest-model) may list newer models; verify model names, context
->   limits, and harness compatibility there before substituting one.
+> **来源：** 本页记录与 Orca 测试过的 GLM-5.2 配置。Z.ai 的[模型指南](https://docs.z.ai/devpack/latest-model)可能列出更新的模型；替换前请在那里验证模型名称、上下文限制和 harness 兼容性。
 
 ## Claude Code
 
-Claude Code reads model overrides from `~/.claude/settings.json`. To use GLM-5.2 in Orca:
+Claude Code 从 `~/.claude/settings.json` 读取模型覆盖。要在 Orca 中使用 GLM-5.2：
 
-1. Open `~/.claude/settings.json`.
-1. Add or update the `env` block below.
-1. Restart Claude Code sessions in Orca so the new environment is loaded.
-1. Run `/status` inside Claude Code to confirm the active model.
+1. 打开 `~/.claude/settings.json`。
+2. 添加或更新下面的 `env` 块。
+3. 重启 Orca 中的 Claude Code 会话以加载新环境。
+4. 在 Claude Code 内运行 `/status` 确认活跃模型。
 
 ```json
 {
@@ -34,29 +30,29 @@ Claude Code reads model overrides from `~/.claude/settings.json`. To use GLM-5.2
 }
 ```
 
-Use the `[1m]` suffix when you want GLM-5.2's 1M context variant, and keep `CLAUDE_CODE_AUTO_COMPACT_WINDOW` set to `1000000` so Claude Code's compaction window matches that context size. If Claude Code says the `[1m]` model does not exist, update Claude Code and try again.
+当你想要 GLM-5.2 的 1M 上下文变体时使用 `[1m]` 后缀，并将 `CLAUDE_CODE_AUTO_COMPACT_WINDOW` 保持设为 `1000000`，使 Claude Code 的压缩窗口匹配该上下文大小。如果 Claude Code 说 `[1m]` 模型不存在，更新 Claude Code 并重试。
 
-For coding tasks, Z.ai recommends setting Claude Code effort to `max` with `/effort`. Claude Code's lower effort settings map to GLM-5.2 high effort, while `xhigh`, `max`, and `ultracode` map to GLM-5.2 max effort.
+对于编程任务，Z.ai 建议将 Claude Code effort 通过 `/effort` 设为 `max`。Claude Code 较低的 effort 设置映射到 GLM-5.2 high effort，而 `xhigh`、`max` 和 `ultracode` 映射到 GLM-5.2 max effort。
 
-## OpenCode, Cline, Kilo Code, Roo Code, and Droid
+## OpenCode、Cline、Kilo Code、Roo Code 和 Droid
 
-For agent harnesses that expose an OpenAI-compatible provider:
+对于暴露 OpenAI 兼容提供商的代理 harness：
 
-1. Open the harness settings outside or inside Orca.
-1. Choose the OpenAI-compatible provider option, or the Z.ai provider option if the harness has one.
-1. Set the base URL to `https://api.z.ai/api/coding/paas/v4`.
-1. Add your Z.ai API key.
-1. Set the custom model name to `glm-5.2`.
-1. Set context window size to `1000000` if the harness exposes that field.
-1. Disable image support unless the harness specifically documents image support for this provider path.
+1. 在 Orca 内或外打开 harness 设置。
+2. 选择 OpenAI 兼容提供商选项，或 harness 有 Z.ai 提供商选项时选择它。
+3. 将 base URL 设为 `https://api.z.ai/api/coding/paas/v4`。
+4. 添加你的 Z.ai API key。
+5. 将自定义模型名称设为 `glm-5.2`。
+6. 如果 harness 暴露该字段，将上下文窗口大小设为 `1000000`。
+7. 禁用图片支持，除非 harness 专门为此提供商路径记录了图片支持。
 
-After saving, launch the harness from Orca's agent picker. Orca will run the same configured CLI in the selected worktree.
+保存后，从 Orca 的代理选择器启动 harness。Orca 将在选定的 worktree 中运行相同的已配置 CLI。
 
 ## OpenClaw
 
-If OpenClaw cannot select GLM-5.2 directly from its provider model list, add the model manually in `~/.openclaw/openclaw.json`.
+如果 OpenClaw 无法直接从其提供商模型列表中选择 GLM-5.2，在 `~/.openclaw/openclaw.json` 中手动添加模型。
 
-Add `glm-5.2` to `models.providers.zai.models`:
+将 `glm-5.2` 添加到 `models.providers.zai.models`：
 
 ```json
 {
@@ -75,7 +71,7 @@ Add `glm-5.2` to `models.providers.zai.models`:
 }
 ```
 
-Then set the default primary model:
+然后设置默认主模型：
 
 ```json
 {
@@ -86,7 +82,7 @@ Then set the default primary model:
 }
 ```
 
-And add the model under `agents.defaults.models`:
+并在 `agents.defaults.models` 下添加模型：
 
 ```json
 {
@@ -97,12 +93,12 @@ And add the model under `agents.defaults.models`:
 }
 ```
 
-Restart the OpenClaw gateway:
+重启 OpenClaw gateway：
 
 ```bash
 openclaw gateway restart
 ```
 
-Then launch OpenClaw from Orca or run `openclaw tui` in an Orca terminal to confirm GLM-5.2 is active.
+然后从 Orca 启动 OpenClaw 或在 Orca 终端中运行 `openclaw tui` 确认 GLM-5.2 已活跃。
 
-The key rule is simple: configure GLM-5.2 wherever the harness stores provider/model settings, then let Orca launch that harness in the right worktree.
+关键规则很简单：在 harness 存储提供商/模型设置的地方配置 GLM-5.2，然后让 Orca 在正确的 worktree 中启动该 harness。

@@ -1,79 +1,79 @@
-# Antigravity CLI setup
+# Antigravity CLI 设置
 
 Source: https://orca.dev/docs/agents/antigravity
 
-Orca launches Google's **Antigravity CLI**, whose command is `agy`. Installing the Antigravity desktop application alone does not put that command on your machine, and the separate `gemini` command is a different agent in Orca. To save and switch between several `agy` logins, see [Antigravity accounts](/docs/agents/antigravity-accounts).
+Orca 启动 Google 的 **Antigravity CLI**，其命令为 `agy`。仅安装 Antigravity 桌面应用不会将该命令放到你的机器上，而单独的 `gemini` 命令是 Orca 中不同的代理。要保存和切换多个 `agy` 登录，参见 [Antigravity accounts](/docs/agents/antigravity-accounts)。
 
-## Check the CLI first
+## 先检查 CLI
 
-Orca doesn't install `agy` for you. Install it with [Google's installer](https://antigravity.google/docs/getting-started?tab=cli), then open a new terminal so it picks up any updated `PATH`.
+Orca 不会为你安装 `agy`。用 [Google 的安装器](https://antigravity.google/docs/getting-started?tab=cli)安装，然后打开新终端以拾取任何更新的 `PATH`。
 
-On macOS or Linux (installs to `~/.local/bin/agy`):
+在 macOS 或 Linux 上（安装到 `~/.local/bin/agy`）：
 
 ```sh
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
-On Windows, in PowerShell (installs to `%LOCALAPPDATA%\agy\bin`):
+在 Windows 上，在 PowerShell 中（安装到 `%LOCALAPPDATA%\agy\bin`）：
 
 ```powershell
 irm https://antigravity.google/cli/install.ps1 | iex
 ```
 
-An Antigravity chat on a host without `agy` offers **Install**, which runs the same command in a terminal there, then **Check again**.
+没有 `agy` 的主机上的 Antigravity 聊天提供 **Install**，在该终端中运行相同命令，然后 **Check again**。
 
-## Keep it up to date
+## 保持更新
 
-Orca turns off `agy`'s background updater for the chats and terminals it starts, so `agy` never replaces itself in the middle of a chat. When a newer `agy` is out, or yours is older than chats need, Orca offers **Update**: in the chat, in **Settings → Agents**, and in **Settings → Accounts → Antigravity**. It runs `agy update`. You can also run `agy update` yourself.
+Orca 为其启动的聊天和终端关闭 `agy` 的后台更新器，使 `agy` 永远不会在聊天中途替换自己。当有更新的 `agy` 可用时，或你的版本比聊天需要的旧时，Orca 提供 **Update**：在聊天中、在 **Settings → Agents** 中、在 **Settings → Accounts → Antigravity** 中。它运行 `agy update`。你也可以自己运行 `agy update`。
 
-On Windows (PowerShell):
+在 Windows（PowerShell）上：
 
 ```powershell
 Get-Command agy -All | Select-Object CommandType, Source, Definition
 agy --version
 ```
 
-On macOS, Linux, or inside a WSL distribution:
+在 macOS、Linux 或 WSL 分发版内：
 
 ```sh
 command -v agy
 agy --version
 ```
 
-A PowerShell alias or function is not an executable Orca can launch; use the path of the actual CLI executable.
+PowerShell alias 或函数不是 Orca 能启动的可执行文件；使用实际 CLI 可执行文件的路径。
 
-Run `agy` in a project directory, complete Google's sign-in, and send a small prompt. Finding the binary or listing models with `agy models` does not prove the account can generate a reply.
+在项目目录中运行 `agy`，完成 Google 登录，发送一个小 prompt。找到二进制文件或用 `agy models` 列出模型不能证明账户能生成回复。
 
-## Find it in Orca
+## 在 Orca 中找到它
 
-Open **Settings → Agents** and click **Refresh**. This searches again for installed agents; it does not install the CLI or sign you in.
+打开 **Settings → Agents** 并点击 **Refresh**。这会重新搜索已安装的代理；不安装 CLI 也不登录。
 
-If `agy` is installed somewhere Orca does not search, expand the **Antigravity** row and enter the executable's full path in **Command**:
+如果 `agy` 安装在 Orca 不搜索的位置，展开 **Antigravity** 行并在 **Command** 中输入可执行文件的完整路径：
 
 ```text
 /opt/agent-tools/agy
 ```
 
-On Windows, a path without spaces needs no quotes (`C:\Tools\agy.exe`). Quote a path that contains spaces. PowerShell, Orca's default Windows terminal shell, also needs its `&` call operator in front of a quoted path; Command Prompt does not:
+在 Windows 上，不含空格的路径不需要引号（`C:\Tools\agy.exe`）。含空格的路径需要引号。PowerShell（Orca 的默认 Windows 终端 shell）还需要在引号路径前加 `&` 调用运算符；Command Prompt 不需要：
 
 ```text
 & "C:\Agent Tools\agy.exe"
 ```
 
-Keep launch flags out of **Command**. The field saves when you press Enter or leave it, and **Reset** restores `agy`. Once the executable exists at that path on the host, Orca lists Antigravity as installed: it appears in the New Tab menu and the new-workspace agent picker, and can be your default agent. A path Orca cannot find leaves Antigravity listed as not installed.
+将启动标志保持在 **Command** 之外。该字段在你按 Enter 或离开时保存，**Reset** 恢复为 `agy`。一旦可执行文件在该路径的主机上存在，Orca 将 Antigravity 列为已安装：出现在 New Tab 菜单和新工作区代理选择器中，可以成为你的默认代理。Orca 找不到的路径使 Antigravity 保持列为未安装。
 
-## WSL and remote hosts
+## WSL 和远程主机
 
-Install and sign in to `agy` on the machine that runs the workspace: the WSL distribution, the [SSH host](/docs/remote/ssh), or the [Remote Orca Server](/docs/remote/servers). A working CLI on your laptop does not make it available there.
+在运行工作区的机器上安装并登录 `agy`：WSL 分发版、[SSH 主机](/docs/remote/ssh)或 [Remote Orca Server](/docs/remote/servers)。你笔记本上可用的 CLI 不会使其在那里可用。
 
-On Windows, the **Command** value is shared by Windows and WSL workspaces. A Windows path does not name a Linux executable, so a WSL workspace does not find `agy` through it, and a WSL workspace that finds `agy` on its own `PATH` still launches the Windows path. If you run Antigravity in both, add the Windows install to `PATH` instead of setting **Command**. For an SSH host or Remote Orca Server, choose that host in the Settings host menu before editing **Command**; the value is stored and checked on that host.
+在 Windows 上，**Command** 值由 Windows 和 WSL 工作区共享。Windows 路径不命名 Linux 可执行文件，所以 WSL 工作区通过它找不到 `agy`，而自行在 `PATH` 上找到 `agy` 的 WSL 工作区仍启动 Windows 路径。如果你在两处都运行 Antigravity，将 Windows 安装添加到 `PATH` 而非设置 **Command**。对于 SSH 主机或 Remote Orca Server，在编辑 **Command** 前在 Settings 主机菜单中选择该主机；值存储并在该主机上检查。
 
-## API-key authentication in WSL
+## WSL 中的 API-key 认证
 
-Google sign-in is the normal way to authenticate `agy`; an API key is not required for it. If you intentionally use a Gemini API key instead, `agy` needs two things on the machine that runs it:
+Google 登录是认证 `agy` 的正常方式；API key 不是必需的。如果你有意使用 Gemini API key 代替，`agy` 需要在运行它的机器上有两样东西：
 
-1. The `GEMINI_API_KEY` environment variable.
-1. The API-key provider selected in `~/.gemini/antigravity-cli/settings.json`. Merge this into the existing JSON and keep your other settings:
+1. `GEMINI_API_KEY` 环境变量。
+2. 在 `~/.gemini/antigravity-cli/settings.json` 中选定的 API-key 提供商。将此合并到现有 JSON 中并保留你的其他设置：
 
    ```json
    {
@@ -81,11 +81,11 @@ Google sign-in is the normal way to authenticate `agy`; an API key is not requir
    }
    ```
 
-   Without this setting, `agy` may still ask for Google sign-in even when the key is present.
+   没有此设置，`agy` 可能仍要求 Google 登录，即使 key 已存在。
 
-In WSL, both belong to the **Linux user inside the distribution**. A Windows environment variable is not automatically a Linux one, and changing a Windows variable does not update an Orca instance or terminal that is already running.
+在 WSL 中，两者都属于**分发版内的 Linux 用户**。Windows 环境变量不会自动成为 Linux 变量，更改 Windows 变量不会更新已在运行的 Orca 实例或终端。
 
-The simplest setup is to export the key in the distribution's shell startup file (for example `~/.bashrc`), then open a new Orca terminal in that workspace. To forward a key you keep as a Windows environment variable instead, run this in PowerShell; use `'Machine'` instead of `'User'` for a system variable. It preserves your other `WSLENV` entries:
+最简单的设置是在分发版的 shell 启动文件中导出 key（例如 `~/.bashrc`），然后在该工作区中打开新 Orca 终端。要转发作为 Windows 环境变量保留的 key，在 PowerShell 中运行以下命令；系统变量用 `'Machine'` 代替 `'User'`。它保留你的其他 `WSLENV` 条目：
 
 ```powershell
 $env:GEMINI_API_KEY = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY', 'User')
@@ -93,26 +93,26 @@ $entries = @($env:WSLENV -split ':' | Where-Object { $_ -and ($_ -split '/')[0] 
 $env:WSLENV = ($entries + 'GEMINI_API_KEY/u') -join ':'
 ```
 
-These assignments affect only this PowerShell process and programs it starts, so quit Orca and start it from this PowerShell window for the key to reach WSL. Never put the key in the **Command** or **Arguments** fields.
+这些赋值仅影响此 PowerShell 进程及其启动的程序，所以退出 Orca 并从该 PowerShell 窗口启动它使 key 到达 WSL。永远不要把 key 放在 **Command** 或 **Arguments** 字段中。
 
-Inside the distribution, check that the key arrived without printing it, then request a short reply:
+在分发版内，检查 key 是否到达而不打印它，然后请求简短回复：
 
 ```sh
 if [ -n "${GEMINI_API_KEY:-}" ]; then echo 'API key present'; else echo 'API key missing'; fi
 agy --print 'Reply exactly AGY_AUTH_OK. Do not use tools.' --output-format json --print-timeout 30s
 ```
 
-A present key proves only that it was forwarded; a successful reply proves `agy` can authenticate and generate.
+Key 存在仅证明它被转发了；成功的回复证明 `agy` 能认证和生成。
 
-## Troubleshooting
+## 故障排除
 
-| Symptom                                                             | Next check                                                                                                                               |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| The Antigravity desktop app opens, but Orca does not list the agent | Confirm `agy --version` works; Orca needs the CLI executable.                                                                            |
-| `agy` works in a new terminal but Orca does not list it             | Click **Refresh** in **Settings → Agents**, or enter the executable's full path in **Command**.                                          |
-| A custom path with spaces is not found                              | Quote the path (with `&` in front for PowerShell), point at the executable rather than a shell alias, and keep flags out of **Command**. |
-| Works in Windows workspaces, missing in WSL                         | Install `agy` inside the distribution, and see the note above about a Windows path in **Command**.                                       |
-| A request returns 401 or `UNAUTHENTICATED`                          | Run `agy` on the same host outside Orca and complete Google's sign-in, or set up API-key authentication above.                           |
-| A model name is rejected                                            | Run `agy models` on the host and pick a model it lists.                                                                                  |
+| 症状                                                              | 下一步检查                                                                                                                                  |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Antigravity 桌面应用打开，但 Orca 不列出代理                      | 确认 `agy --version` 工作；Orca 需要 CLI 可执行文件。                                                                                        |
+| `agy` 在新终端中工作但 Orca 不列出它                              | 在 **Settings → Agents** 中点击 **Refresh**，或在 **Command** 中输入可执行文件的完整路径。                                                    |
+| 含空格的自定义路径找不到                                          | 给路径加引号（PowerShell 前加 `&`），指向可执行文件而非 shell alias，将标志保持在 **Command** 之外。                                         |
+| Windows 工作区中工作，WSL 中缺失                                  | 在分发版内安装 `agy`，参见上面关于 **Command** 中 Windows 路径的说明。                                                                       |
+| 请求返回 401 或 `UNAUTHENTICATED`                                 | 在同一主机上 Orca 外部运行 `agy` 并完成 Google 登录，或设置上面的 API-key 认证。                                                             |
+| 模型名称被拒绝                                                    | 在主机上运行 `agy models` 并选择它列出的模型。                                                                                                |
 
-When reporting a setup problem, include the Orca version, the host that runs the workspace, `agy --version`, and the error text. Remove account identifiers, keys, and private paths first.
+报告设置问题时，包含 Orca 版本、运行工作区的主机、`agy --version` 和错误文本。先移除账户标识符、密钥和私有路径。

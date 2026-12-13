@@ -1,28 +1,27 @@
-# Agent hooks & memory
+# 代理钩子与记忆
 
 Source: https://orca.dev/docs/agents/hooks-memory
 
-Orca plays nicely with the agent hook and memory conventions Claude Code and Codex already use — it reads them, respects them, and gives you a UI for the ones that make sense in an IDE context.
+Orca 与 Claude Code 和 Codex 已使用的代理钩子和记忆约定良好协作——它读取它们、尊重它们，并为在 IDE 上下文中有意义的那些提供 UI。
 
-## Per-repo hooks
+## 按仓库的钩子
 
-Orca reads each repo's `.claude/` and `.codex/` configuration. Hooks you already have will run when Orca launches the agent in a worktree of that repo.
+Orca 读取每个仓库的 `.claude/` 和 `.codex/` 配置。你已有的钩子在 Orca 于该仓库的 worktree 中启动代理时运行。
 
-## Worktree setup hooks
+## Worktree setup 钩子
 
-Configure commands to run automatically after a worktree is created — e.g. `pnpm install`, `direnv allow`, or a script that restores `.env` files. Set them under [Settings → Repository → Hooks](/docs/settings/reference).
+配置在 worktree 创建后自动运行的命令——例如 `pnpm install`、`direnv allow`，或恢复 `.env` 文件的脚本。在 [Settings → Repository → Hooks](/docs/settings/reference) 下设置它们。
 
-## Memory files
+## 记忆文件
 
-Claude's `CLAUDE.md` and Codex's `AGENTS.md` (at repo root or nested) are left alone — they belong to the agent. Orca surfaces them in the file explorer like any other file so you can edit them inline.
+Claude 的 `CLAUDE.md` 和 Codex 的 `AGENTS.md`（在仓库根目录或嵌套）保持不变——它们属于代理。Orca 在文件浏览器中像其他任何文件一样展示它们，使你可以内联编辑。
 
-## Agent status hooks
+## 代理状态钩子
 
-**Settings → Agents → Agent status hooks** controls the Orca-managed hooks that report working / waiting / done into the UI. Turning the setting off removes those managed hooks and stops reinstalling them; turning it back on restores them **without restarting Orca** (on Windows, the WSL hook relay follows the same live gate). CLI equivalents: `orca agent hooks status|on|off --json`. Orca writes its Codex hook into `~/.codex` only when something changed, instead of on every launch, so Codex stops re-prompting to approve it.
+**Settings → Agents → Agent status hooks** 控制 Orca 管理的将 working / waiting / done 报告到 UI 的钩子。关闭该设置移除那些管理的钩子并停止重新安装；重新开启恢复它们**无需重启 Orca**（在 Windows 上，WSL 钩子中继跟随相同的实时门控）。CLI 等效命令：`orca agent hooks status|on|off --json`。Orca 仅在有变化时将 Codex 钩子写入 `~/.codex`，而非每次启动时，所以 Codex 停止重新提示批准它。
 
-## Surviving a restart
+## 重启后存活
 
-Hook endpoints are written to disk (`{userData}/agent-hooks/endpoint.env` on POSIX, `endpoint.cmd` on Windows) and re-sourced on every hook invocation, so long-lived agent sessions keep reaching the live Orca server even after an app restart — no more dead-port POSTs from a PTY that outlived the previous session.
+钩子端点写入磁盘（POSIX 上为 `{userData}/agent-hooks/endpoint.env`，Windows 上为 `endpoint.cmd`）并在每次钩子调用时重新 source，所以长生命周期的代理会话即使在应用重启后也继续到达活跃的 Orca 服务器——不再有来自比上一个会话活得更久的 PTY 的死端口 POST。
 
-> The Orca CLI exposes a commented worktree status field agents can update themselves. See [Worktree
->   checkpoints](/docs/cli/worktree-checkpoints).
+> Orca CLI 暴露一个带注释的 worktree 状态字段，代理可以自己更新。参见 [Worktree checkpoints](/docs/cli/worktree-checkpoints)。

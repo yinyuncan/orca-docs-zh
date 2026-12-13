@@ -2,70 +2,70 @@
 
 Source: https://orca.dev/docs/agents/codex
 
-Codex is OpenAI's agentic CLI. Orca's Codex integration is one of the deepest in the app — usage, hot-swap, and restart all preserve account identity.
+Codex 是 OpenAI 的代理 CLI。Orca 的 Codex 集成是应用中最深的之一——用量、热切换和重启都保留账户身份。
 
-## Setup
+## 设置
 
-1. Install Codex per OpenAI's docs.
-1. Log in from any terminal.
-1. Orca reads `~/.codex` for accounts and credentials.
+1. 按照 OpenAI 的文档安装 Codex。
+2. 从任何终端登录。
+3. Orca 读取 `~/.codex` 获取账户和凭据。
 
-## Launching
+## 启动
 
-Pick **Codex** from the agent combobox. Orca launches `codex` with the worktree as `cwd` and routes auth through the currently selected account.
+从代理组合框中选择 **Codex**。Orca 以 worktree 作为 `cwd` 启动 `codex`，并通过当前选定的账户路由认证。
 
-## Account hot-swap
+## 账户热切换
 
-Many Codex users run multiple accounts to stretch rate limits. Orca's account switcher swaps the active account without re-login or config edits. See [Hot-swap Codex accounts](/docs/agents/codex-hot-swap).
+许多 Codex 用户运行多个账户来扩展速率限制。Orca 的账户切换器无需重新登录或编辑配置即可切换活跃账户。参见 [Hot-swap Codex accounts](/docs/agents/codex-hot-swap)。
 
-## System default vs extra accounts
+## 系统默认与额外账户
 
-**System default** uses your real `~/.codex` login (the same home a bare `codex` outside Orca would use). Extra accounts Orca manages get their own home under Orca's account data so credentials and rollouts stay isolated. New Codex launches follow the active account. Open Codex chats move to it before their next message; a manual switch leaves already-running terminal sessions on the home they started with until you restart them. With **Switch accounts automatically** enabled, Orca can restart eligible Codex terminals and workers on a confirmed usage limit after the current turn ends.
+**System default** 使用你真实的 `~/.codex` 登录（与 Orca 外部裸 `codex` 使用的相同主目录）。Orca 管理的额外账户在其账户数据下有自己的主目录，使凭据和 rollout 保持隔离。新的 Codex 启动跟随活跃账户。打开的 Codex 聊天在下一条消息前移到该账户；手动切换将已运行的终端会话留在它们启动时的主目录上，直到重启。启用 **Switch accounts automatically** 后，Orca 可以在确认的用量限制后、当前轮次结束后重启符合条件的 Codex 终端和工作器。
 
-## Wrapper scripts that set `CODEX_HOME`
+## 设置 `CODEX_HOME` 的包装脚本
 
-Orca installs its status hooks in the home each launch uses: `~/.codex` for **System default**, or the account's own home for extra accounts (passed as `CODEX_HOME`). If a `codex` wrapper earlier on your `PATH` always exports a different `CODEX_HOME`, Codex reads a home Orca didn't set up: status hooks never fire and account switching has no effect. To keep a custom home:
+Orca 在每次启动使用的主目录中安装其状态钩子：**System default** 用 `~/.codex`，额外账户用其自己的主目录（作为 `CODEX_HOME` 传递）。如果 `PATH` 上更早的 `codex` 包装脚本总是导出不同的 `CODEX_HOME`，Codex 读取一个 Orca 没有设置的主目录：状态钩子永远不触发，账户切换无效。要保留自定义主目录：
 
-- Make the wrapper respect a home that is already set, so extra accounts keep working:
+- 让包装脚本尊重已设置的主目录，使额外账户继续工作：
 
   ```bash
   export CODEX_HOME="${CODEX_HOME:-$HOME/.codex-openai}"
   ```
 
-- Make `~/.codex` point at your custom home (`ln -s ~/.codex-openai ~/.codex`, after moving any existing `~/.codex` aside), so System default and the wrapper read the same folder.
+- 让 `~/.codex` 指向你的自定义主目录（`ln -s ~/.codex-openai ~/.codex`，先将已有的 `~/.codex` 移开），使 System default 和包装脚本读取同一文件夹。
 
-## Codex 0.157 and later
+## Codex 0.157 及更高版本
 
-If an Orca-managed account home is too long for Codex's background daemon socket, Orca turns off that daemon for the home so Codex can start. This applies whether you launch Codex from the agent picker or type `codex` in an Orca terminal. Orca keeps the account data in place and does not change your system `~/.codex/config.toml`.
+如果 Orca 管理的账户主目录对 Codex 的后台守护进程 socket 来说太长，Orca 为该主目录关闭守护进程，使 Codex 能启动。无论你是否从代理选择器启动 Codex 或在 Orca 终端中输入 `codex` 都适用。Orca 保留账户数据不变，不更改你的系统 `~/.codex/config.toml`。
 
-In affected homes, `codex agents` and daemon-backed resume or continuation are unavailable. If Codex still reports `path must be shorter than SUN_LEN`, see [Troubleshooting](/docs/troubleshooting/faq).
+在受影响的主目录中，`codex agents` 和守护进程支持的恢复或继续不可用。如果 Codex 仍报告 `path must be shorter than SUN_LEN`，参见 [Troubleshooting](/docs/troubleshooting/faq)。
 
-## Each Codex terminal runs its own server
+## 每个 Codex 终端运行自己的服务器
 
-On Codex 0.157 and later, each Codex tab in an Orca terminal runs its own background server by default. That keeps agent status accurate for each tab and prevents closing one Codex tab from dropping the others. It applies to new terminals; terminals already open when you update keep their previous behavior until you reopen them.
+在 Codex 0.157 及更高版本上，Orca 终端中的每个 Codex 标签页默认运行自己的后台服务器。这保持每个标签页的代理状态准确，防止关闭一个 Codex 标签页丢弃其他的。适用于新终端；更新时已打开的终端保持先前的行为直到重新打开。
 
-- The trade-off: with per-tab servers, Codex's shared-server features (background runs, `codex agents`, and sessions opened from the Codex desktop app or an IDE) do not see sessions started in Orca.
-- To share Codex's server instead, turn off **Settings → Agents → Run each Codex terminal on its own server** before opening new terminals, or set `ORCA_CODEX_ISOLATE=0` (for example `export ORCA_CODEX_ISOLATE=0` in your shell startup file). Codex's agents overview is available again on the shared server.
-- When a Codex you started yourself joins the shared server, Orca shows a notice at the top of that tab. Its **Fix** turns sharing off, and on a tab opened before the update it offers to open a new terminal instead.
+- 权衡：使用按标签页服务器时，Codex 的共享服务器功能（后台运行、`codex agents`、从 Codex 桌面应用或 IDE 打开的会话）看不到在 Orca 中启动的会话。
+- 要改为共享 Codex 的服务器，在打开新终端前关闭 **Settings → Agents → Run each Codex terminal on its own server**，或设置 `ORCA_CODEX_ISOLATE=0`（例如在 shell 启动文件中 `export ORCA_CODEX_ISOLATE=0`）。Codex 的 agents 概览在共享服务器上再次可用。
+- 当你自己启动的 Codex 加入共享服务器时，Orca 在该标签页顶部显示通知。其 **Fix** 关闭共享，在更新前打开的标签页上提供打开新终端。
 
-## Nested Task subagents
+## 嵌套 Task 子代理
 
-When Codex spawns Task subagents, Orca can show them as child rows under the parent agent on the worktree agent list and [Agent Dashboard](/docs/model/agents-sessions#agent-dashboard). Expand the chevron to see each child; click a child to focus the parent terminal (subagents do not own a separate pane).
+当 Codex 生成 Task 子代理时，Orca 可以将它们显示为 worktree 代理列表和 [Agent Dashboard](/docs/model/agents-sessions#agent-dashboard) 中父代理下的子行。展开 chevron 查看每个子级；点击子级聚焦父终端（子代理不拥有单独的面板）。
 
-## Hand off to another agent
+## 移交给另一个代理
 
-From an agent terminal's header or context menu, choose **Hand off to agent**. Orca starts a fresh agent session (same or different CLI) and injects a bounded handoff prompt from the prior transcript or captured context. The original session is left alone — this is not `codex resume`.
+从代理终端的标题栏或上下文菜单中选择 **Hand off to agent**。Orca 启动一个新的代理会话（相同或不同的 CLI）并从先前的转录或捕获的上下文注入有界的交接 prompt。原始会话保持不变——这不是 `codex resume`。
 
 ## Restart chip
 
-When Codex exits, the restart chip relaunches the agent with the same account. If you swapped accounts mid-session and want to restart with the new one, use the account switcher first, then restart.
+当 Codex 退出时，restart chip 用同一账户重新启动代理。如果你在会话中途切换了账户想用新的重启，先使用账户切换器，然后重启。
 
-## Usage & rate limits
+## 用量与速率限制
 
-Orca fetches Codex usage for the active account with your existing Codex login and surfaces it in the status bar. See [Usage & rate-limit tracking](/docs/agents/usage-tracking).
+Orca 使用你现有的 Codex 登录获取活跃账户的 Codex 用量并在状态栏中显示。参见 [Usage & rate-limit tracking](/docs/agents/usage-tracking)。
 
-## Codex on Windows (WSL)
+## Windows 上的 Codex（WSL）
 
-Windows Codex runs on the same real `~/.codex` home as macOS and Linux. The first time a Codex terminal appears after you update, Orca shows a one-time notice: Codex may ask again to trust folders or approve commands, and any MCP servers you added only inside Orca need to be added again. Codex terminals that were already open keep running on Orca's previous home until you reopen them.
+Windows Codex 在与 macOS 和 Linux 相同的真实 `~/.codex` 主目录上运行。更新后首次出现 Codex 终端时，Orca 显示一次性通知：Codex 可能再次要求信任文件夹或批准命令，仅在 Orca 内添加的 MCP 服务器需要重新添加。已打开的 Codex 终端在 Orca 先前的主目录上继续运行直到重新打开。
 
-On Windows, Orca can run Codex either from your host install or from a WSL distro. Add a WSL-hosted Codex account from the account switcher — Orca creates an isolated account home inside the distro (under `~/.local/share/orca/codex-accounts/<id>/home`), maps it back to the host as a `\\wsl.localhost\<distro>\...` path for auth reads, and routes launches, hot-swap, and rate-limit fetches through the selected distro. If Codex isn't installed in the target distro, the **Add account** dialog fails with an actionable message telling you which distro is missing the binary.
+在 Windows 上，Orca 可以从你的主机安装或从 WSL 分发版运行 Codex。从账户切换器添加 WSL 托管的 Codex 账户——Orca 在分发版内创建隔离的账户主目录（在 `~/.local/share/orca/codex-accounts/<id>/home` 下），映射回主机作为 `\\wsl.localhost\<distro>\...` 路径用于认证读取，并通过选定的分发版路由启动、热切换和速率限制获取。如果 Codex 未安装在目标分发版中，**Add account** 对话框以可操作的消息失败，告诉你哪个分发版缺少二进制文件。

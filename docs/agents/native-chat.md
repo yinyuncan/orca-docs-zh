@@ -1,155 +1,153 @@
-# Chat UI (native chat)
+# Chat UI（原生聊天）
 
 Source: https://orca.dev/docs/agents/native-chat
 
-Chat UI is a conversation view with a transcript, composer, and agent controls. Choosing Chat for a supported agent starts eligible new sessions in Orca's **structured chat**, which communicates directly with the agent and keeps session state in Orca so the tab and its conversation can be restored after an app restart.
+Chat UI 是一个带有转录、组合器和代理控制的对话视图。为支持的代理选择 Chat 会在 Orca 的**结构化聊天**中启动符合条件的新会话，直接与代理通信并在 Orca 中保留会话状态，使标签页及其对话可以在应用重启后恢复。
 
-Structured chat covers **Claude**, **Codex**, **Grok**, **OpenCode** (including 2.x), **Pi**, **OMP**, **Antigravity**, **GitHub Copilot**, **Kimi Code**, **Cursor**, **Hermes**, **Kiro**, **Goose**, **Auggie**, **Gemini CLI**, **Factory Droid**, **Kilo Code**, **MiMo Code**, **Qwen Code**, and **DeepSeek Harness**. Agents without a structured implementation, and WSL or SSH sessions, use terminal-backed Chat UI or the terminal instead.
+结构化聊天覆盖 **Claude**、**Codex**、**Grok**、**OpenCode**（包括 2.x）、**Pi**、**OMP**、**Antigravity**、**GitHub Copilot**、**Kimi Code**、**Cursor**、**Hermes**、**Kiro**、**Goose**、**Auggie**、**Gemini CLI**、**Factory Droid**、**Kilo Code**、**MiMo Code**、**Qwen Code** 和 **DeepSeek Harness**。没有结构化实现的代理，以及 WSL 或 SSH 会话，使用终端支撑的 Chat UI 或终端代替。
 
-Existing terminal-backed chats use a transcript view over an agent running in a terminal. These keep their original form; changing an agent's Chat or CLI choice does not convert existing sessions.
+已有的终端支撑聊天使用在终端中运行的代理之上的转录视图。它们保持原始形式；更改代理的 Chat 或 CLI 选择不转换已有会话。
 
-## Choose Chat or CLI
+## 选择 Chat 或 CLI
 
-Chat UI is available to everyone. Open **Settings → Chat UI** or **Settings → Agents** to choose Chat or CLI for each supported agent: each row in the **Installed** list has a **Chat | CLI** choice, and you can also set a global default for agents without an individual choice.
+Chat UI 对所有人可用。打开 **Settings → Chat UI** 或 **Settings → Agents** 为每个支持的代理选择 Chat 或 CLI：**Installed** 列表中的每行有 **Chat | CLI** 选择，你也可以为没有单独选择的代理设置全局默认值。
 
-During first-run onboarding you can choose Chat UI or Terminal, select an agent, and install skills for that setup. Chat is preselected on first-run onboarding; existing users keep their launch preferences, and existing conversations keep their surface. The per-agent choice applies to starts from the desktop, including CLI, orchestration, and launches relayed from your phone. Agents whose chat runs on a program Orca downloads, such as Claude and Codex, show that download when you expand their row.
+首次运行引导期间你可以选择 Chat UI 或 Terminal、选择代理并为该设置安装技能。首次运行引导时 Chat 预选；已有用户保留其启动偏好，已有对话保留其界面。按代理的选择适用于从桌面的启动，包括 CLI、编排和从手机转发的启动。聊天运行在 Orca 下载的程序上的代理（如 Claude 和 Codex）在你展开其行时显示该下载。
 
-## Structured chat
+## 结构化聊天
 
-Structured chat is available for eligible sessions on local macOS, Linux, and native Windows, and for workspaces on a paired [Remote Orca Server](/docs/remote/servers) that owns them. WSL and SSH sessions continue to use terminal-backed Chat UI, and agents without a structured implementation stay on the terminal. Existing terminal sessions remain terminal sessions.
+结构化聊天可用于本地 macOS、Linux 和原生 Windows 上的符合条件会话，以及拥有它们的配对 [Remote Orca Server](/docs/remote/servers) 上的工作区。WSL 和 SSH 会话继续使用终端支撑的 Chat UI，没有结构化实现的代理留在终端上。已有终端会话保持为终端会话。
 
-### Agent-specific requirements & behavior
+### 按代理的要求和行为
 
-- **GitHub Copilot**: requires Copilot CLI 1.0.88 or later and sign-in; models appear after startup, and plans without a model choice use **Auto**. You can use **Continue in chat** on a supported Copilot CLI terminal session. Copilot chat offers Build and Plan modes; **Approve for me** requires CLI 1.0.119 or later.
-- **Kimi Code**: requires Kimi Code 2.5.0 or later and sign-in.
-- **Qwen Code**: requires Qwen Code 0.16.0 or later and uses the host's Qwen settings and sign-in. Its permission picker offers Ask, Accept edits, Approve for me, and Full access.
-- **Kiro**: requires Kiro CLI 3.1.0 or later and uses the host's Kiro sign-in.
-- **Gemini CLI**: requires Gemini CLI 0.68.0 or later; if signed out, sign in through the CLI first.
-- **Goose & Auggie**: Goose Chat uses the provider and credentials configured on the host. Auggie Chat uses the host's Auggie sign-in and does not offer permission modes.
-- **DeepSeek Harness**: runs structured Chat UI and Bots through official `@deepseek-ai/dsh` (`dsh --profile acp`).
-- **Hermes**: requires Hermes 0.23.0 or later on the workspace host. Start it from the New Tab menu or use **Resume in New Chat** on a terminal conversation in [Agent Session History](/docs/agents/session-history); it resumes in its original workspace and profile. Very long imports show recent messages while Hermes retains the full conversation. SSH workspaces do not support Hermes Chat; paired Remote Orca Servers do. The first chat after the Hermes gateway stops can take a minute to start.
-- **Cursor**: uses the Cursor sign-in on the host. Choose **Sign in** if needed, then select a model and its available effort and Fast options in the composer. Ask mode prompts for commands; Full access approves them. See [Cursor CLI in Orca](/docs/agents/cursor-cli).
-- **Antigravity**: runs on Google's `agy` CLI (see [Antigravity CLI setup](/docs/agents/antigravity)). If `agy` is not installed on the chat host, the chat offers **Install** to run Google's installer in a terminal, then **Check again**. Under **Settings → Antigravity → Sign in with**, you can use a Google account, a **Gemini API key** (paste and save it, or supply `GEMINI_API_KEY` in the launch environment), or **Google Agent Platform** with Application Default Credentials (run `gcloud auth application-default login` on the chat host; project and location are optional). Orca stores a saved key encrypted on that host, and saving or removing it restarts running Antigravity chats.
+- **GitHub Copilot**：需要 Copilot CLI 1.0.88 或更高版本并登录；模型在启动后出现，没有模型选择的计划使用 **Auto**。你可以在支持的 Copilot CLI 终端会话上使用 **Continue in chat**。Copilot 聊天提供 Build 和 Plan 模式；**Approve for me** 需要 CLI 1.0.119 或更高版本。
+- **Kimi Code**：需要 Kimi Code 2.5.0 或更高版本并登录。
+- **Qwen Code**：需要 Qwen Code 0.16.0 或更高版本并使用主机的 Qwen 设置和登录。其权限选择器提供 Ask、Accept edits、Approve for me 和 Full access。
+- **Kiro**：需要 Kiro CLI 3.1.0 或更高版本并使用主机的 Kiro 登录。
+- **Gemini CLI**：需要 Gemini CLI 0.68.0 或更高版本；如果已退出登录，先通过 CLI 登录。
+- **Goose & Auggie**：Goose Chat 使用主机上配置的提供商和凭据。Auggie Chat 使用主机的 Auggie 登录，不提供权限模式。
+- **DeepSeek Harness**：通过官方 `@deepseek-ai/dsh`（`dsh --profile acp`）运行结构化 Chat UI 和 Bots。
+- **Hermes**：需要工作区主机上 Hermes 0.23.0 或更高版本。从 New Tab 菜单启动或在 [Agent Session History](/docs/agents/session-history) 中对终端对话使用 **Resume in New Chat**；它在原始工作区和 profile 中恢复。非常长的导入在 Hermes 保留完整对话时显示最近的消息。SSH 工作区不支持 Hermes Chat；配对的 Remote Orca Servers 支持。Hermes gateway 停止后的第一个聊天可能需要一分钟启动。
+- **Cursor**：使用主机上的 Cursor 登录。如需要选择 **Sign in**，然后在组合器中选择模型及其可用的 effort 和 Fast 选项。Ask 模式提示命令；Full access 批准它们。参见 [Cursor CLI in Orca](/docs/agents/cursor-cli)。
+- **Antigravity**：运行在 Google 的 `agy` CLI 上（参见 [Antigravity CLI setup](/docs/agents/antigravity)）。如果聊天主机上没有安装 `agy`，聊天提供 **Install** 在终端中运行 Google 的安装器，然后 **Check again**。在 **Settings → Antigravity → Sign in with** 下，你可以使用 Google 账户、**Gemini API key**（粘贴并保存，或在启动环境中提供 `GEMINI_API_KEY`），或带 Application Default Credentials 的 **Google Agent Platform**（在聊天主机上运行 `gcloud auth application-default login`；项目和位置可选）。Orca 将保存的 key 加密存储在该主机上，保存或移除它重启运行中的 Antigravity 聊天。
 
-### Environment, appearance, and permissions
+### 环境、外观和权限
 
-The **Use your shell environment** setting controls the variables passed to new or resumed structured chats. It is on by default, so they receive exports from your login shell. Turn it off to allow only selected variable names in addition to basic shell variables such as `PATH`, locale, and `SSH_AUTH_SOCK`. Terminal-backed chat continues to use its terminal shell.
+**Use your shell environment** 设置控制传递给新或恢复的结构化聊天的变量。默认开启，所以它们从你的登录 shell 接收导出。关闭它允许仅选定的变量名加上基本 shell 变量（如 `PATH`、locale 和 `SSH_AUTH_SOCK`）。终端支撑的聊天继续使用其终端 shell。
 
-Structured chats launch the agent with the **Command** and **Arguments** saved for that agent under [Settings → Agents](/docs/settings#agents). Set the chat font, text size, code size, width, and contrast for structured chats under [Settings → Chat UI](/docs/settings#chat), or turn on **Match terminal interface** to follow your terminal's font and colors — including later theme changes. **Inline visuals** in that pane lets an agent draw charts, diagrams, and mockups inside a reply, on desktop and phone; you can open a visual in its own tab when you want more room, and Mermaid diagrams follow the chat's theme in dark mode.
+结构化聊天以 [Settings → Agents](/docs/settings/reference#agents) 中为该代理保存的 **Command** 和 **Arguments** 启动代理。在 [Settings → Chat UI](/docs/settings/reference#chat) 下设置结构化聊天的字体、文本大小、代码大小、宽度和对比度，或开启 **Match terminal interface** 跟随你终端的字体和颜色——包括后续主题更改。该面板中的 **Inline visuals** 允许代理在回复内绘制图表、示意图和模型稿，在桌面和手机上；需要更多空间时可以在自己的标签页中打开视觉效果，Mermaid 示意图在暗色模式下跟随聊天主题。
 
-Under **Settings → Agents**, choose **Manual**, **Auto**, or **Yolo** for new Claude and Codex terminal and structured-chat sessions. **Auto** lets supported agents approve routine actions themselves; use **Other agents** to choose Manual or Yolo for agents without Auto support. An existing chat keeps its own mode when you change the default or switch models.
+在 **Settings → Agents** 下，为新的 Claude 和 Codex 终端及结构化聊天会话选择 **Manual**、**Auto** 或 **Yolo**。**Auto** 让支持的代理自行批准常规操作；使用 **Other agents** 为没有 Auto 支持的代理选择 Manual 或 Yolo。更改默认值或切换模型时已有聊天保留自己的模式。
 
-- If Codex automatic review denies an action, chat explains the denial and offers **Approve once** for that action.
-- In a Codex chat running in **Ask** mode, Orca keeps workspace access read-only until Codex requests an edit. Approve that request to let the edit proceed, or start the chat in **Approve for me** or **Full access** when that is appropriate for the work. A permission choice affects the next turn; work already running keeps the permission it started with.
+- 如果 Codex 自动审查拒绝了操作，聊天解释拒绝并为该操作提供 **Approve once**。
+- 在 **Ask** 模式下运行的 Codex 聊天中，Orca 保持工作区访问只读直到 Codex 请求编辑。批准该请求让编辑继续，或在适合工作时以 **Approve for me** 或 **Full access** 启动聊天。权限选择影响下一轮；已运行的工作保留其启动时的权限。
 
-### Restart resume and deleting chats
+### 重启恢复和删除聊天
 
-Working chats resume automatically after an Orca restart on new installs. Existing users keep their saved choice; profiles that never chose remain off. Change this behavior under **Settings → Chat UI → Behavior**. If automatic resume is off, Orca offers to resume an interrupted structured chat when you reconnect. You can close that dialog and open it later from the **chats to resume** item in the status bar. The item disappears when there are no longer chats available to resume. A chat tab you close stays closed instead of reappearing on the right.
+工作聊天在新安装上 Orca 重启后自动恢复。已有用户保留其保存的选择；从未选择的 profile 保持关闭。在 **Settings → Chat UI → Behavior** 下更改此行为。如果自动恢复关闭，Orca 在你重新连接时提供恢复被中断的结构化聊天。你可以关闭该对话框并从状态栏的 **chats to resume** 项稍后打开。没有可恢复的聊天时该项消失。你关闭的聊天标签页保持关闭而非在右侧重新出现。
 
-You can permanently delete an Orca chat from its sidebar row, the bot's **Chats** tab, or [Agent Session History](/docs/agents/session-history). Deleting a running chat stops it, but workers it started keep running. A bot's live Home Chat and group rooms cannot be deleted this way.
+你可以从侧边栏行、bot 的 **Chats** 标签或 [Agent Session History](/docs/agents/session-history) 永久删除 Orca 聊天。删除运行中的聊天停止它，但它启动的工作器继续运行。Bot 的活跃 Home Chat 和群组房间不能这样删除。
 
-## Fork a response and use Plan mode
+## Fork 回复和使用 Plan 模式
 
-In a structured chat, hover the last reply in a finished turn and choose **Fork from this response**. Orca opens a new chat next to the original, with the conversation through that turn and the same workspace, agent, model, and permission mode. When an agent cannot fork a response itself, Orca carries the conversation into the new chat. On mobile, the fork action appears beside Copy. The original chat stays unchanged.
+在结构化聊天中，悬停已完成轮次的最后回复并选择 **Fork from this response**。Orca 在原始旁边打开新聊天，带有到该轮次的对话和相同的工作区、代理、模型和权限模式。当代理不能自行 fork 回复时，Orca 将对话带入新聊天。在移动端，fork 操作出现在 Copy 旁边。原始聊天保持不变。
 
-Use `/fork` to fork from the latest response. In supported chats, use `/btw` or `/side` to ask a side question in a fork beside the original chat while it keeps running. The composer marks the draft with a **Side chat** pill. Chats that open or push to a pull request can show its CI result in the conversation.
+使用 `/fork` 从最新回复 fork。在支持的聊天中，使用 `/btw` 或 `/side` 在原始聊天旁边的 fork 中提出侧问题，同时原始继续运行。组合器用 **Side chat** pill 标记草稿。打开或推送到 pull request 的聊天可以在对话中显示其 CI 结果。
 
-In a Claude or Codex structured chat, choose `/plan` from the slash menu to enter **Plan** mode. The choice applies to the next fresh turn and stays with the chat when you reopen it. Use the Plan pill's exit action to return to Build; Codex also offers `/default`. Plan mode and permissions are separate, so choose the permission level appropriate for the work. See [Settings → Chat UI](/docs/settings#chat) for chat preferences.
+在 Claude 或 Codex 结构化聊天中，从 slash 菜单选择 `/plan` 进入 **Plan** 模式。该选择应用于下一个新轮次并在重新打开时保留在聊天中。使用 Plan pill 的退出操作返回 Build；Codex 还提供 `/default`。Plan 模式和权限是分开的，所以选择适合工作的权限级别。参见 [Settings → Chat UI](/docs/settings/reference#chat) 了解聊天偏好设置。
 
-## Continue a conversation in chat or the terminal
+## 在聊天或终端中继续对话
 
-To open a saved conversation in another form:
+要以另一种形式打开保存的对话：
 
-1. Open **Agent Session History** in the right sidebar.
-1. Open the conversation's menu.
-1. Choose **Resume in New Chat** for a supported CLI conversation, or **Resume in New Terminal** for a supported chat conversation.
+1. 在右侧边栏中打开 **Agent Session History**。
+2. 打开对话的菜单。
+3. 为支持的 CLI 对话选择 **Resume in New Chat**，或为支持的聊天对话选择 **Resume in New Terminal**。
 
-Both actions open a new tab with a copy of the conversation; the original stays unchanged. For example, **Resume in New Terminal** copies a Claude or Codex chat into a new CLI session. These actions depend on the agent, saved conversation, and execution host; they are not available for every session. Once a conversation is reserved for structured chat, use the chat rather than terminal **Resume** for that session. Older Orca versions label these actions **Resume in New Native Chat** and **Resume in New CLI**.
+两个操作都打开带有对话副本的新标签页；原始保持不变。例如，**Resume in New Terminal** 将 Claude 或 Codex 聊天复制到新 CLI 会话中。这些操作取决于代理、保存的对话和执行主机；并非对每个会话都可用。一旦对话为结构化聊天保留，使用该会话的聊天而非终端 **Resume**。较旧的 Orca 版本将这些操作标记为 **Resume in New Native Chat** 和 **Resume in New CLI**。
 
-You can also right-click an open agent tab:
+你也可以右键点击打开的代理标签页：
 
-- On a structured chat tab, **Continue in terminal** starts a new terminal agent with a copy of the conversation.
-- On a supported terminal agent tab, **Continue in chat** opens the conversation in a new structured chat. The terminal pane header shows the same action as a chat button.
+- 在结构化聊天标签页上，**Continue in terminal** 以对话副本启动新终端代理。
+- 在支持的终端代理标签页上，**Continue in chat** 在新结构化聊天中打开对话。终端面板标题栏将同一操作显示为聊天按钮。
 
-These continuation actions also work for conversations on a paired **Remote Orca Server** that supports conversation-history resume. The chat and its history stay on that server. Direct SSH workspaces without an Orca runtime do not support this action. If the action is unavailable on an older server, update that server as well as the client.
+这些继续操作也适用于配对 **Remote Orca Server** 上支持对话历史恢复的对话。聊天及其历史留在该服务器上。没有 Orca 运行时的直接 SSH 工作区不支持此操作。如果操作在较旧的服务器上不可用，更新该服务器和客户端。
 
-If the terminal agent still owns the conversation, Orca asks you to stop or exit it before continuing from **Agent Session History**. Continuing in Chat does not forcibly terminate the terminal agent.
+如果终端代理仍拥有对话，Orca 要求你在从 **Agent Session History** 继续前停止或退出它。在 Chat 中继续不会强制终止终端代理。
 
-Use **Hand off to agent** in the chat header or the tab's right-click menu to hand the work to another agent. When a Claude or Codex chat reaches a usage limit with a known reset time, **Continue chats automatically when a usage limit resets** is on by default under **Settings → Chat UI → Behavior**. Orca sends a continuation after the reset; choose **Don't continue** on the limit notice to cancel it for that chat. The setting belongs to the host running the agent, and closed chats or sleeping workspaces wait until reopened or awakened. Resets more than 24 hours old require manual continuation.
+使用聊天标题栏或标签页右键菜单中的 **Hand off to agent** 将工作移交给另一个代理。当 Claude 或 Codex 聊天达到有已知重置时间的用量限制时，**Continue chats automatically when a usage limit resets** 在 **Settings → Chat UI → Behavior** 下默认开启。Orca 在重置后发送继续；在限制通知上选择 **Don't continue** 为该聊天取消。该设置属于运行代理的主机，关闭的聊天或睡眠的工作区等到重新打开或唤醒。超过 24 小时的重置需要手动继续。
 
-## Switch an existing terminal-backed chat
+## 切换已有的终端支撑聊天
 
-Structured chat tabs have no in-place terminal view; use **Continue in terminal** above instead.
+结构化聊天标签页没有就地终端视图；改用上面的 **Continue in terminal**。
 
-A terminal-backed chat is a view over a running terminal agent, so switching it does not create a new session. Use the pane header's **Show terminal** button, or **Continue in terminal** in its tab menu, to return to the terminal. Right-clicking inside a supported terminal pane offers **Continue in chat**, which shows that same terminal session as a transcript instead of creating a structured chat.
+终端支撑的聊天是运行中终端代理之上的视图，所以切换它不创建新会话。使用面板标题栏的 **Show terminal** 按钮，或其标签页菜单中的 **Continue in terminal** 返回终端。在支持的终端面板内右键点击提供 **Continue in chat**，将同一终端会话显示为转录而非创建结构化聊天。
 
-You can also switch the same terminal-backed session with **Switch between Chat UI and terminal** in **Settings → Shortcuts** (`Cmd+Shift+J` by default on macOS, `Ctrl+Shift+F11` on Windows/Linux). On Windows/Linux, `Ctrl+Shift+J` also switches when **Search everything** doesn't use it, or from terminal input under the terminal-first shortcut policy.
+你也可以用 **Settings → Shortcuts** 中的 **Switch between Chat UI and terminal** 切换同一终端支撑会话（macOS 上默认 `Cmd+Shift+J`，Windows/Linux 上 `Ctrl+Shift+F11`）。在 Windows/Linux 上，`Ctrl+Shift+J` 在 **Search everything** 不使用时也切换，或在终端优先快捷键策略下从终端输入切换。
 
-## Composer
+## 组合器
 
-- Type a message and send (or stop a working turn). Attach files or images when the host supports it. You can drag files from the file tree or your desktop onto the composer — or anywhere in the chat pane — to add them as paths the agent can read. In updated local Codex chat, paste images from the app menu or clipboard; pending images appear as removable thumbnails before you send, and you can open a thumbnail for a larger preview. Files you attach show as filename pills in the composer. Unsent draft text and attachments stay with the pane across disconnect/reconnect when the host can restore them. A settled transcript also stays on screen while the same session reconnects, instead of blanking until the fresh load finishes (desktop and mobile share that retention).
-- Open a chat image and choose **Annotate** to place numbered pins or draw boxes and add notes. Close the viewer to add the marked image and notes to your draft, then send the message when ready.
-- Select text in a file editor or terminal and use **Add to chat** from the right-click menu, or select text in a Markdown preview and use its floating **Add to chat** button. Choose an agent in the workspace or **New agent**; Orca inserts the quoted selection with its source into the target input without sending it. In terminals with right-click paste enabled, use `Ctrl`+right-click to open the menu.
-- Type `@` in the draft to pick workspace files or folders and insert them as paths the agent can read. The same suggestion popover appears on desktop and in mobile Chat UI.
-- To reply to a specific delivered message, choose **Reply** on the message or in its right-click menu. The composer shows a reply strip; click it to return to the original, or use **×** or `Escape` to cancel without losing your draft. Orca sends a short quote with your next message.
-- Press `Cmd+F` on macOS or `Ctrl+F` on Windows / Linux to find text across the chat's stored history. Select part of an agent reply and choose **Add to chat** to quote it into the composer, and press Up/Down in an empty draft to recall every prompt you sent.
-- By default, `Enter` queues a message you send while the agent is working as a card above the composer. It sends when the turn ends, unless you **Steer** it into the running turn, edit it, or delete it — you can edit a queued message in place even while the agent is asking you a question. Drag cards to reorder them. Edit a queued message with the full composer, including images, skills, and `@` files. The same cards appear above the mobile composer. Press `Cmd+Enter` / `Ctrl+Enter` to send directly into the running turn; with an empty composer, the shortcut steers the first queued message. You can also turn off **Queue follow-ups** in **Settings → Chat UI → Behavior** to reverse the default. On mobile, hold Send to choose Queue or Steer; a tap follows the host setting. Older clients or hosts without queue support send immediately. If a turn fails, queued follow-ups stay paused instead of sending into the same failure. Use **Resume** to send the next queued message, send an individual queued message, or send a new message. A successful turn lets the remaining queue continue; another failure holds it again. Queued messages keep their selected agent and options, and can resume after an app restart.
-- When a supported host has two or more queued messages, **Send all** combines them in queue order into one turn on desktop or paired mobile. If the action is unavailable, the queue header explains why.
-- **Stop** ends the turn. For Claude it ends the process, including background commands and subagents; if Codex refuses or never answers a stop request, Orca ends it too. A message the chat told you was not sent stays unsent until you choose **Retry**, and a steered message is never re-sent. An outgoing message reads **Sending…** until the host confirms it, and **Not sent** with the reason when delivery fails; a reply cut off by an Orca crash or quit reads as a finished turn with a single explanation. A reply Orca had to cut off says why and offers **Continue**, which first asks the agent to check whether its last step finished.
-- Use **Rewind to here** on a sent message (the undo action on its hover strip) to take the conversation back to that point; the message returns to the composer so you can edit and resend. Rewind needs an idle agent with nothing waiting on you, and Codex rewinds the whole turn. When a workspace file snapshot is available, you can also select **Also rewind workspace files**. This undoes both agent and manual file edits since that turn; without it, file changes stay on disk. Stop any other active chat in the workspace before restoring files.
-- In updated structured Codex chat, active tool calls show live progress while they run. When a tool finishes, its activity settles into a compact row that you can expand to inspect command or result output.
-- Tool rows identify the action they performed, including MCP and web-search work, instead of exposing internal operation names. You can stop an individual running task from its row without stopping the other tasks in the session.
-- Long sent messages fold behind a toggle, and a run of thoughts and tool calls between replies collapses into one expandable row, so a busy transcript stays readable.
-- When an agent asks a question with numbered choices, press the number key to answer; Orca advances to the next question.
-- Use the pane actions to split Chat UI or move it to another pane while keeping the same session.
-- Successful Claude and Codex edits can appear as a changed-file summary with line counts in the turn. Select a file to load its patch inline. Agent file edits also appear as inline diff cards. Click file paths and links in the transcript to open them in Orca.
-- In structured chat, `/clear` starts a fresh conversation in the same pane and keeps the earlier conversation in history. `/compact` asks the agent to reduce the current conversation context so you can continue working; Claude, Codex, Grok, OpenCode, and OMP support it. A `/compact` you send while the agent is working waits in line instead of being refused.
-- If Orca or the agent restarts while a message is being sent, Orca checks the provider transcript and settles the send when it can prove that the message arrived. If it can prove the message did not arrive, **Retry** becomes available; when the transcript cannot distinguish the outcome, Orca leaves the send marked unconfirmed rather than risking a duplicate.
-- New chats are named from their first message when Orca can generate a name; without one they stay **Claude Chat** or **Codex Chat**. By default, the chat's own agent and account generate the name; **Settings → Chat UI → Chat naming → Advanced** lets you choose another naming agent, and you can rename a structured chat tab from its tab actions. A name you set stays with the chat in [Agent Session History](/docs/agents/session-history), on your phone, and in other windows after you close the tab.
-- Type `/` at the start of a draft or after whitespace to open one grouped list of slash commands and discovered **skills**. The picker inserts the token that agent expects (`/skill` for Claude or `$skill` for Codex); `$` no longer opens a separate picker. Choosing a command mid-sentence completes the token without sending the surrounding draft. The command and skill catalog is agent-aware and shared with mobile Chat UI. On desktop, Claude command rows use descriptions and argument hints reported by the installed CLI when available.
-- Choose `/mcp` in a structured chat to see its MCP servers before the first message; they connect when you send. Claude and Codex report live status after the chat starts. Other supported agents may not report connection status. Use the tray to sign in, reconnect, or turn a server on or off when available. On a paired host, sign-in may ask you to paste the browser callback address. See [MCP servers](/docs/agents/mcp-servers) and [Skills registry & MCP](/docs/cli/skills#mcp-servers).
-- Agent-owned commands pass through to the agent instead of being rejected by the chat surface. That includes Claude `/init`, `/review`, and `/help`, plus Codex `/goal <objective>`; Orca still handles its own conversation commands such as `/clear` and `/compact`.
-- Use the **model** and options pills (thought level, **Fast mode**, and other agent-specific session options) when the agent exposes them. A **Search models…** field filters the picker when a provider exposes many models. Fast mode is a provider- and model-aware toggle; Orca shows it only when the active agent reports support and preserves the provider's supported routing. **Claude** model choices come from the **installed Claude CLI on that host** (not a hardcoded list), so new models show up after you update the CLI. **Codex** supports direct model selection from the pill (sends `/model <id>`), with bare `/model` still opening the agent picker, and offers **Ultrafast** as a speed choice. **Grok** exposes **model** (`-m` at launch, `/model` mid-session) and **reasoning effort** (`--reasoning-effort` at launch, `/effort` mid-session); the model list is probed from the signed-in Grok CLI (`grok models`) so retired ids drop out of the picker. Effort choices follow the selected model: Grok 4.6 includes **Extra high**, while Grok 4.5 stops at **High**. **Before the agent process starts**, the composer shows draft launch options (model, effort, and more) that apply on first start; after the session is live, pills that only affect a running turn stay disabled or labeled until the session is ready. In a structured chat, live values go to the agent session; in a terminal-backed chat, they go to the CLI in that tab.
-- In updated structured **Claude** chat, the ring beside the model and effort controls shows how much of the context window the conversation uses. Open it to see token counts and the space used by messages, tools, memory files, and other context. It updates during a turn and stays available when you reopen the chat.
-- Codex, Pi, and OMP say when they are signed out before you send, without disabling **Send**, so you can fix the login instead of waiting on a failed turn.
+- 输入消息并发送（或停止工作轮次）。主机支持时附加文件或图片。你可以从文件树或桌面将文件拖到组合器上——或聊天面板中的任意位置——将它们作为代理可读取的路径添加。在更新的本地 Codex 聊天中，从应用菜单或剪贴板粘贴图片；待发送的图片在发送前显示为可移除的缩略图，你可以打开缩略图查看更大的预览。附加的文件在组合器中显示为文件名 pill。未发送的草稿文本和附件在主机能恢复时跨断开/重连保留在面板中。已确定的转录在同一会话重连时也留在屏幕上，而非空白直到新加载完成（桌面和移动端共享该保留）。
+- 打开聊天图片并选择 **Annotate** 放置编号 pin 或绘制方框并添加注释。关闭查看器将标记的图片和注释添加到草稿，然后准备好时发送消息。
+- 在文件编辑器或终端中选择文本并从右键菜单使用 **Add to chat**，或在 Markdown 预览中选择文本并使用其浮动 **Add to chat** 按钮。在工作区或 **New agent** 中选择代理；Orca 将引用的选择及其来源插入目标输入而不发送。在启用右键粘贴的终端中，用 `Ctrl`+右键点击打开菜单。
+- 在草稿中输入 `@` 选择工作区文件或文件夹并作为代理可读取的路径插入。相同的选择弹出框在桌面和移动端 Chat UI 中出现。
+- 要回复特定的已送达消息，在消息上或其右键菜单中选择 **Reply**。组合器显示回复条；点击它返回原始，或使用 **×** 或 `Escape` 取消而不丢失草稿。Orca 在下一条消息中发送简短引用。
+- 按 `Cmd+F`（macOS）或 `Ctrl+F`（Windows / Linux）跨聊天的存储历史查找文本。选择代理回复的部分并选择 **Add to chat** 将其引用到组合器，在空草稿中按 Up/Down 回忆你发送的每个 prompt。
+- 默认情况下，`Enter` 将代理工作时发送的消息排队为组合器上方的卡片。它在轮次结束时发送，除非你 **Steer** 它进入运行中的轮次、编辑或删除它——你可以在代理问你问题时就地编辑排队的消息。拖拽卡片重新排序。用完整组合器编辑排队的消息，包括图片、技能和 `@` 文件。相同的卡片出现在移动端组合器上方。按 `Cmd+Enter` / `Ctrl+Enter` 直接发送到运行中的轮次；空组合器时快捷键 steer 第一个排队的消息。你也可以在 **Settings → Chat UI → Behavior** 中关闭 **Queue follow-ups** 反转默认值。在移动端，按住 Send 选择 Queue 或 Steer；点击跟随主机设置。不支持队列的较旧客户端或主机立即发送。如果轮次失败，排队的后续保持暂停而非发送到同一失败。使用 **Resume** 发送下一个排队消息、发送单个排队消息或发送新消息。成功的轮次让剩余队列继续；另一次失败再次持有它。排队的消息保留其选定的代理和选项，可以在应用重启后恢复。
+- 当支持的主机有两个或更多排队消息时，**Send all** 按队列顺序将它们合并为一个轮次，在桌面或配对移动端上。如果操作不可用，队列标题解释原因。
+- **Stop** 结束轮次。对于 Claude 它结束进程，包括后台命令和子代理；如果 Codex 拒绝或从不回答停止请求，Orca 也结束它。聊天告诉你未发送的消息保持未发送直到你选择 **Retry**，steered 的消息永不重新发送。传出消息读取 **Sending…** 直到主机确认，投递失败时读取 **Not sent** 及原因；被 Orca 崩溃或退出截断的回复读取为完成的轮次带单一解释。Orca 不得不截断的回复说明原因并提供 **Continue**，先要求代理检查其最后一步是否完成。
+- 在已发送的消息上使用 **Rewind to here**（其悬停条上的撤销操作）将对话带回该点；消息返回组合器以便编辑和重新发送。Rewind 需要空闲代理且没有等待你的内容，Codex rewind 整个轮次。当工作区文件快照可用时，你还可以选择 **Also rewind workspace files**。这撤销自该轮次以来的代理和手动文件编辑；没有它，文件更改留在磁盘上。恢复文件前停止工作区中的任何其他活跃聊天。
+- 在更新的结构化 Codex 聊天中，活跃的工具调用在运行时显示实时进度。工具完成后，其活动 settling 为紧凑的行，你可以展开检查命令或结果输出。
+- 工具行标识它们执行的操作，包括 MCP 和 web-search 工作，而非暴露内部操作名称。你可以从行中停止单个运行中的任务而不停止会话中的其他任务。
+- 长的已发送消息折叠在切换后面，回复之间的思考和工具调用序列折叠为一个可展开的行，使繁忙的转录保持可读。
+- 当代理用编号选项提出问题时，按数字键回答；Orca 前进到下一个问题。
+- 使用面板操作分屏 Chat UI 或将其移动到另一个面板，同时保持同一会话。
+- 成功的 Claude 和 Codex 编辑可以作为带有行数的已更改文件摘要出现在轮次中。选择文件内联加载其 patch。代理文件编辑也作为内联 diff 卡片出现。点击转录中的文件路径和链接在 Orca 中打开它们。
+- 在结构化聊天中，`/clear` 在同一面板中开始新对话并保留较早的对话在历史中。`/compact` 要求代理减少当前对话上下文以便继续工作；Claude、Codex、Grok、OpenCode 和 OMP 支持它。代理工作时发送的 `/compact` 排队等待而非被拒绝。
+- 如果 Orca 或代理在消息发送时重启，Orca 检查提供商转录并在能证明消息到达时 settling 发送。如果能证明消息未到达，**Retry** 可用；当转录无法区分结果时，Orca 将发送标记为未确认而非冒重复的风险。
+- 新聊天在 Orca 能生成名称时从其第一条消息命名；没有名称时保持 **Claude Chat** 或 **Codex Chat**。默认情况下，聊天自己的代理和账户生成名称；**Settings → Chat UI → Chat naming → Advanced** 让你选择另一个命名代理，你可以从标签页操作重命名结构化聊天标签页。你设置的名称在 [Agent Session History](/docs/agents/session-history)、你的手机和关闭标签页后的其他窗口中保留在聊天上。
+- 在草稿开头或空白后输入 `/` 打开一个分组的 slash 命令和发现的**技能**列表。选择器插入代理期望的 token（Claude 用 `/skill`，Codex 用 `$skill`）；`$` 不再打开单独的选择器。在句中途中选择命令完成 token 而不发送周围草稿。命令和技能目录是代理感知的，与移动端 Chat UI 共享。在桌面上，Claude 命令行使用已安装 CLI 报告的描述和参数提示（可用时）。
+- 在结构化聊天中选择 `/mcp` 在第一条消息前查看其 MCP 服务器；它们在你发送时连接。Claude 和 Codex 在聊天开始后报告实时状态。其他支持的代理可能不报告连接状态。使用托盘登录、重连或开启/关闭服务器（可用时）。在配对主机上，登录可能要求你粘贴浏览器回调地址。参见 [MCP servers](/docs/agents/mcp-servers) 和 [Skills registry & MCP](/docs/cli/skills#mcp-servers)。
+- 代理拥有的命令传递到代理而非被聊天界面拒绝。包括 Claude `/init`、`/review` 和 `/help`，加上 Codex `/goal <objective>`；Orca 仍处理自己的对话命令如 `/clear` 和 `/compact`。
+- 使用 **model** 和选项 pills（思考级别、**Fast mode** 和其他代理特定会话选项）当代理暴露它们时。**Search models…** 字段在提供商暴露许多模型时过滤选择器。Fast mode 是提供商和模型感知的切换；Orca 仅在活跃代理报告支持时显示它并保留提供商的支持路由。**Claude** 模型选择来自**该主机上已安装的 Claude CLI**（不是硬编码列表），所以更新 CLI 后新模型出现。**Codex** 支持从 pill 直接选择模型（发送 `/model <id>`），裸 `/model` 仍打开代理选择器，并提供 **Ultrafast** 作为速度选择。**Grok** 暴露 **model**（启动时 `-m`，会话中 `/model`）和 **reasoning effort**（启动时 `--reasoning-effort`，会话中 `/effort`）；模型列表从已登录的 Grok CLI 探测（`grok models`），退役的 id 从选择器中消失。Effort 选择跟随选定的模型：Grok 4.6 包含 **Extra high**，而 Grok 4.5 止于 **High**。**代理进程启动前**，组合器显示草稿启动选项（模型、effort 等）在首次启动时应用；会话活跃后，仅影响运行轮次的 pills 保持禁用或标记直到会话就绪。在结构化聊天中，实时值发送到代理会话；在终端支撑的聊天中，它们发送到该标签页中的 CLI。
+- 在更新的结构化 **Claude** 聊天中，模型和 effort 控件旁的环形显示对话使用上下文窗口的多少。打开它查看 token 计数和消息、工具、记忆文件及其他上下文使用的空间。它在轮次期间更新并在重新打开聊天时保持可用。
+- Codex、Pi 和 OMP 在你发送前说明它们何时退出登录，不禁用 **Send**，所以你可以修复登录而非等待失败的轮次。
 
-For long structured conversations, a message rail appears along the transcript edge with one marker per user prompt. Hover or focus it to preview prompts, then select one to jump back to that turn; long histories are sampled so the rail stays compact.
+对于长的结构化对话，消息轨道沿转录边缘出现，每个用户 prompt 一个标记。悬停或聚焦它预览 prompt，然后选择一个跳回该轮次；长历史被采样使轨道保持紧凑。
 
-In **Settings → Chat UI → Behavior**, choose whether sending moves the scroll position and when idle chat agents stop; select **Never** to keep them running. Stopping an idle agent does not delete its conversation. The pane header also offers chat width controls.
+在 **Settings → Chat UI → Behavior** 中，选择发送是否移动滚动位置以及空闲聊天代理何时停止；选择 **Never** 让它们继续运行。停止空闲代理不删除其对话。面板标题栏还提供聊天宽度控制。
 
-Scroll up to read older messages. Chat UI loads earlier history before you reach the top; if a page fails to load, use the retry button there. On desktop, hover a sent text message to copy it from the button beside its timestamp.
+向上滚动阅读较早的消息。Chat UI 在你到达顶部前加载更早的历史；如果某页加载失败，使用那里的重试按钮。在桌面上，悬停已发送的文本消息从其时间戳旁的按钮复制。
 
-If the same conversation is open in a terminal that might still be writing to it, Chat UI does not send a competing message. Quit the agent in that terminal or close the terminal first, then send from the chat. For Claude and Codex, once Orca can establish that the terminal agent has exited, the terminal tab can remain open.
+如果同一对话在可能仍在写入的终端中打开，Chat UI 不发送竞争消息。先退出该终端中的代理或关闭终端，然后从聊天发送。对于 Claude 和 Codex，一旦 Orca 能确定终端代理已退出，终端标签页可以保持打开。
 
-Fenced code blocks and shell commands in chat are syntax-highlighted, and each fenced block has a **Copy code** button. It copies only the snippet, not the surrounding message.
+围栏代码块和聊天中的 shell 命令有语法高亮，每个围栏块有 **Copy code** 按钮。它仅复制片段而非周围消息。
 
-## Follow agent work
+## 跟踪代理工作
 
-Structured chat keeps delegated and background work visible while the main turn is active and afterward:
+结构化聊天在主轮次活跃期间和之后保持委托和后台工作可见：
 
-- The background-task strip stays visible while work is live. Its summary counts agents, shells, monitors, workflows, and other tasks; expand it for grouped rows with names, state dots, and elapsed time. Each Claude or Codex child stays visible until its own work finishes, with its task and result in the expanded view; agent children also appear as indented rows beneath the session in the sidebar. A Codex chat can stop a background command or a subagent from its row without stopping the rest of the session, and a Grok chat can list and stop the commands it left running in the background. Grok and Pi show their subagents as subagent rows too.
-- Select a subagent in the roster, activity strip, or sidebar to open its task, live steps, and final reply in a dedicated view. Use **Back to main agent** or `Escape` to return to the previous transcript position. The roster also shows its model, current work, and result.
-- When a Claude subagent is waiting on a permission prompt, its child row reads as waiting, and the parent session reads **waiting** rather than **blocked** — matching how the CLI reports a subagent asking for approval.
-- If a structured chat stops mid-turn to ask for approval or input, Orca raises an alert for it like any other waiting agent, so you don't have to watch the transcript.
-- Claude `TodoWrite` and Codex `update_plan` updates render as inline checklists. The latest plan also appears in a collapsible progress panel above the composer.
-- The active Codex goal appears above the composer with its current state. Use the goal controls there to pause, resume, clear, or expand the objective; enter `/goal` to send the next draft as a goal.
-- A running turn has one activity row at the end of the transcript. **Thinking** means the current turn is producing reasoning; provider activity such as running a command takes precedence. Completed or interrupted durations stay with the turn across reloads and app restarts. If Orca did not observe the turn end, it omits the duration instead of estimating one.
-- Codex goal changes appear as transcript rows when a goal is set, paused, blocked, completed, stopped, or cleared. Repeated accounting updates do not add duplicate rows.
-- When a turn settles, its header can summarize the unique files changed and their additions/deletions. Expand it to reveal the existing diff cards. Answered approval and question cards remain as receipts showing your selected answer.
-- A finished turn collapses to its answer. If the agent reports a failed turn, the turn ends instead of continuing to show as running.
+- 后台任务条在工作活跃时保持可见。其摘要计数代理、shell、监视器、工作流和其他任务；展开它获取带有名称、状态圆点和经过时间的分组行。每个 Claude 或 Codex 子级保持可见直到其自己的工作完成，在展开视图中显示其任务和结果；代理子级也作为侧边栏中会话下方的缩进行出现。Codex 聊天可以从其行停止后台命令或子代理而不停止会话的其余部分，Grok 聊天可以列出和停止其在后台留下运行的命令。Grok 和 Pi 也将子代理显示为子代理行。
+- 在名册、活动条或侧边栏中选择子代理以在专用视图中打开其任务、实时步骤和最终回复。使用 **Back to main agent** 或 `Escape` 返回先前的转录位置。名册还显示其模型、当前工作和结果。
+- 当 Claude 子代理等待权限提示时，其子行读取为等待，父会话读取 **waiting** 而非 **blocked**——匹配 CLI 报告子代理请求审批的方式。
+- 如果结构化聊天在轮次中途停止以请求审批或输入，Orca 像任何其他等待代理一样为其引发警报，所以你不必 watch 转录。
+- Claude `TodoWrite` 和 Codex `update_plan` 更新渲染为内联检查清单。最新计划也出现在组合器上方的可折叠进度面板中。
+- 活跃的 Codex goal 出现在组合器上方带其当前状态。使用那里的 goal 控制暂停、恢复、清除或展开目标；输入 `/goal` 将下一个草稿作为 goal 发送。
+- 运行中的轮次在转录末尾有一个活动行。**Thinking** 表示当前轮次正在产生推理；提供商活动如运行命令优先。已完成或中断的持续时间跨重载和应用重启保留在轮次中。如果 Orca 没有观察到轮次结束，它省略持续时间而非估计一个。
+- Codex goal 更改在 goal 被设定、暂停、阻塞、完成、停止或清除时作为转录行出现。重复的记账更新不添加重复行。
+- 当轮次 settling 时，其标题可以摘要唯一更改的文件及其增/删。展开它显示已有的 diff 卡片。已回答的审批和问题卡片保持为回执显示你选择的答案。
+- 完成的轮次折叠到其答案。如果代理报告失败的轮次，轮次结束而非继续显示为运行中。
 
-When a structured chat finishes successfully in the background, Orca marks its tab and workspace unread. This does not send a desktop notification or sound. See [Notifications & Inbox](/docs/notifications/inbox) for the other attention controls.
+当结构化聊天在后台成功完成时，Orca 标记其标签页和工作区未读。这不发送桌面通知或声音。参见 [Notifications & Inbox](/docs/notifications/inbox) 了解其他注意力控制。
 
-When you select a skill from the slash-command picker, it stays visible as a pill in the draft. A skill name you type or paste manually remains ordinary text. See [Orca skills](/docs/cli/skills) for installation and updates.
+当你从 slash-command 选择器选择技能时，它作为 pill 保留在草稿中可见。手动输入或粘贴的技能名称保持普通文本。参见 [Orca skills](/docs/cli/skills) 了解安装和更新。
 
-## Questions from the agent
+## 代理的问题
 
-When Claude shows an **AskUserQuestion** (or similar structured permission/question card), Chat UI renders the question card in the transcript so you can answer from the composer path instead of treating it as a collapsed tool call. Confirm with **Submit** on the card. That includes agents running on a paired [Remote Orca Server](/docs/remote/servers) / headless host — not only local panes.
+当 Claude 显示 **AskUserQuestion**（或类似的结构化权限/问题卡片）时，Chat UI 在转录中渲染问题卡片，使你可以从组合器路径回答而非将其视为折叠的工具调用。用卡片上的 **Submit** 确认。包括运行在配对 [Remote Orca Server](/docs/remote/servers) / 无头主机上的代理——不仅是本地面板。
 
-## Availability
+## 可用性
 
-Chat UI ships on desktop for supported local and remote (paired server) agent sessions. The available agents and actions depend on the execution host and client capabilities; an older paired host or an unsupported launch can still open in the terminal. The [mobile companion](/docs/mobile/companion) reuses chat-style transcript patterns for paired sessions; the desktop menu steps above describe the desktop app.
+Chat UI 在桌面上为支持的本地和远程（配对服务器）代理会话发布。可用的代理和操作取决于执行主机和客户端能力；较旧的配对主机或不支持的启动仍可在终端中打开。[Mobile companion](/docs/mobile/companion) 为配对会话复用聊天式转录模式；上面的桌面菜单步骤描述桌面应用。
 
-> **Chat or terminal:** Chat shows the conversation: messages, tool activity, visuals and file links. The terminal shows
->   everything the agent prints, including every status line. Both are fully supported, and you can
->   switch any agent between them in **Settings → Agents**.
+> **Chat 或终端：** Chat 显示对话：消息、工具活动、视觉效果和文件链接。终端显示代理打印的所有内容，包括每个状态行。两者都完全支持，你可以在 **Settings → Agents** 中在任何代理之间切换。
