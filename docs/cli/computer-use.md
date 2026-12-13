@@ -2,15 +2,14 @@
 
 Source: https://orca.dev/docs/cli/computer-use
 
-The `orca computer` CLI lets an agent inspect and control native desktop apps — list running apps, read accessibility trees, click controls, set values, type text, scroll, and take screenshots. Use it when a task needs to operate the OS or a third-party app rather than a terminal or the built-in browser.
+`orca computer` CLI 让代理检查和控制原生桌面应用——列出运行中的应用、读取 accessibility trees、点击控件、设置值、输入文本、滚动和截屏。当任务需要操作 OS 或第三方应用（而非终端或内置浏览器）时使用它。
 
-> **Beta:** Computer use ships native helpers per platform and requires Accessibility (and on macOS, Screen
->   Recording) permission. The command surface is stable enough for skills to build against, but flag
->   names may still shift.
+> **Beta：** Computer use 按平台发布原生 helpers 并需要 Accessibility（macOS 上还需要 Screen
+>   Recording）权限。命令界面足够稳定供 skills 构建，但标志名称可能仍会变化。
 
 ## First-time setup
 
-Check the runtime and permissions:
+检查运行时和权限：
 
 ```
 orca status --json
@@ -18,11 +17,11 @@ orca computer permissions --json
 orca computer capabilities --json
 ```
 
-If `permissions` reports anything missing, grant Accessibility (and Screen Recording on macOS) to **Orca Computer Use** in System Settings, then re-run `permissions --json` to confirm.
+如果 `permissions` 报告缺失项，在 System Settings 中为 **Orca Computer Use** 授予 Accessibility（macOS 上还有 Screen Recording），然后重新运行 `permissions --json` 确认。
 
 ## Snapshot → act → snapshot
 
-Every interaction follows the same loop: read the app's current state, act on a specific element, then re-read state to verify the result.
+每次交互遵循相同的循环：读取应用当前状态、对特定元素操作，然后重新读取状态验证结果。
 
 ```
 orca computer list-apps --json
@@ -30,13 +29,13 @@ orca computer get-app-state --app com.spotify.client --json
 orca computer click --app com.spotify.client --element-index 42 --json
 ```
 
-Element indexes are scoped to the latest `get-app-state` result and may be **sparse**. In `--json` output, read the tree from `result.snapshot.treeText`. Do not invent indexes from `elementCount`. Refresh state after navigation, focus changes, scrolling, or any app re-render before reusing an index.
+Element indexes 限定到最新的 `get-app-state` 结果且可能**稀疏**。在 `--json` 输出中从 `result.snapshot.treeText` 读取树。不要从 `elementCount` 发明索引。在导航、焦点变化、滚动或任何应用重新渲染后刷新状态再复用索引。
 
-Action results return only the accessibility-tree lines that changed since the last state for that window (`~` changed, `+` added, `-` removed), marked by `snapshot.treeDiff`; pass `--full-tree` to get the whole tree. To find one control in a large window, `get-app-state --query <text>` prints only matching elements and their ancestors, and `--max-elements <n>` caps the output. A window larger than the snapshot limit shows `... N more not shown (snapshot limit)` where the tree was cut; `get-app-state --element-index <n>` reads only that element's subtree, so pass the cut-off children's parent to see them.
+操作结果仅返回自上次状态以来该窗口变化的 accessibility-tree 行（`~` changed、`+` added、`-` removed），由 `snapshot.treeDiff` 标记；传入 `--full-tree` 获取整棵树。要在大型窗口中查找一个控件，`get-app-state --query <text>` 仅打印匹配元素及其祖先，`--max-elements <n>` 限制输出。超过快照限制的窗口在树被截断处显示 `... N more not shown (snapshot limit)`；`get-app-state --element-index <n>` 仅读取该元素的子树，所以传入被截断子项的父级来查看它们。
 
 ## Waiting for the app
 
-Instead of sleeping between actions, wait for what the app should show next. `wait` returns as soon as the condition holds, prints the matching elements or windows, and fails with `wait_timeout` after `--timeout` milliseconds (default 10000, at most 120000):
+不在动作之间 sleep，而是等待应用应该显示的下一个内容。`wait` 在条件成立时立即返回、打印匹配的元素或窗口，并在 `--timeout` 毫秒后以 `wait_timeout` 失败（默认 10000，最多 120000）：
 
 ```bash
 orca computer wait --app com.apple.TextEdit --text "Saved" --json
@@ -44,7 +43,7 @@ orca computer wait --app com.apple.TextEdit --enabled "Continue" --json
 orca computer wait --app com.apple.TextEdit --window-title "Save As" --json
 ```
 
-`--text` matches element lines the same way as `get-app-state --query`. `--enabled` holds once elements containing the text exist and none of them is disabled. `--window-title` checks the window titles `list-windows` reports (on Windows, only the main window's). `wait` only reads the app and keeps checking while the app or window doesn't exist yet. `--enabled` needs a runtime whose provider marks disabled elements (`supports.observation.disabledState` in `capabilities`).
+`--text` 以与 `get-app-state --query` 相同的方式匹配元素行。`--enabled` 在包含文本的元素存在且没有一个被禁用时保持。`--window-title` 检查 `list-windows` 报告的窗口标题（Windows 上仅主窗口的）。`wait` 仅读取应用并在应用或窗口尚不存在时持续检查。`--enabled` 需要 provider 标记禁用元素的运行时（`capabilities` 中的 `supports.observation.disabledState`）。
 
 ## Multi-window apps
 
@@ -54,29 +53,29 @@ orca computer get-app-state --app com.microsoft.edgemac --window-id <id> --json
 orca computer click --app com.microsoft.edgemac --window-id <id> --element-index 12 --json
 ```
 
-Prefer stable `--window-id` when the listed id is not `none`; otherwise use `--window-index`.
+当列出的 id 不是 `none` 时优先使用稳定的 `--window-id`；否则使用 `--window-index`。
 
 ## Selecting an app
 
-Prefer bundle IDs returned by `list-apps`:
+优先使用 `list-apps` 返回的 bundle IDs：
 
 ```
 orca computer get-app-state --app com.microsoft.edgemac --json
 ```
 
-App names work when unambiguous (`--app Spotify`). Use `--app pid:<number>` only when bundle ID and name both collide.
+应用名称在无歧义时工作（`--app Spotify`）。仅在 bundle ID 和名称都冲突时使用 `--app pid:<number>`。
 
-On macOS, apps without a Dock icon, such as menu bar apps, are listed while they show a window, marked `accessory: true`.
+在 macOS 上，没有 Dock 图标的应用（如菜单栏应用）在显示窗口时被列出，标记为 `accessory: true`。
 
 ## Starting an app
 
-`list-apps` shows only running apps. To start a closed one without pulling you away from what you're doing, use `launch-app`:
+`list-apps` 仅显示运行中的应用。要启动已关闭的应用而不把你从当前工作中拉走，使用 `launch-app`：
 
 ```
 orca computer launch-app TextEdit --json
 ```
 
-It asks macOS and Windows to start the app in the background and leaves an app that's already running alone. Some apps still come forward on their own, so the result's `delivery` says whether the app ended up in front. `--activate` brings it forward instead. Linux doesn't support it yet.
+它请求 macOS 和 Windows 在后台启动应用并让已运行的应用保持不动。某些应用仍会自行前置，所以结果的 `delivery` 说明应用是否最终在前面。`--activate` 改为将其前置。Linux 尚不支持。
 
 ## Available actions
 
@@ -93,15 +92,15 @@ orca computer drag --app <app> --from-x 100 --from-y 100 --to-x 300 --to-y 300 -
 orca computer perform-secondary-action --app <app> --element-index <i> --action <name> --json
 ```
 
-Prefer semantic actions (`click`, `set-value`, `perform-secondary-action`) over raw `type-text` or `press-key` — they target accessibility elements directly and survive focus changes that keyboard input doesn't.
+优先使用语义操作（`click`、`set-value`、`perform-secondary-action`）而非原始 `type-text` 或 `press-key`——它们直接针对 accessibility 元素并在键盘输入无法存活的焦点变化中存活。
 
-`hotkey` and `press-key` refuse shortcuts that quit or close the app, log out, lock the screen, force-quit or end the session, such as `Cmd+Q`, `Shift+Cmd+Q`, `Ctrl+Cmd+Q` and `Option+Cmd+Esc` on macOS, `Alt+F4` and `Win+L` on Windows, and `Ctrl+Q`, `Alt+F4`, `Super+L` and `Ctrl+Alt+Delete` on Linux. The error code is `system_shortcut_blocked`. Pass `--allow-system-shortcut` to send one anyway.
+`hotkey` 和 `press-key` 拒绝退出或关闭应用、注销、锁屏、强制退出或结束会话的快捷键（如 macOS 上的 `Cmd+Q`、`Shift+Cmd+Q`、`Ctrl+Cmd+Q` 和 `Option+Cmd+Esc`，Windows 上的 `Alt+F4` 和 `Win+L`，Linux 上的 `Ctrl+Q`、`Alt+F4`、`Super+L` 和 `Ctrl+Alt+Delete`）。错误代码是 `system_shortcut_blocked`。传入 `--allow-system-shortcut` 仍然发送。
 
-`type-text --element-index <i>` inserts the text at that field's caret without focusing it or bringing its window forward. It works on macOS, Linux and Windows. On macOS, and for a Windows field written through its UI Automation value, a field that doesn't report its caret gets the text at the end. An app can still bring its own window forward in response, so check `action.delivery`.
+`type-text --element-index <i>` 在该字段的 caret 处插入文本而不聚焦它或将其窗口前置。在 macOS、Linux 和 Windows 上工作。在 macOS 上，以及通过 UI Automation value 写入的 Windows 字段中，不报告 caret 的字段在末尾接收文本。应用仍可以响应而前置其自身窗口，所以检查 `action.delivery`。
 
-On macOS, actions run in the background: the target app isn't brought forward, your frontmost app and key window stay put, and the pointer doesn't move, so you can keep working while an agent drives another window. Each action result reports `action.delivery` (`background` or `foreground`). Pass `--restore-window` only when an app ignores background input, such as drags in Chromium or Electron apps or games; it brings the app forward and uses the real pointer and keyboard, and the pointer goes back where it was unless you moved it meanwhile. A window that won't take focus, such as some start windows, still gets the click while nothing covers the point, and your front app comes back afterwards unless the click opened something. The bundled skill tells agents never to add it on their own: they ask you first, and error messages say the same. Popup menus and web `<select>` controls are set with `set-value` instead of a click. On Linux, element clicks through accessibility actions, `set-value`, `type-text --element-index` and secondary actions run in the background; actions that need the real pointer or the focused window are refused unless you pass `--restore-window`. On Wayland they are refused even with it, because synthetic input never reaches native windows. On Windows, element clicks, `set-value` (including sliders), scrolls and secondary actions (`Invoke`, `Toggle`, `Select`, `Expand`, `Collapse`, `ScrollToVisible`) go through UI Automation when the control supports them, without moving the pointer or sending keys. `type-text --element-index` also works there for text boxes. Some apps still bring their own window forward when driven this way (WPF apps do for most of these), so `action.delivery` reports `foreground` whenever the target window came forward. Actions that need the real mouse, such as coordinate clicks, right-clicks and drags, are refused unless you pass `--restore-window`; then only the target window comes forward and the pointer goes back where it was. Keyboard input (`type-text` without an index, `press-key`, `hotkey`, `paste-text`) is refused the same way while the window isn't in front.
+在 macOS 上，操作在后台运行：目标应用不被前置、你的最前应用和 key window 保持不动、指针不移动，所以你可以在代理驱动另一个窗口时继续工作。每个操作结果报告 `action.delivery`（`background` 或 `foreground`）。仅在应用忽略后台输入时传入 `--restore-window`（如 Chromium 或 Electron 应用中的拖拽或游戏）；它前置应用并使用真实指针和键盘，除非你同时移动了它否则指针回到原位。不接受焦点的窗口（如某些 start windows）在没有东西覆盖该点时仍接收点击，之后你的前台应用回来（除非点击打开了什么）。捆绑的 skill 告诉代理永远不要自行添加它：它们先问你，错误消息也这么说。弹出菜单和 web `<select>` 控件用 `set-value` 设置而非点击。在 Linux 上，通过 accessibility actions 的元素点击、`set-value`、`type-text --element-index` 和次要操作在后台运行；需要真实指针或聚焦窗口的操作被拒绝除非传入 `--restore-window`。在 Wayland 上即使有它也被拒绝（因为合成输入永远不到达原生窗口）。在 Windows 上，元素点击、`set-value`（包括滑块）、滚动和次要操作（`Invoke`、`Toggle`、`Select`、`Expand`、`Collapse`、`ScrollToVisible`）在控件支持时通过 UI Automation 进行（不移动指针或发送按键）。`type-text --element-index` 对文本框也在那里工作。某些应用仍以此方式驱动时前置其自身窗口（WPF 应用对大多数这些如此），所以目标窗口前置时 `action.delivery` 报告 `foreground`。需要真实鼠标的操作（如坐标点击、右键和拖拽）被拒绝除非传入 `--restore-window`；那时仅目标窗口前置且指针回到原位。键盘输入（不带索引的 `type-text`、`press-key`、`hotkey`、`paste-text`）在窗口不在前面时以相同方式被拒绝。
 
-When accessibility targeting fails, fall back carefully to coordinates:
+当 accessibility 定位失败时，小心地回退到坐标：
 
 ```bash
 orca computer click --app com.apple.Safari --x 120 --y 340 --json
@@ -110,40 +109,40 @@ orca computer drag --app <app> --from-element-index 3 --to-element-index 9 --jso
 
 ## Sensitive input
 
-Pass secrets through stdin so they don't land in shell history:
+通过 stdin 传递密钥使其不落入 shell history：
 
 ```
 printf '%s' "$TEXT" | orca computer set-value \
   --app com.apple.Safari --element-index 7 --value-stdin --json
 ```
 
-`--text-stdin` works the same way for `type-text` and `paste-text`.
+`--text-stdin` 对 `type-text` 和 `paste-text` 同样工作。
 
-On Linux and Windows, action payloads also pass briefly through a local operation file while the helper runs. Stdin keeps secrets out of shell history, but it does not hide them from every local observer; avoid sending secrets unless the task explicitly requires it.
+在 Linux 和 Windows 上，操作 payload 在 helper 运行时也短暂通过本地操作文件。Stdin 将密钥排除在 shell history 之外但不隐藏它们免受每个本地观察者的影响；除非任务明确要求否则避免发送密钥。
 
 ## Screenshots
 
-`get-app-state` returns an accessibility tree and, by default, a screenshot. With `--json`, the image bytes are written to disk and the path is returned in `screenshot.path` rather than embedded in the response. Pass `--no-screenshot` when pixels aren't needed (faster, smaller payload), or `--restore-window` to bring a hidden or minimized window into view before capture. To keep pixels but send fewer bytes, `--screenshot-scale 1` caps the image at one pixel per window point (Retina captures are otherwise two), `--screenshot-max-edge <px>` caps its longer side, and `--screenshot-format jpeg` encodes it as JPEG; `screenshot.format` and `screenshot.scale` say what came back. On macOS, a window that is minimized or hidden has no pixels, so the screenshot fails while the accessibility tree still comes back; a window on another Space is captured.
+`get-app-state` 返回 accessibility tree 和（默认）截图。用 `--json`，图像字节写入磁盘且路径在 `screenshot.path` 中返回而非嵌入响应。不需要像素时传入 `--no-screenshot`（更快、更小 payload），或 `--restore-window` 在捕获前将隐藏或最小化的窗口带入视图。要保留像素但发送更少字节：`--screenshot-scale 1` 将图像限制为每窗口点一个像素（Retina 捕获通常是两个）、`--screenshot-max-edge <px>` 限制其较长边，`--screenshot-format jpeg` 编码为 JPEG；`screenshot.format` 和 `screenshot.scale` 说明返回了什么。在 macOS 上，最小化或隐藏的窗口没有像素（截图失败但 accessibility tree 仍返回）；另一个 Space 上的窗口被捕获。
 
-On Wayland, screenshots work on KDE Plasma, Hyprland and Sway. On Hyprland and Sway they need `grim`, GdkPixbuf, and `hyprctl` or `swaymsg`; Orca finds the target window by process ID and title and captures its region, so overlapping windows can show in the image.
+在 Wayland 上，截图在 KDE Plasma、Hyprland 和 Sway 上工作。在 Hyprland 和 Sway 上需要 `grim`、GdkPixbuf 和 `hyprctl` 或 `swaymsg`；Orca 按进程 ID 和标题查找目标窗口并捕获其区域（所以重叠的窗口可能显示在图像中）。
 
-On KDE Plasma, Orca asks KWin where the window is, takes a screenshot of the desktop through `xdg-desktop-portal` (with `xdg-desktop-portal-kde`), and crops it to the window. The portal saves that screenshot in your Pictures folder; Orca reads it and deletes it. The first screenshot makes the desktop ask whether apps may take screenshots. Answer the prompt, then run `get-app-state` again. If the prompt is answered after `get-app-state` gave up waiting, the portal may leave that one screenshot in Pictures. If you deny it, screenshots keep failing until you allow them again in the desktop's permission settings. A KDE window that another window covers returns a screenshot error instead of an image of the other window.
+在 KDE Plasma 上，Orca 问 KWin 窗口在哪、通过 `xdg-desktop-portal`（带 `xdg-desktop-portal-kde`）截取桌面截图并裁剪到窗口。Portal 将截图保存在你的 Pictures 文件夹中；Orca 读取并删除它。第一次截图使桌面询问应用是否可以截图。回答提示，然后重新运行 `get-app-state`。如果在 `get-app-state` 放弃等待后回答了提示，portal 可能将该截图留在 Pictures 中。如果拒绝，截图持续失败直到你在桌面权限设置中再次允许它们。被另一个窗口覆盖的 KDE 窗口返回截图错误而非另一个窗口的图像。
 
-GNOME doesn't tell apps where windows are, so it returns a screenshot error. On any Wayland desktop, when the window is minimized or on another workspace, matches more than one window, or has a different size than its accessibility bounds, `get-app-state` returns the accessibility tree with a screenshot error.
+GNOME 不告诉应用窗口在哪，所以返回截图错误。在任何 Wayland 桌面上，当窗口最小化或在另一个工作区、匹配多个窗口，或大小与其 accessibility bounds 不同时，`get-app-state` 返回带截图错误的 accessibility tree。
 
 ## Use it from an agent
 
-The shipped `orca-computer-use` skill packages the same command surface with safety guidance. Install it into the agent's skill directory:
+发布的 `orca-computer-use` skill 将相同的命令界面与安全指导打包在一起。安装到代理的 skill 目录中：
 
 ```
 npx skills add https://github.com/stablyai/orca --skill orca-computer-use
 ```
 
-See [Skills registry & MCP](/docs/cli/skills) for how skills are picked up.
+参见 [Skills registry & MCP](/docs/cli/skills) 了解 skills 如何被发现。
 
-The skill was previously named `computer-use`. Existing Orca CLI requests using that name remain supported. Use `$orca-computer-use` for agent invocations. Orca migrates verified, unedited installations through its skill updater and preserves edited copies. The old shared folder may remain as a forwarding link for existing agent profiles.
+该 skill 之前命名为 `computer-use`。使用旧名称的现有 Orca CLI 请求仍受支持。代理调用使用 `$orca-computer-use`。Orca 通过其 skill updater 迁移已验证的未编辑安装并保留编辑过的副本。旧的共享文件夹可能作为转发链接为现有代理配置文件保留。
 
 ## Next steps
 
-- [Orca CLI overview](/docs/cli/overview) — the rest of the CLI surface (worktrees, terminal, browser).
-- [Skills registry & MCP](/docs/cli/skills) — distributing this CLI to agents.
+- [Orca CLI overview](/docs/cli/overview) — CLI 界面的其余部分（worktrees、terminal、browser）。
+- [Skills registry & MCP](/docs/cli/skills) — 将此 CLI 分发给代理。

@@ -1,12 +1,12 @@
-# Orca CLI overview
+# Orca CLI 概览
 
 Source: https://orca.dev/docs/cli/overview
 
-The Orca CLI is the `orca` command-line interface for scripting a running Orca editor from any shell. Use it to create and inspect worktrees, drive agent terminals, open files and diffs, automate the built-in browser, run scheduled automations, share HTML/Markdown artifacts, and control Orca-native tools from scripts or AI agents.
+Orca CLI 是 `orca` 命令行界面，用于从任何 shell 脚本化运行中的 Orca 编辑器。用它来创建和检查 worktrees、驱动代理终端、打开文件和 diff、自动化内置浏览器、运行计划自动化任务、分享 HTML/Markdown artifacts，以及从脚本或 AI 代理控制 Orca 原生工具。
 
-It ships with the desktop app; register it under [Settings → General → Orca CLI](/docs/settings/reference). On Linux the command is `orca-ide`, because GNOME Orca's screen reader already owns `/usr/bin/orca` — see [Install → Linux](/docs/install#linux). Orca keeps its own `orca` command first on a terminal's `PATH` even when a shell startup file adds an older global install, so scripts and agents call the CLI that matches the running app.
+它随桌面应用一起发布；在 [Settings → General → Orca CLI](/docs/settings) 下注册。在 Linux 上命令是 `orca-ide`（因为 GNOME Orca 屏幕阅读器已占用 `/usr/bin/orca`——参见 [Install → Linux](/docs/install#linux)）。Orca 即使有 shell 启动文件添加了较旧的全局安装，也将其自己的 `orca` 命令放在终端 `PATH` 的最前面，所以脚本和代理调用的 CLI 与运行中的应用匹配。
 
-Agents can install the matching Orca CLI skill with:
+代理可以安装匹配的 Orca CLI skill：
 
 ```bash
 npx skills add https://github.com/stablyai/orca --skill orca-cli
@@ -14,9 +14,9 @@ npx skills add https://github.com/stablyai/orca --skill orca-cli
 orca skills install --skill orca-cli
 ```
 
-See [Skills registry & MCP](/docs/cli/skills) for every installable Orca skill, including `orca skills install` / `orca skills update`.
+参见 [Skills registry & MCP](/docs/cli/skills) 获取每个可安装的 Orca skill（包括 `orca skills install` / `orca skills update`）。
 
-*[Figure: Orca CLI — drive worktrees, terminals, and the built-in browser from any shell]*
+*[图：Orca CLI——从任何 shell 驱动 worktrees、终端和内置浏览器]*
 
 ## Install & verify
 
@@ -38,7 +38,7 @@ orca worktree set --worktree active --pr null --json
 orca worktree rm --worktree id:<id> --force --json
 ```
 
-For selectors, setup flags, parent/child worktrees, and the broader command map, see [Orca CLI reference](/docs/cli/reference).
+对于选择器、设置标志、父/子 worktrees 和更广泛的命令映射，参见 [Orca CLI reference](/docs/cli/reference)。
 
 ## Terminal commands
 
@@ -51,11 +51,11 @@ orca terminal create --worktree path:/projects/app --command "npm test" --json
 orca terminal split --direction vertical --command "npm run dev" --json
 ```
 
-`terminal send` is for shells, dev servers and REPLs. To message another agent, use `orca orchestration send`; for tracked multi-agent work, use [Orchestration](/docs/cli/orchestration).
+`terminal send` 用于 shells、开发服务器和 REPLs。要向另一个代理发消息，使用 `orca orchestration send`；对于跟踪的多代理工作，使用 [Orchestration](/docs/cli/orchestration)。
 
 ## File commands
 
-Open files and diffs as tabs in their Orca worktree from a shell. They open without changing what you are looking at; add `--focus` to be brought to the file:
+从 shell 将文件和 diff 作为标签页打开在其 Orca worktree 中。它们打开而不改变你正在看的内容；添加 `--focus` 被带到文件处：
 
 ```
 orca file open src/App.tsx
@@ -63,23 +63,23 @@ orca file diff src/App.tsx --staged
 orca file open-changed --mode both
 ```
 
-Use `--worktree <selector>` when the shell's current directory is not inside the target worktree.
+当 shell 的当前目录不在目标 worktree 内时使用 `--worktree <selector>`。
 
 ## Browser profiles
 
-Browser profiles isolate tab session state, so a script or agent can test with different cookies, local storage, and logged-in identities. The CLI exposes profile commands under `orca tab profile`; start with `orca tab profile list --json`, then use `create`, `set`, `clone`, or `use-default` as needed.
+浏览器配置文件隔离标签页会话状态，所以脚本或代理可以用不同的 cookies、local storage 和登录身份进行测试。CLI 在 `orca tab profile` 下暴露配置文件命令；从 `orca tab profile list --json` 开始，然后按需使用 `create`、`set`、`clone` 或 `use-default`。
 
 ## Scheduled automations
 
-Use `orca automations` to create, inspect, run, and remove scheduled Orca tasks from a shell. Start with [Scheduled automations](/docs/cli/automations) when you want a recurring prompt to run against a repo or an existing worktree.
+使用 `orca automations` 从 shell 创建、检查、运行和移除计划 Orca 任务。当你想要一个重复的提示针对仓库或现有 worktree 运行时，从 [Scheduled automations](/docs/cli/automations) 开始。
 
 ## Artifacts
 
-Share HTML or Markdown as public view links through the signed-in Orca account (`orca artifacts share|update|list|delete`). Publishing follows **Settings → Artifacts → Allow publishing public artifact links**: on by default for new profiles, while profiles created before this default keep their previous setting. Command details: [CLI reference → Artifacts](/docs/cli/reference#artifacts).
+通过已登录的 Orca 账户将 HTML 或 Markdown 分享为公共视图链接（`orca artifacts share|update|list|delete`）。发布遵循 **Settings → Artifacts → Allow publishing public artifact links**：新配置文件默认开启，在此默认值之前创建的配置文件保持其之前的设置。命令详情：[CLI reference → Artifacts](/docs/cli/reference#artifacts)。
 
 ## Browser automation
 
-The CLI also drives the built-in browser with a snapshot-interact-re-snapshot loop:
+CLI 还通过 snapshot-interact-re-snapshot 循环驱动内置浏览器：
 
 ```
 orca goto --url https://example.com --json
@@ -89,7 +89,7 @@ orca fill --element @e1 --value "user@example.com" --json
 orca screenshot --json
 ```
 
-For responsive browser checks, switch the active tab to a named device profile:
+对于响应式浏览器检查，将活跃标签页切换到命名设备配置文件：
 
 ```
 orca set device --name "iPhone 12" --json
@@ -98,7 +98,7 @@ orca screenshot --json
 
 ## Mobile emulator
 
-The CLI can also drive an iOS Simulator through Orca's mobile emulator bridge. It is scoped to the active worktree, so agents and scripts can attach a simulator, list the worktree's attached devices with `orca emulator list`, tap normalized coordinates, type text, send gestures, rotate the device, and shut it down without leaving Orca.
+CLI 还可以通过 Orca 的移动端模拟器桥接驱动 iOS Simulator。它限定到活跃 worktree，所以代理和脚本可以附加模拟器、用 `orca emulator list` 列出 worktree 的已附加设备、点击归一化坐标、输入文本、发送手势、旋转设备和关闭它而不离开 Orca。
 
 ```
 orca emulator list --json
@@ -110,8 +110,8 @@ orca emulator rotate landscape_left --json
 orca emulator kill --json
 ```
 
-Use `--worktree <selector>`, `--device <udid-or-name>`, or `--emulator <id>` when a script needs an explicit target.
+当脚本需要显式目标时使用 `--worktree <selector>`、`--device <udid-or-name>` 或 `--emulator <id>`。
 
-> For the full command surface including tabs, waits, cookies, and frames, see [Orca CLI
->   reference](/docs/cli/reference), then install the Orca CLI skill (see [Skills
->   registry](/docs/cli/skills)) and point your agent at it.
+> 完整命令界面（包括标签页、等待、cookies 和 frames）参见 [Orca CLI
+>   reference](/docs/cli/reference)，然后安装 Orca CLI skill（参见 [Skills
+>   registry](/docs/cli/skills)）并指向你的代理。

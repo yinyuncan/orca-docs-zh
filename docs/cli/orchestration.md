@@ -2,35 +2,33 @@
 
 Source: https://orca.dev/docs/cli/orchestration
 
-Orchestration is Orca's structured multi-agent layer: a **Run** (namespace + coordinator inbox), **Tasks**, **Dispatches**, supervised **workers**, messages, and decision gates.
+Orchestration 是 Orca 的结构化多代理层：**Run**（命名空间 + 协调器收件箱）、**Tasks**、**Dispatches**、受监督的 **workers**、消息和决策门。
 
-Use it when you need ownership, completion tracking, or a DAG. To send another agent a one-way message, use `orca orchestration send --to <terminal handle or orca_session_id:<id>> --subject "<topic>" --body "<message>"`; it needs no Run or Task. For full ownership handoffs without supervision, use `worktree create --agent` or `agent launch` from the `orca-cli` skill.
+当你需要所有权、完成跟踪或 DAG 时使用它。要向另一个代理发送单向消息，使用 `orca orchestration send --to <terminal handle or orca_session_id:<id>> --subject "<topic>" --body "<message>"`；它不需要 Run 或 Task。对于没有监督的完整所有权交接，从 `orca-cli` skill 使用 `worktree create --agent` 或 `agent launch`。
 
-> **Experimental:** Enable orchestration under Settings → Experimental before using these commands. The experimental
->   Orchestration panel and its switch are temporarily unavailable. The CLI talks to the running Orca
->   runtime, so `orca status --json` should succeed first.
+> **Experimental：** 在使用这些命令之前在 Settings → Experimental 下启用 orchestration。实验性的
+>   Orchestration 面板及其开关暂时不可用。CLI 与运行中的 Orca 运行时通信，所以 `orca status --json` 应该先成功。
 
-> **Legacy commands retired:** `orca orchestration run` and `run-stop` (and `coordinator-start` / `coordinator-stop`) perform
->   **no effects**. They return recovery text pointing at `orca skills get orchestration --full`. Use
->   the Run + worker-start flow below.
+> **Legacy commands retired：** `orca orchestration run` 和 `run-stop`（以及 `coordinator-start` / `coordinator-stop`）执行
+>   **no effects**。它们返回指向 `orca skills get orchestration --full` 的恢复文本。使用下面的 Run + worker-start 流程。
 
-Workers can start helper workers up to the **Nested worker depth** in Settings. The default is 4; profiles previously set to 1 move to 4 once, and later choices are kept. Stopping a worker also stops its helpers.
+Workers 可以启动辅助 workers 直到 Settings 中的 **Nested worker depth**。默认是 4；之前设为 1 的配置文件一次性移到 4，之后的选择被保留。停止 worker 也停止其辅助 workers。
 
 ## Output
 
-Every orchestration command prints a short view by default: the IDs and state the next command needs, with the next step last. `--json` prints the same fields as one line of JSON (`{"ok":true,"result":{...}}`). `--full --json` prints the complete record Orca returned as pretty JSON; `--full` alone prints the longer text receipt. A failed or unconfirmed outcome exits non-zero and writes `error: <code>: <message>` to stderr.
+每个 orchestration 命令默认打印简短视图：下一个命令需要的 IDs 和状态，下一步在最后。`--json` 将相同字段打印为一行 JSON（`{"ok":true,"result":{...}}`）。`--full --json` 将 Orca 返回的完整记录打印为格式化 JSON；`--full` 单独打印较长的文本收据。失败或未确认的结果以非零退出并将 `error: <code>: <message>` 写入 stderr。
 
 ## Core model
 
-- **Run** — durable namespace and home inbox. Never schedules or places workers.
-- **Task** — a work item with a spec, dependencies, and status: `pending`, `ready`, `dispatched`, `completed`, `failed`, or `blocked`.
-- **Dispatch** — one attempt of a task on a terminal; lifecycle authority for `worker_done`.
-- **Message** — inbox mail (`status`, `dispatch`, `worker_done`, `escalation`, `question`, `heartbeat`, …).
-- **Decision gate** — a coordinator-owned question that blocks a task until it is resolved.
+- **Run** — 持久命名空间和主收件箱。永不调度或放置 workers。
+- **Task** — 带有规格、依赖和状态的工作项：`pending`、`ready`、`dispatched`、`completed`、`failed` 或 `blocked`。
+- **Dispatch** — 任务在终端上的一次尝试；`worker_done` 的生命周期权威。
+- **Message** — 收件箱邮件（`status`、`dispatch`、`worker_done`、`escalation`、`question`、`heartbeat`…）。
+- **Decision gate** — 协调器拥有的问题，阻塞任务直到解决。
 
-Completion authority comes from the active dispatch context. Worker completion messages should include both `taskId` and `dispatchId`.
+完成权威来自活跃的 dispatch 上下文。Worker 完成消息应同时包含 `taskId` 和 `dispatchId`。
 
-Task IDs printed in terminals, such as `task_...`, are clickable links. Clicking one asks the Orca runtime for the task's current dispatch and focuses the assigned terminal, including when the task lives in a remote or SSH runtime.
+终端中打印的 Task IDs（如 `task_...`）是可点击链接。点击一个向 Orca 运行时请求任务的当前 dispatch 并聚焦分配的终端（包括任务在远程或 SSH 运行时中的情况）。
 
 ## Preferred supervised loop
 
@@ -44,21 +42,21 @@ orca orchestration worker-start --task <taskId> --worktree new-child --name bill
 orca orchestration worker-start --task <taskId> --worktree current --agent claude --model <opaque-model-id> --effort high
 ```
 
-`--agent` takes any Orca agent ID enabled on the worker server, for example `claude`, `codex`, `copilot`, `cursor`, `antigravity`, `muse`, `opencode`, or `opencode2`. `--model` accepts opaque provider model IDs for Claude, Codex, Copilot, Cursor, Antigravity, Grok, Muse, and Pi (for example `--agent muse --model muse-spark-1.3`, or a model slug from `agy models` for Antigravity); Pi takes a `provider/id` selector and maps `--effort` to its own `--thinking` level (off, minimal, low, medium, high, xhigh, max); OpenCode accepts a per-launch model only in an existing worktree, when the execution host verifies its CLI version and model availability (kept to that worker without changing defaults); OpenCode effort remains unsupported. Other agents run the model from their own config. `--effort` requires `--model` and only applies when that agent/model supports the level; for Codex models newer than Orca's built-in list, `--effort` accepts the full known vocabulary (including `max` and `ultra`) when the installed Codex supports them. Neither flag can combine with `--terminal` (reuse an existing pane). Overrides apply to that launch only and show as `model` / `effort` in the start receipt (`--full --json` shows `launch.requested` / `launch.effective`). Federated starts need a worker host that advertises launch-preference support.
+`--agent` 接受在 worker 服务器上启用的任何 Orca 代理 ID（如 `claude`、`codex`、`copilot`、`cursor`、`antigravity`、`muse`、`opencode` 或 `opencode2`）。`--model` 接受 Claude、Codex、Copilot、Cursor、Antigravity、Grok、Muse 和 Pi 的不透明 provider 模型 ID；Pi 接受 `provider/id` 选择器并将 `--effort` 映射到其自身的 `--thinking` 级别（off、minimal、low、medium、high、xhigh、max）；OpenCode 仅在现有 worktree 中接受每启动模型（当执行主机验证其 CLI 版本和模型可用性时——仅保留到该 worker 而不更改默认值）。其他代理从其自身配置运行模型。`--effort` 需要 `--model` 且仅在该代理/模型支持该级别时适用；对于比 Orca 内置列表更新的 Codex 模型，`--effort` 接受完整已知词汇表（包括 `max` 和 `ultra`）。两个标志都不能与 `--terminal` 组合。覆盖仅适用于该启动并在启动收据中显示为 `model` / `effort`。
 
-For a new worktree, omit `--name` to let Orca generate one.
+对于新 worktree，省略 `--name` 让 Orca 生成一个。
 
-When [Chat UI](/docs/agents/native-chat) is on, `worker-start` launches supported agents the same way a new agent tab does: as a structured chat when the agent and host support it, otherwise as a terminal. `--terminal` still reuses an existing pane.
+当 [Chat UI](/docs/agents/native-chat) 开启时，`worker-start` 以与新代理标签页相同的方式启动支持的代理：在代理和主机支持时作为结构化聊天，否则作为终端。`--terminal` 仍复用现有面板。
 
-Orca prepares trust for a local Antigravity child worktree before starting its worker. Antigravity supervision over SSH is not supported by this trust setup. See [Supported agents](/docs/agents/supported) for its regular agent features.
+Orca 在启动本地 Antigravity 子 worktree 的 worker 之前准备信任。Antigravity 通过 SSH 的监督不与此信任设置兼容。参见 [Supported agents](/docs/agents/supported) 了解其常规代理功能。
 
-After starting workers, end your turn. Orca wakes the coordinator when a worker reports, asks, or stops. In a chat, each message arrives whole: act on it. When the wake names a `check` command (a terminal, or a chat message too large to deliver whole), run it and handle every message it prints:
+启动 workers 后，结束你的回合。Orca 在 worker 报告、询问或停止时唤醒协调器。在聊天中每条消息完整到达：对其采取行动。当唤醒命名 `check` 命令（终端，或太大无法完整投递的聊天消息）时运行它并处理其打印的每条消息：
 
 ```bash
 orca orchestration check --run <runId>
 ```
 
-Worker completion (from the worker pane; include injected IDs):
+Worker 完成（从 worker 面板；包含注入的 IDs）：
 
 ```bash
 orca orchestration send \
@@ -71,9 +69,9 @@ orca orchestration send \
   --files-modified "src/app/settings/Billing.tsx"
 ```
 
-`worker_done` requires `--outcome succeeded|failed`. `failed` means only that the worker could not finish (e.g. no access to the repo). Finished work is `succeeded` even when results are bad (e.g. tests found bugs); list the problems in the body.
+`worker_done` 需要 `--outcome succeeded|failed`。`failed` 仅意味着 worker 无法完成（如没有仓库访问权限）。即使结果不好（如测试发现 bug）也是 `succeeded`；在 body 中列出问题。
 
-Inspect / recover:
+Inspect / recover：
 
 ```bash
 orca orchestration worker-show --dispatch <dispatchId>
@@ -88,25 +86,25 @@ orca orchestration worker-keep-open --dispatch <dispatchId>
 orca orchestration worker-start --task <taskId> --retry-of <dispatchId> --agent codex
 ```
 
-When a worker stops at a permission prompt, the escalation names the prompt. Only a person can allow it, so carry on with other work until its closing message arrives; if it is holding up the task, deny it with a reason and the worker carries on another way:
+当 worker 在权限提示处停止时，escalation 命名该提示。只有人可以允许它，所以继续其他工作直到其关闭消息到达；如果它阻塞任务，用原因拒绝它让 worker 以另一种方式继续：
 
 ```bash
 orca orchestration deny --dispatch <dispatchId> --prompt <approvalId> --reason "<what to do instead>"
 ```
 
-If the user turns on **Let coordinators approve worker permission prompts** in Orca's orchestration settings, the coordinator may also allow it with a reason. The user still sees Allow and Deny, and the first answer wins. The machine running the worker applies its own setting:
+如果用户在 Orca 的编排设置中开启 **Let coordinators approve worker permission prompts**，协调器也可以用原因允许它。用户仍看到 Allow 和 Deny，第一个回答胜出。运行 worker 的机器应用其自身设置：
 
 ```bash
 orca orchestration approve --dispatch <dispatchId> --prompt <approvalId> --reason "<reason>"
 ```
 
-Do not leave completed worker terminals open just to re-read output — use `worker-read` after `worker-release`. Do not substitute a broad `terminal close` when release returns `release_pending` or `release_unknown`; follow the receipt's recovery action.
+不要仅为重新读取输出而保持完成的 worker 终端打开——在 `worker-release` 后使用 `worker-read`。当 release 返回 `release_pending` 或 `release_unknown` 时不要用宽泛的 `terminal close` 替代；遵循收据的恢复操作。
 
 ## Federated workers (optional)
 
-For a new worktree in another project or on a named machine, run `orca host list --json` (only `kind: environment` rows are paired servers; ask if a user-supplied name matches multiple host kinds, such as an SSH target and a server) and compare `orca project setups --environment local --json` with `orca project setups --environment <server-id> --json` for each paired server. Match by `projectId` and select a row on the answering machine with `setupState: ready`, a non-empty `repoId`, `kind` other than `folder`, and `hostId: local`. Pass its `repoId` as `--repo id:<repoId>`. A row whose `hostId` is not `local` describes an SSH target behind the server and cannot host a new worktree via `--on`: if that is the only setup, or a pinned machine has no usable setup, do not start it — tell the user where it is registered and why it cannot be used. Work in an existing workspace uses its exact worktree selector without `--repo`.
+对于另一个项目或命名机器上的新 worktree，运行 `orca host list --json`（仅 `kind: environment` 行是已配对服务器；当用户提供的名称匹配多种主机类型时询问）并将 `orca project setups --environment local --json` 与每个已配对服务器的 `orca project setups --environment <server-id> --json` 比较。按 `projectId` 匹配并在应答机器上选择 `setupState: ready`、非空 `repoId`、`kind` 不是 `folder`、`hostId: local` 的行。将其 `repoId` 作为 `--repo id:<repoId>` 传入。`hostId` 不是 `local` 的行描述服务器后面的 SSH 目标，不能通过 `--on` 托管新 worktree：如果那是唯一的设置，或固定机器没有可用设置，不要启动它——告诉用户它注册在哪里以及为什么不能使用。在现有工作区中工作使用其精确的 worktree 选择器而不需要 `--repo`。
 
-Honor the user's machine choice. For the full selection order and how to record placement in the Task spec, run `orca skills get orchestration --reference references/placement-and-remote.md`.
+尊重用户的机器选择。完整的选择顺序和如何在 Task spec 中记录放置位置，运行 `orca skills get orchestration --reference references/placement-and-remote.md`。
 
 ```bash
 orca orchestration worker-start \
@@ -120,9 +118,9 @@ orca orchestration worker-start \
 orca orchestration send --to dispatch:<dispatchId> --subject "Follow-up" --body "…"
 ```
 
-Use `--worktree new-child` instead to nest the server's worktree under your workspace in the sidebar. A server too old to nest across machines still starts the worker, top-level, with a `warning` in the receipt.
+使用 `--worktree new-child` 替代将服务器的 worktree 嵌套在侧边栏中你的工作区下。太旧无法跨机器嵌套的服务器仍以顶层启动 worker，收据中有 `warning`。
 
-Later commands route by Dispatch ID; do not repeat `--on`.
+后续命令按 Dispatch ID 路由；不要重复 `--on`。
 
 ## Low-level dispatch (custom topology)
 
@@ -134,13 +132,13 @@ orca orchestration dispatch --task <taskId> --to <workerHandle> --inject
 
 ## Messaging notes
 
-- Default `check` returns the bound Run's oldest unread mail as one Delivery (FIFO) and marks it handled. `--ack <deliveryId>` acknowledges a Delivery from an older Orca that does not mark it; alone it reads no new mail, and with `--wait` it then waits for and takes the next Delivery.
-- `--peek` / `--all` do not consume mail and return no `deliveryId`, so they do not drain a mailbox on their own. `--all` and a Run `--peek` show at most 100 rows. To drain, repeat plain `check` until it prints `No messages.` (with `--json`, until `messages` is empty); on an older Orca that asks for `--ack <deliveryId>`, ack each Delivery first or `check` returns it again.
-- Group addresses: `@all`, `@idle`, `@claude`, `@codex`, `@opencode`, `@gemini`, `@droid`, `@grok`, `@cursor`, `@worktree:<id>` — never for `worker_done`.
-- Every group except `@worktree:<id>` means the live Dispatches of the sender's own Run, delivered to their Dispatch mailboxes (or child Run mailboxes for nested coordinators). A sender in no Run is refused; `--run` must match the audience and never grants membership.
-- Run groups exclude their owning coordinator. A worker raising a blocker sends to `run:<id>`. `@worktree:<id>` includes coordinators in that workspace.
-- Quote PowerShell group addresses: `--to "@all"`.
-- `send` wakes its recipient. For routine progress without a message or wake, an active worker can use `orca orchestration task-update --id <taskId> --note "..."` (up to 500 characters). The note appears in worker views; older runtimes may not support it.
+- 默认 `check` 返回绑定 Run 的最旧未读邮件作为一个 Delivery（FIFO）并标记为已处理。`--ack <deliveryId>` 确认来自不标记它的较旧 Orca 的 Delivery；单独使用时不读取新邮件，与 `--wait` 一起时等待并接受下一个 Delivery。
+- `--peek` / `--all` 不消耗邮件且不返回 `deliveryId`，所以它们不会自行清空邮箱。`--all` 和 Run `--peek` 最多显示 100 行。要清空，重复普通 `check` 直到打印 `No messages.`（`--json` 时直到 `messages` 为空）；在要求 `--ack <deliveryId>` 的较旧 Orca 上，先 ack 每个 Delivery 否则 `check` 再次返回它。
+- Group addresses：`@all`、`@idle`、`@claude`、`@codex`、`@opencode`、`@gemini`、`@droid`、`@grok`、`@cursor`、`@worktree:<id>` — 永不用于 `worker_done`。
+- 除 `@worktree:<id>` 外的每个 group 意味着发送者自身 Run 的活跃 Dispatches，投递到它们的 Dispatch 邮箱（或嵌套协调器的子 Run 邮箱）。不在 Run 中的发送者被拒绝；`--run` 必须匹配受众且永不授予成员资格。
+- Run groups 排除其拥有协调器。Worker 提出阻塞项发送到 `run:<id>`。`@worktree:<id>` 包含该工作区中的协调器。
+- PowerShell group addresses 加引号：`--to "@all"`。
+- `send` 唤醒其接收者。对于没有消息或唤醒的常规进度，活跃 worker 可以使用 `orca orchestration task-update --id <taskId> --note "..."`（最多 500 字符）。笔记出现在 worker 视图中；较旧运行时可能不支持它。
 
 ```bash
 orca orchestration send --to @all --subject "Heads up" --body "Pausing dispatches for a review."
@@ -148,16 +146,16 @@ orca orchestration send --to @idle --subject "Anyone free?"
 orca orchestration send --to @codex --subject "Codex workers in this Run only"
 ```
 
-While a wait is active, the CLI emits small JSON heartbeat lines to stderr every 15 seconds. Stdout remains the final command result.
+等待活跃时，CLI 每 15 秒向 stderr 发出小的 JSON heartbeat 行。Stdout 保持为最终命令结果。
 
 ## Worker contract
 
-Dispatched workers receive a preamble that tells them how to communicate with the coordinator:
+Dispatched workers 收到一个前言告诉它们如何与协调器通信：
 
-- Send `worker_done` exactly once, even on failure, with `--outcome`.
-- Include a short `--body` summary: what was done, what was found, and what remains.
-- Include both task and dispatch IDs so stale retries cannot complete the wrong dispatch.
-- Use `orca orchestration ask` for questions instead of local TUI prompts, then end your turn. Orca wakes you with the answer as mail: in a chat it arrives whole, unless it is too large for one chat message; whenever the wake names a `check` command, run it.
+- 恰好发送一次 `worker_done`（即使失败），带 `--outcome`。
+- 包含简短的 `--body` 摘要：做了什么、发现了什么、还剩什么。
+- 同时包含 task 和 dispatch IDs 使过期的重试不能完成错误的 dispatch。
+- 使用 `orca orchestration ask` 代替本地 TUI 提示提出问题，然后结束你的回合。Orca 用答案作为邮件唤醒你：在聊天中它完整到达（除非太大无法作为一条聊天消息）；每当唤醒命名 `check` 命令时运行它。
 
 ```bash
 orca orchestration ask \
@@ -165,11 +163,11 @@ orca orchestration ask \
   --options "shared,page-only"
 ```
 
-`ask` records the question and returns at once with `pending: true`. Add `--wait` (or `--resume <message_id>`) to block until the answer instead; with `--json`, read it with `jq -r .result.answer`.
+`ask` 记录问题并立即返回 `pending: true`。添加 `--wait`（或 `--resume <message_id>`）阻塞直到答案；`--json` 时用 `jq -r .result.answer` 读取。
 
 ## Decision gates
 
-Use `ask` for worker-to-coordinator questions. Use explicit gates when the coordinator has created a task DAG and wants to block a task until a decision is recorded:
+使用 `ask` 进行 worker-to-coordinator 问题。当协调器创建了任务 DAG 并想阻塞任务直到记录决策时使用显式门：
 
 ```bash
 orca orchestration gate-create \
@@ -180,7 +178,7 @@ orca orchestration gate-create \
 orca orchestration gate-resolve --id <gateId> --resolution "yes"
 ```
 
-The first resolution is kept. Repeating it succeeds; a different resolution fails with `answer_conflict`.
+第一个 resolution 被保留。重复它成功；不同的 resolution 以 `answer_conflict` 失败。
 
 ## Recovery
 
@@ -191,7 +189,7 @@ orca orchestration task-list
 orca orchestration task-update --id <taskId> --status blocked --result '{"reason":"waiting on credentials"}'
 ```
 
-Reset only when you are intentionally abandoning orchestration state:
+仅在你故意放弃编排状态时重置：
 
 ```bash
 orca orchestration reset --tasks
@@ -199,27 +197,27 @@ orca orchestration reset --messages
 orca orchestration reset --all
 ```
 
-`reset` affects runtime-global orchestration state. Do not run it while another coordinator is active unless that is the intended cleanup.
+`reset` 影响运行时全局编排状态。不要在另一个协调器活跃时运行它（除非那是预期的清理）。
 
 ## When a worker ends
 
-- **Settled** means the Dispatch attempt (and, on `worker_done`, its Task) has an outcome: `worker_done` completes (`succeeded`) or fails (`failed`) both. If a terminal worker exits without reporting, Orca fails the Dispatch (returning the Task to `ready`, or failing it if the circuit breaker trips) and mails the coordinator. An `exited` `stopReason` confirms process exit. A `lost` `stopReason` can follow a pane close, restart recovery that could not confirm exit or continuation, or another lost-connection path — inspect `worker-show` before sending mail or retrying, because the original agent may still be running.
-- **Ended** means the session is dormant, not destroyed. A finished worker can auto-close while its agent rests unless kept open (`--keep-open` or `worker-keep-open`), without changing the Task's outcome. Records persist. On local Orca and paired servers advertising `orchestration.remote-owned-workers.v1`, `send --to dispatch:<id>` can reuse an eligible open agent, reopen a resumable session, or start a follow-up Task; the receipt says what occurred. Only legacy paired-server attachments refuse `send` with `dispatch_inactive`, in which case start new work with `worker-start --on <server>`.
-- **Destroyed** requires proof the process is gone. `worker-stop` settles an unsettled worker only on confirmed stop or exit; otherwise it exits 1 with `stop_unknown` (inspect `worker-show` before acting again). `worker-release` performs post-completion cleanup for a settled worker (and reclaims a live terminal left by a failed start): `release_pending` retries after inventory or reconnect, while `release_unknown` exits 1 — inspect `worker-show` and retry without `--retry-request` (a fresh request ID). The settled-worker sweep releases only proven exits.
+- **Settled** 意味着 Dispatch 尝试（以及 `worker_done` 时的 Task）有结果：`worker_done` 完成（`succeeded`）或失败（`failed`）两者。如果终端 worker 退出而未报告，Orca 使 Dispatch 失败（将 Task 返回 `ready`，或在断路器跳闸时使其失败）并邮件协调器。`exited` `stopReason` 确认进程退出。`lost` `stopReason` 可能跟在面板关闭、无法确认退出或继续的重启恢复，或其他丢失连接路径之后——在发送邮件或重试前检查 `worker-show`（因为原始代理可能仍在运行）。
+- **Ended** 意味着会话休眠而非销毁。完成的 worker 可以在其代理休息时自动关闭（除非保持打开——`--keep-open` 或 `worker-keep-open`），不改变 Task 的结果。记录持久化。在本地 Orca 和广告 `orchestration.remote-owned-workers.v1` 的已配对服务器上，`send --to dispatch:<id>` 可以复用符合条件的打开代理、重新打开可恢复会话或启动后续 Task；收据说明发生了什么。仅旧版已配对服务器附加以 `dispatch_inactive` 拒绝 `send`（此时用 `worker-start --on <server>` 开始新工作）。
+- **Destroyed** 需要进程消失的证据。`worker-stop` 仅在确认停止或退出时结算未结算的 worker；否则以 `stop_unknown` 退出 1（在再次行动前检查 `worker-show`）。`worker-release` 为已结算的 worker 执行完成后清理（并回收失败启动留下的活跃终端）：`release_pending` 在清单或重连后重试，`release_unknown` 退出 1——检查 `worker-show` 并在不带 `--retry-request` 的情况下重试（新的请求 ID）。已结算 worker 的扫描仅释放已证明退出的。
 
-Silence, a timeout, or `unverifiable` liveness supplies no proof of exit; a settled Task can still have live or unverifiable resources. `worker-abandon` fences the assignment without killing the process or proving exit. For the full state glossary, run `orca skills get orchestration --reference references/worker-teardown.md`.
+沉默、超时或 `unverifiable` 活性不提供退出证据；已结算的 Task 仍可能有活跃或不可验证的资源。`worker-abandon` 在不杀死进程或证明退出的情况下限制分配。完整状态词汇表运行 `orca skills get orchestration --reference references/worker-teardown.md`。
 
 ## Choosing the right command
 
-Use `orca orchestration send` for a one-way message to another agent. For ordinary mail, a chat receives the whole message with its sender header (a message too large for one chat message gets a note to run `orca orchestration check` instead), Orca never types your words into a terminal agent's input (it reads mail through `check`), and the receipt means the mail was stored, not read. A send to a finished worker's `dispatch:<id>` can instead start a follow-up Task on local Orca or a paired server with `orchestration.remote-owned-workers.v1`; the receipt says which (do not pass `--on` for a Dispatch follow-up). Only legacy paired-server attachments refuse `send` with `dispatch_inactive`; on that refusal, start new work with `worker-start --on <server>`. Use `orca terminal send` for shells, dev servers and REPLs, never to message an agent.
+使用 `orca orchestration send` 向另一个代理发送单向消息。对于普通邮件，聊天接收完整消息及其发送者头（太大无法作为一条聊天消息的消息收到运行 `orca orchestration check` 的笔记），Orca 永不将你的文字键入终端代理的输入（它通过 `check` 读取邮件），收据意味着邮件被存储而非读取。对完成 worker 的 `dispatch:<id>` 发送可以在本地 Orca 或有 `orchestration.remote-owned-workers.v1` 的已配对服务器上启动后续 Task；收据说明哪个（Dispatch follow-up 不传 `--on`）。仅旧版已配对服务器附加以 `dispatch_inactive` 拒绝 `send`；在该拒绝时，用 `worker-start --on <server>` 开始新工作。使用 `orca terminal send` 用于 shells、开发服务器和 REPLs，永不用来给代理发消息。
 
-Use `orca orchestration worker-start` (or `dispatch --inject`) when a worker must report `worker_done`, ask questions through the coordinator, and be tracked by task ID.
+当 worker 必须报告 `worker_done`、通过协调器提问并被 task ID 跟踪时使用 `orca orchestration worker-start`（或 `dispatch --inject`）。
 
-Use `orca orchestration run-create` + tasks + workers when you want a durable Run namespace and supervised multi-agent loop — not the retired `orchestration run` command.
+当你想要持久的 Run 命名空间和受监督的多代理循环时使用 `orca orchestration run-create` + tasks + workers——不是已退役的 `orchestration run` 命令。
 
 ## Full guide
 
-Command flags evolve with the app. After install, agents should run:
+Command flags 随应用演变。安装后，代理应运行：
 
 ```bash
 orca skills get orchestration --full

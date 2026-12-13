@@ -2,45 +2,43 @@
 
 Source: https://orca.dev/docs/cli/reference
 
-The `orca` CLI talks to a running Orca runtime. Use it when a shell script or agent needs to inspect worktrees, launch terminals, open files, automate the built-in browser, or report progress back into Orca.
+`orca` CLI 与运行中的 Orca 运行时通信。当 shell 脚本或代理需要检查 worktrees、启动终端、打开文件、自动化内置浏览器或将进度报告回 Orca 时使用它。
 
 ## Verify the runtime
 
-Register the CLI under [Settings → General → Orca CLI](/docs/settings/reference), then check that it can reach Orca.
+在 [Settings → General → Orca CLI](/docs/settings) 下注册 CLI，然后检查它是否能到达 Orca。
 
-> **On Linux the command is orca-ide:** GNOME Orca — the screen reader that ships with most GNOME desktops — already owns `/usr/bin/orca`,
->   so Orca's Linux CLI installs as `orca-ide`. Do not check for it with `command -v orca`: that
->   succeeds on a GNOME desktop and resolves to the screen reader, not to Orca. This page writes
->   `orca` throughout — read it as `orca-ide` on Linux. See [Install → Linux](/docs/install#linux).
+> **On Linux the command is orca-ide：** GNOME Orca（大多数 GNOME 桌面附带的屏幕阅读器）已经拥有 `/usr/bin/orca`，
+>   所以 Orca 的 Linux CLI 安装为 `orca-ide`。不要用 `command -v orca` 检查：它在 GNOME 桌面上成功并解析到屏幕阅读器而非 Orca。本页全程写 `orca`——在 Linux 上读作 `orca-ide`。参见 [Install → Linux](/docs/install#linux)。
 
-On macOS and Windows:
+在 macOS 和 Windows 上：
 
 ```bash
 command -v orca
 orca status --json
 ```
 
-On Linux:
+在 Linux 上：
 
 ```bash
 command -v orca-ide
 orca-ide status --json
 ```
 
-If Orca is not already running:
+如果 Orca 尚未运行：
 
 ```bash
 orca open --json
 orca status --json
 ```
 
-`orca open` starts Orca without taking keyboard focus from the app you're using. If an Orca window is already open, it does nothing.
+`orca open` 启动 Orca 而不从你使用的应用夺走键盘焦点。如果 Orca 窗口已打开则不执行任何操作。
 
-Use `--json` when another tool will parse the result. Human-readable output is for quick terminal checks.
+当另一个工具解析结果时使用 `--json`。人类可读输出用于快速终端检查。
 
 ## Selectors
 
-Most commands accept selectors instead of requiring long IDs:
+大多数命令接受选择器而非要求长 ID：
 
 ```bash
 orca repo show --repo id:<repoId> --json
@@ -50,27 +48,27 @@ orca worktree show --worktree branch:feature-name --json
 orca worktree show --worktree issue:123 --json
 ```
 
-`active` and `current` resolve to the enclosing Orca-managed worktree from the shell's current directory or terminal context. Use explicit selectors in scripts that may run outside the target worktree. For remote runtimes, prefer full server-side selectors such as `id:<repoId>::<absolute-worktree-path>` or `path:<absolute-server-path>` because the local shell's current directory may not exist on the runtime host.
+`active` 和 `current` 从 shell 的当前目录或终端上下文解析到外围的 Orca 托管 worktree。在可能在目标 worktree 外部运行的脚本中使用显式选择器。对于远程运行时，优先使用完整的服务端选择器（如 `id:<repoId>::<absolute-worktree-path>` 或 `path:<absolute-server-path>`），因为本地 shell 的当前目录可能不存在于运行时主机上。
 
 ## Choose a host
 
-List every machine the current Orca host can target and the selector for each one:
+列出当前 Orca 主机可以定位的每台机器及其选择器：
 
 ```bash
 orca host list --json
 ```
 
-The result includes this machine, its registered [SSH targets](/docs/remote/ssh), and paired [Remote Orca Servers](/docs/remote/servers). Use `--host local` for this machine, `--host ssh:<target-id>` for an SSH target, and `--environment <server-name>` for a paired server. SSH rows include the detected remote platform (`linux`, `darwin`, or `win32`) after the target connects; older or disconnected targets report `platform unknown`. They also include `connected` and, when known, the SSH lifecycle `connectionStatus`. If you put a machine name on the wrong selector, Orca reports the matching machine and the flag to use instead of returning an empty result.
+结果包含此机器、其注册的 [SSH targets](/docs/ssh) 和已配对的 [Remote Orca Servers](/docs/remote-servers)。使用 `--host local` 为此机器，`--host ssh:<target-id>` 为 SSH 目标，`--environment <server-name>` 为已配对服务器。SSH 行在目标连接后包含检测到的远程平台（`linux`、`darwin` 或 `win32`）；较旧或断开的目标报告 `platform unknown`。它们还包含 `connected` 和（已知时）SSH 生命周期 `connectionStatus`。如果你将机器名放在错误的选择器上，Orca 报告匹配的机器和应使用的标志而非返回空结果。
 
-`--host` also takes the bare name shown in the `name` column, on either axis — `--host trader-local` reaches the same machine as `--host ssh:ssh-1783599077486-fyasux`. Names resolve only when they are unique: a name held by two SSH targets, by two paired servers, or by one of each is refused, and the error hands back the id form for each candidate — `--host ssh:<target-id>` for an SSH target and `--host runtime:<environment-id>` for a paired server. Use those to settle it, since `--environment <server-name>` cannot separate two servers sharing a name.
+`--host` 也接受 `name` 列中显示的裸名称——两个轴上都是如此——`--host trader-local` 到达与 `--host ssh:ssh-1783599077486-fyasux` 相同的机器。名称仅在唯一时解析：被两个 SSH 目标、两个已配对服务器或各一个持有的名称被拒绝，错误交回每个候选的 id 形式——SSH 目标的 `--host ssh:<target-id>` 和已配对服务器的 `--host runtime:<environment-id>`。使用那些来解决（因为 `--environment <server-name>` 无法分隔共享名称的两个服务器）。
 
-Remove a saved SSH target with the id `orca host list` prints:
+用 `orca host list` 打印的 id 移除已保存的 SSH 目标：
 
 ```bash
 orca host rm --host ssh:<target-id> --json
 ```
 
-It removes the target the same way Settings does, so the passive `~/.ssh/config` import does not add the alias back on the next launch. It takes only the `ssh:<target-id>` form, not the bare name, because it deletes data. It refuses `--host local`, paired servers (use `orca environment rm`), and an id this Orca host does not have.
+它以与 Settings 相同的方式移除目标（所以被动 `~/.ssh/config` 导入不在下次启动时添加回别名）。它仅接受 `ssh:<target-id>` 形式而非裸名称（因为它删除数据）。拒绝 `--host local`、已配对服务器（使用 `orca environment rm`）和此 Orca 主机没有的 id。
 
 ## Runtime commands
 
@@ -85,10 +83,9 @@ orca serve service uninstall --json
 orca serve restore resume --json
 ```
 
-`orca serve` starts a runtime server in the foreground without opening the desktop window. Use it for [Remote Orca Servers](/docs/remote/servers) or headless environments, and stop it with `Ctrl-C`. It accepts clients from localhost, LAN and Tailscale addresses; add `--allow-public` to accept public internet addresses too.
-Use `--bind <literal-ip>` to choose the listening interface; `--pairing-address` changes the address advertised to clients.
+`orca serve` 在前台启动运行时服务器而不打开桌面窗口。用于 [Remote Orca Servers](/docs/remote-servers) 或无头环境，用 `Ctrl-C` 停止。它接受来自 localhost、LAN 和 Tailscale 地址的客户端；添加 `--allow-public` 也接受公共互联网地址。使用 `--bind <literal-ip>` 选择监听接口；`--pairing-address` 更改向客户端广告的地址。
 
-`orca serve --supervise` is for service managers: the server restarts itself with growing delays instead of exiting when it stops, waits while an update replaces the app, and gives up after repeated failures. `orca serve service install` writes a per-user LaunchAgent (macOS) or systemd user unit (Linux) that runs `orca serve --supervise --no-pairing` for this profile; `orca serve service status` reports whether it is running, and `orca serve service uninstall` stops and removes it. `orca serve restore resume` clears a pause on automatic terminal restores and lists restores an older client asked for. None of these are available on Windows yet, and the service and supervisor commands need the Orca app installed on the machine. See [Remote Orca Servers → `orca serve` as a service](/docs/remote-servers#orca-serve-as-a-service).
+`orca serve --supervise` 用于服务管理器：服务器以递增延迟重启自身而非在停止时退出、在更新替换应用时等待，并在重复失败后放弃。`orca serve service install` 写入每用户 LaunchAgent（macOS）或 systemd user unit（Linux）为此 profile 运行 `orca serve --supervise --no-pairing`；`orca serve service status` 报告是否在运行，`orca serve service uninstall` 停止并移除它。`orca serve restore resume` 清除自动终端恢复的暂停并列出较旧客户端请求的恢复。这些在 Windows 上尚不可用，服务和监督命令需要机器上安装的 Orca 应用。参见 [Remote Orca Servers → `orca serve` as a service](/docs/remote-servers#orca-serve-as-a-service)。
 
 ## Repos
 
@@ -103,15 +100,15 @@ orca repo hide --repo id:<repoId> --json
 orca repo unhide --repo id:<repoId> --json
 ```
 
-Set the repo base ref before creating lots of worktrees so new tasks branch from the right place by default.
+在创建大量 worktrees 之前设置 repo base ref，使新任务默认从正确的位置分支。
 
-`repo hide` takes a project out of the sidebar, project pickers and the workspace switcher without stopping anything: its terminals, agents and automations keep running, `repo list` still lists it with `hiddenAt` set, and commands that name it keep working. Hiding applies to one host's copy of a project; add `--host <host>` to pick which copy when it is set up on several. On a paired Orca server the setting lives on that server, so hiding a project there hides it for everyone connected to it. `repo unhide`, or the Hidden projects list at the bottom of the sidebar, shows it again.
+`repo hide` 将项目从侧边栏、项目选择器和工作区切换器中取出而不停止任何东西：其终端、代理和自动化任务继续运行，`repo list` 仍列出它（带 `hiddenAt`），命名它的命令继续工作。隐藏适用于一个主机上的项目副本；在多个主机上设置时添加 `--host <host>` 选择哪个副本。在已配对 Orca 服务器上该设置存在于该服务器上（所以在那里隐藏项目为每个连接的人隐藏）。`repo unhide`，或侧边栏底部的 Hidden projects 列表，重新显示它。
 
-`repo add` defaults to `--kind git`. Use `--kind folder` to open an ordinary directory, including a repo-tool root containing separate Git repositories, as a folder workspace without Git worktrees or source control. With `--environment`, use an absolute path on that Orca server.
+`repo add` 默认 `--kind git`。使用 `--kind folder` 将普通目录（包括包含独立 Git 仓库的 repo-tool root）作为文件夹工作区打开（无 Git worktrees 或 source control）。与 `--environment` 一起使用时在该 Orca 服务器上使用绝对路径。
 
 ## Session search
 
-Search indexed agent transcripts on the selected Orca host from the shell:
+从 shell 搜索选定 Orca 主机上已索引的代理转录：
 
 ```bash
 orca search "rate limit" --scope conversation --limit 20 --json
@@ -119,7 +116,7 @@ orca search "migration" --agent codex --since 2026-08-01T00:00:00Z --sort newest
 orca search --index-status --json
 ```
 
-Quote a multi-word query or pass `--query "<text>"`. `--scope conversation` and `--scope all` (default) search user and assistant turns (excluding tool output). `--fresh` refreshes the index before searching; `--limit`, `--cursor`, `--agent`, `--path`, `--since` (ISO 8601 timestamp with offset), and `--sort relevance|newest` narrow or page results. `--index-status` reports indexing state without running a query. Searches run against one host — this machine by default, or a paired server via `--environment <selector>`.
+多词查询加引号或传入 `--query "<text>"`。`--scope conversation` 和 `--scope all`（默认）搜索用户和助手回合（排除工具输出）。`--fresh` 在搜索前刷新索引；`--limit`、`--cursor`、`--agent`、`--path`、`--since`（带偏移的 ISO 8601 时间戳）和 `--sort relevance|newest` 缩小或分页结果。`--index-status` 报告索引状态而不运行查询。搜索针对一个主机——默认此机器，或通过 `--environment <selector>` 的已配对服务器。
 
 ## Worktrees
 
@@ -135,17 +132,17 @@ orca worktree set --worktree active --workspace-status in-review --unread --json
 orca worktree rm --worktree id:<worktreeId> --force --json
 ```
 
-When `worktree create` runs from inside an Orca-managed worktree, Orca records the new worktree as a child when it can infer the relationship. Pass `--parent-worktree active` to be explicit, or `--no-parent` when the new work is independent.
+当 `worktree create` 从 Orca 托管的 worktree 内运行时，Orca 在能推断关系时将新 worktree 记录为子级。传入 `--parent-worktree active` 显式指定，或在新工作独立时传入 `--no-parent`。
 
-Pass `--branch DAT-111-fix-login` to name the Git branch yourself instead of applying the configured branch prefix. `--name` still sets the workspace name and `--base-branch` the starting ref. If that branch already exists and cannot be reused, or the workspace path is already taken, Orca appends a numeric suffix to both, as it does in the new-workspace composer, so `--name task --branch exact` can produce branch `exact-2` even when `exact` is free.
+传入 `--branch DAT-111-fix-login` 自己命名 Git 分支而非应用配置的分支前缀。`--name` 仍设置工作区名称，`--base-branch` 设置起始 ref。如果该分支已存在且无法复用，或工作区路径已被占用，Orca 为两者追加数字后缀（与 new-workspace composer 中一样），所以 `--name task --branch exact` 可以产生分支 `exact-2`（即使 `exact` 空闲）。
 
-`worktree set --unread` puts the unread dot on the workspace in the sidebar, the same one Orca shows when an agent finishes; `--read` clears it.
+`worktree set --unread` 在侧边栏的工作区上放置未读点（与代理完成时 Orca 显示的相同）；`--read` 清除它。
 
-`worktree rm` exits 1 when Orca keeps the workspace because Git lists a checkout at its path or could not be checked; `--json` still reports `removed: false` with `replacementCheckoutAtPath: true`.
+`worktree rm` 在 Orca 因 Git 在其路径列出 checkout 或无法检查而保留工作区时退出 1；`--json` 仍报告 `removed: false` 带 `replacementCheckoutAtPath: true`。
 
-`worktree rm` also works from a terminal or agent session inside the workspace it removes. Orca runs its checks first (archive hook, uncommitted changes), answers with `removing: true` and `stopsCaller: true`, and only then stops that workspace's terminals and agent sessions, including the caller, and removes it. A refusal from those checks still reaches the caller, and nothing is stopped. A failure after the answer, such as a terminal that will not stop without `--force`, Git refusing the delete, or a companion cleanup error, reaches only the Orca log and can leave the workspace in place or partially removed. An Orca too old to answer first refuses instead, and nothing is removed.
+`worktree rm` 也从其移除的工作区内的终端或代理会话工作。Orca 先运行其检查（archive hook、未提交的更改），回答 `removing: true` 和 `stopsCaller: true`，然后才停止该工作区的终端和代理会话（包括调用者）并移除它。来自这些检查的拒绝仍到达调用者且什么都不被停止。回答后的失败（如不带 `--force` 无法停止的终端、Git 拒绝删除，或 companion 清理错误）仅到达 Orca 日志且可能留下工作区在原位或部分移除。太旧无法先回答的 Orca 改为拒绝且不移除任何东西。
 
-Agent startup flags:
+Agent startup flags：
 
 ```bash
 orca worktree create --name review-api --agent claude --setup run --json
@@ -153,9 +150,9 @@ orca worktree create --name quick-check --agent codex --prompt "Summarize the di
 orca worktree create --name hidden-setup --setup inherit --json
 ```
 
-`--agent` launches the selected agent in the first terminal. `--prompt` sends initial work to that agent. `--setup run|skip|inherit` controls repo setup hooks; `inherit` follows the repo policy.
+`--agent` 在第一个终端中启动选定的代理。`--prompt` 向该代理发送初始工作。`--setup run|skip|inherit` 控制 repo setup hooks；`inherit` 遵循 repo 策略。
 
-Link issues and reviews using the existing workspace metadata:
+使用现有工作区元数据链接 issues 和 reviews：
 
 ```bash
 orca worktree create --repo id:<repoId> --name review-task --pr 123 --json
@@ -165,11 +162,11 @@ orca worktree set --worktree active --gitlab-issue https://gitlab.example.com/gr
 orca worktree set --worktree active --pr null --gitlab-mr null --json
 ```
 
-`--pr` is a GitHub pull request number. `--gitlab-issue` accepts an issue number or `#42`; `--gitlab-mr` accepts a merge request number or `!77`. Numbers must be positive safe integers. The GitLab flags also accept HTTP(S) issue or merge request URLs, including self-hosted instances and nested groups. The URL's host and project must match the workspace's stored GitLab source context or the repository's stored remote. If that identity is missing or different, the command fails before updating metadata. A URL cannot choose another project, change the checkout, or fetch a review branch.
+`--pr` 是 GitHub pull request 编号。`--gitlab-issue` 接受 issue 编号或 `#42`；`--gitlab-mr` 接受 merge request 编号或 `!77`。编号必须是正安全整数。GitLab 标志也接受 HTTP(S) issue 或 merge request URL（包括自托管实例和嵌套分组）。URL 的主机和项目必须匹配工作区存储的 GitLab source context 或仓库存储的 remote。如果该身份缺失或不同，命令在更新元数据之前失败。URL 不能选择另一个项目、更改 checkout 或获取 review 分支。
 
-Omitting a flag leaves its link unchanged. On `set`, literal `null` clears only the named link; `create` refuses `null`. Each provider has separate fields, so setting a GitLab issue or merge request preserves GitHub and Linear links.
+省略标志使其链接保持不变。在 `set` 上字面 `null` 仅清除命名的链接；`create` 拒绝 `null`。每个 provider 有单独的字段（所以设置 GitLab issue 或 merge request 保留 GitHub 和 Linear 链接）。
 
-Folder-based repositories can store numeric links through these commands, but a number does not supply a provider host or project. Without existing source context or a stored remote, pasted GitLab URLs are refused and provider details or clickable links may be unavailable. These flags use fields already supported by the runtime; an older runtime that predates a field may ignore it, so check `worktree show --json` after writing to an older host.
+基于文件夹的仓库可以通过这些命令存储数字链接，但编号不提供 provider 主机或项目。没有现有 source context 或存储的 remote 时，粘贴的 GitLab URL 被拒绝且 provider 详情或可点击链接可能不可用。这些标志使用运行时已支持的字段；早于某字段的较旧运行时可能忽略它（写入较旧主机后检查 `worktree show --json`）。
 
 ### Workspace cleanup
 
@@ -179,7 +176,7 @@ orca workspace cleanup run --json
 orca workspace cleanup report --json
 ```
 
-`preview` shows what your cleanup rules would remove now and why every other workspace stays. `run` applies the rules now: each workspace is checked again right before removal and nothing is forced. `report` lists recent runs and when the next one is due. With no rule on, nothing is removed. With **Delete Orca chats when a workspace is deleted** (Settings > Agents, on by default for new installs) on, `run` also deletes Orca chats from workspaces that no longer exist; **Delete Claude Code and Codex history when a workspace is deleted** does the same for those agents' transcripts. Rules are opt-in and set in Orca settings — these commands never change them; see [Automatic workspace cleanup](/docs/model/worktrees#automatic-workspace-cleanup) before enabling them. Add `--environment <id>` to run them on a paired server.
+`preview` 显示你的清理规则现在会移除什么以及每个其他工作区为什么保留。`run` 立即应用规则：每个工作区在移除前再次检查且不强制任何东西。`report` 列出近期运行和下次到期时间。没有规则开启时什么都不移除。**Delete Orca chats when a workspace is deleted**（Settings > Agents，新安装默认开启）开启时，`run` 也从不再存在的工作区删除 Orca 聊天；**Delete Claude Code and Codex history when a workspace is deleted** 对这些代理的转录做同样的事。规则是 opt-in 的且在 Orca 设置中设置——这些命令永不更改它们；启用前参见 [Automatic workspace cleanup](/docs/model/worktrees#automatic-workspace-cleanup)。添加 `--environment <id>` 在已配对服务器上运行。
 
 ## Ports
 
@@ -189,11 +186,11 @@ orca ports --worktree branch:feature/login --json
 orca ports --all
 ```
 
-`ports` lists the listening ports Orca tied to a workspace, from the host the workspace runs on. It defaults to the workspace that contains the current directory. Each row has `port`, `pid`, `processName`, `connectHost`, `protocol`, how Orca matched it (`owner.confidence`: `cwd` or `command`), and `advertisedUrl` when the dev server printed one in an Orca terminal. `--all` lists every listener on that host. Native folder workspaces need `--all`, because Orca does not tie ports to them. If `unavailableReason` is set, the scan could not run on that host; SSH workspaces opened directly from the desktop report this for now, while a workspace on a managed Orca server is scanned on that server.
+`ports` 从工作区运行的主机列出 Orca 绑定到工作区的监听端口。默认为包含当前目录的工作区。每行有 `port`、`pid`、`processName`、`connectHost`、`protocol`、Orca 如何匹配它（`owner.confidence`：`cwd` 或 `command`），以及开发服务器在 Orca 终端中打印时的 `advertisedUrl`。`--all` 列出该主机上的每个监听器。原生文件夹工作区需要 `--all`（因为 Orca 不绑定端口到它们）。如果设置了 `unavailableReason`，扫描无法在该主机上运行；从桌面直接打开的 SSH 工作区目前报告此项，而托管 Orca 服务器上的工作区在该服务器上扫描。
 
 ## References
 
-A workspace can link multiple reviews and issues, including sources outside its repository.
+工作区可以链接多个 reviews 和 issues（包括其仓库外部的源）。
 
 ```bash
 orca reference list --worktree name:api --json
@@ -204,20 +201,20 @@ orca worktree create --name fix --reference https://github.com/acme/api/pull/512
 orca reference find STA-1234 --json
 ```
 
-- **Writes:** full URLs only; no custom shorthand. `remove --key` supports older entries without URLs. Source-unknown legacy links cannot match an exact URL; native issue keys remain searchable when stored. Duplicate adds and absent removals are no-ops. Unrelated links and current selection are preserved. Older hosts without safe delta merging refuse writes.
-- **Create:** repeat `--reference`; incompatible with `--pr`, `--issue`, `--linear-issue`, `--gitlab-issue`, and `--gitlab-mr`. References persist before setup or agent startup.
-- **Find:** a full URL or native issue key; bare numbers are rejected. Keys search all matching sources. Reads stored metadata, without provider requests or conversation searches. Use `orca search` for conversation text.
-- **Scope:** `--worktree` selects a worktree or folder workspace. Find also accepts `--repo` instead, plus `--include-archived` and `--limit` (default 50 workspaces). `truncated: true` means more matched. Remote selectors refer to the execution host; `current` is local only.
-- **Output:** list returns `references` with opaque `key` and `selected`; writes also return `changes`. Worktree show/list/ps retain `linkedItems`. Find returns workspace matches and agents with `linked`, `liveness`, and available `terminal`/`mailbox` addresses. `linked: false` means ownership is unknown; sharing a workspace is insufficient evidence.
+- **Writes：** 仅完整 URL；无自定义简写。`remove --key` 支持没有 URL 的较旧条目。源未知的旧链接无法匹配精确 URL；存储时原生 issue keys 可搜索。重复添加和缺失移除是 no-ops。无关链接和当前选择被保留。没有安全增量合并的较旧主机拒绝写入。
+- **Create：** 重复 `--reference`；与 `--pr`、`--issue`、`--linear-issue`、`--gitlab-issue` 和 `--gitlab-mr` 不兼容。References 在 setup 或代理启动之前持久化。
+- **Find：** 完整 URL 或原生 issue key；裸编号被拒绝。Keys 搜索所有匹配的源。读取存储的元数据（无 provider 请求或对话搜索）。对话文本使用 `orca search`。
+- **Scope：** `--worktree` 选择 worktree 或文件夹工作区。Find 也接受 `--repo`，加上 `--include-archived` 和 `--limit`（默认 50 个工作区）。`truncated: true` 意味着更多匹配。远程选择器引用执行主机；`current` 仅本地。
+- **Output：** list 返回带不透明 `key` 和 `selected` 的 `references`；writes 还返回 `changes`。Worktree show/list/ps 保留 `linkedItems`。Find 返回工作区匹配和代理（带 `linked`、`liveness`，以及可用的 `terminal`/`mailbox` 地址）。`linked: false` 意味着所有权未知；共享工作区不足以作为证据。
 
-Choose an agent from `find`, then use its exact address:
+从 `find` 选择代理，然后使用其精确地址：
 
 ```bash
 orca orchestration send --to '<terminal-from-find>' --subject 'Status' --body 'Status?' --type question
 orca orchestration send --to '<mailbox-from-find>' --subject 'Status' --body 'Status?' --type question
 ```
 
-Mailboxes are `dispatch:<id>` or `orca_session_id:<id>`; a `run:<id>` addresses a coordinator. Find never sends messages or assigns ownership. Adding references from a shell does not associate that shell with an agent.
+Mailboxes 是 `dispatch:<id>` 或 `orca_session_id:<id>`；`run:<id>` 寻址协调器。Find 永不发送消息或分配所有权。从 shell 添加 references 不将 shell 与代理关联。
 
 ## Terminals
 
@@ -238,23 +235,18 @@ orca terminal close --terminal <handle> --json
 orca terminal close --worktree active --all --json
 ```
 
-Omit `--terminal` to target the active terminal in the current worktree. Read before sending when you are not sure what the terminal is waiting for.
+省略 `--terminal` 以定位当前 worktree 中的活跃终端。不确定终端在等什么时先读取再发送。
 
-Close stops the process as part of removing the terminal. Use `--terminal <handle>` for one
-terminal, or `--worktree <selector> --all` to durably close every terminal in exactly that
-workspace, including its saved layouts and agent-resume records. Use workspace Sleep when those
-terminals should resume later. If the execution host cannot confirm that every PTY stopped, bulk
-close returns a failing `unverifiable` result rather than claiming the processes exited.
-`terminal stop` remains only for compatibility with older tooling.
+Close 作为移除终端的一部分停止进程。使用 `--terminal <handle>` 为单个终端，或 `--worktree <selector> --all` 持久关闭该工作区中的每个终端（包括其保存的布局和代理恢复记录）。当那些终端应该以后恢复时使用工作区 Sleep。如果执行主机无法确认每个 PTY 停止，批量 close 返回失败的 `unverifiable` 结果而非声称进程已退出。`terminal stop` 仅为与较旧工具的兼容性保留。
 
-> **Terminal handles:** Terminal handles are runtime-scoped. If Orca restarts or a command reports a stale terminal
->   handle, run `orca terminal list --json` and reacquire the handle.
+> **Terminal handles：** Terminal handles 是运行时范围的。如果 Orca 重启或命令报告过期的 terminal
+>   handle，运行 `orca terminal list --json` 并重新获取 handle。
 
-`terminal list` reports each terminal's `executionHostId` when Orca can verify it, plus a result-level `hostScope` with covered and omitted host IDs. Treat a missing host identity or scope as **unverifiable**, not local. A missing terminal is evidence that it exited only when its execution host is listed in `hostScope.hostIds`.
+`terminal list` 在 Orca 能验证时报告每个终端的 `executionHostId`，加上带覆盖和省略主机 ID 的结果级 `hostScope`。将缺失的主机身份或范围视为**不可验证**而非本地。缺失的终端仅在其执行主机列在 `hostScope.hostIds` 中时才是退出的证据。
 
-By default, `terminal read` returns the accumulated output stream with terminal escapes stripped. Programs that redraw lines can therefore appear as stacked fragments. Use `--screen` when you need the currently rendered frame; the response's `source` identifies `stream`, `screen`, or `screen-unavailable`. Screen reads have no history to page, so `--screen` and `--cursor` are mutually exclusive.
+默认情况下 `terminal read` 返回累积的输出流（终端转义已剥离）。重绘行的程序因此可能显示为堆叠片段。需要当前渲染帧时使用 `--screen`；响应的 `source` 标识 `stream`、`screen` 或 `screen-unavailable`。Screen reads 没有历史可分页，所以 `--screen` 和 `--cursor` 互斥。
 
-For long output, use cursor reads. Save `nextCursor` from one stream read, then pass it back with `--cursor` to fetch only new output.
+对于长输出使用 cursor reads。从一次 stream read 保存 `nextCursor`，然后用 `--cursor` 传回仅获取新输出。
 
 ## Installed agents
 
@@ -263,7 +255,7 @@ orca agent installed --json
 orca agent installed --worktree active
 ```
 
-Lists the agent CLIs Orca detects on the host that can start: agents turned off in Settings → Agents are left out, and ones set up there with a custom command are included. Each `id` is what `--agent` takes in `orca agent launch` and `orca worktree create`, and `default` marks the default agent. For running agents, use `agent list`. `--worktree` checks where that workspace runs agents, such as its SSH host or WSL distro; a stopped WSL distro is not started to check.
+列出 Orca 在主机上检测到的可以启动的代理 CLI：Settings → Agents 中关闭的被排除，在那里用自定义命令设置的被包含。每个 `id` 是 `--agent` 在 `orca agent launch` 和 `orca worktree create` 中接受的值，`default` 标记默认代理。运行中的代理使用 `agent list`。`--worktree` 检查该工作区运行代理的位置（如其 SSH 主机或 WSL distro）；停止的 WSL distro 不被启动来检查。
 
 ## Launch an agent in an existing workspace
 
@@ -273,7 +265,7 @@ orca agent launch --agent codex --model <model-id> --effort high --prompt "Write
 orca agent launch --agent claude --worktree path:/projects/myapp --focus --json
 ```
 
-`agent launch` starts an agent the same way a new agent tab does: as a structured chat when your [Chat UI](/docs/agents/native-chat) setting is on and the agent and host support it, otherwise as a terminal. The result says which surface opened (`outcome.kind`) and why. `--worktree` defaults to the worktree or folder workspace containing the current directory; for a brand-new checkout use `orca worktree create --agent`. `--model` and `--effort` (which requires `--model`) apply to either surface, and the tab opens without stealing focus unless you pass `--focus`. If the launch reply is lost, re-issue the same command from the same directory on the same host with `--retry-launch <operationId>` rather than starting a second agent.
+`agent launch` 以与新代理标签页相同的方式启动代理：当你的 [Chat UI](/docs/agents/native-chat) 设置开启且代理和主机支持时作为结构化聊天，否则作为终端。结果说明打开了哪个界面（`outcome.kind`）及原因。`--worktree` 默认为包含当前目录的 worktree 或文件夹工作区；全新 checkout 使用 `orca worktree create --agent`。`--model` 和 `--effort`（需要 `--model`）适用于任一界面，标签页打开时不窃取焦点除非传入 `--focus`。如果启动回复丢失，从同一目录在同一主机上用 `--retry-launch <operationId>` 重新发出相同命令而非启动第二个代理。
 
 ## Agents by ID
 
@@ -286,17 +278,17 @@ orca agent send orca_session_id:3540ecf3-47c3-4876-b825-81bf5d6b3595 "Run the te
 orca agent wait 0d6f3f0e-6b0d-4b8e-9d4c-3f2a1b0c9d8e --timeout 300 --json
 ```
 
-Every agent, chat or terminal, has an Orca session ID (`orca_session_id:<id>`), what Copy Orca Session ID copies. `agent list` lists agents in this host's workspaces with their IDs; a terminal agent shows none until it first reports to Orca. A chat keeps its ID across `/clear`; a terminal agent gets a new one. IDs belong to the host that runs the agent: agents on other hosts are not listed, and the output names those hosts with the `--environment` that lists them. A finished terminal agent stays listed as `done` while asleep, even after Orca restarts, unless it was reopened and slept again before doing anything new. An agent put to sleep mid-turn is not listed. After reopening, a terminal agent reappears only once it reports to Orca (for Codex, on its next turn). `agent read` still reads it in all these cases. `agent show` shows a listed sleeping agent's last state and where it wakes when its workspace is reopened.
+每个代理（聊天或终端）有 Orca session ID（`orca_session_id:<id>`），即 Copy Orca Session ID 复制的内容。`agent list` 列出此主机工作区中的代理及其 IDs；终端代理在首次向 Orca 报告前不显示。聊天跨 `/clear` 保留其 ID；终端代理获得新的。IDs 属于运行代理的主机：其他主机上的代理不被列出（输出用 `--environment` 命名那些主机）。完成的终端代理在休眠时保持列为 `done`（即使 Orca 重启后），除非它被重新打开并在做任何新事情前再次休眠。回合中途休眠的代理不被列出。重新打开后，终端代理仅在向 Orca 报告后重新出现（对 Codex 在其下一个回合）。`agent read` 在所有这些情况下仍读取它。`agent show` 显示已列出的休眠代理的最后状态和工作区重新打开时唤醒的位置。
 
-`agent read` reads the conversation, not a screen: a chat's history, or a terminal agent's own transcript. The agent need not be running and reading never starts it. A terminal agent can be read while Orca knows where its transcript is (it is open, or asleep in a workspace; on Windows, a sleeping WSL agent only once its tab is reopened). The read can start with a state (`state` in `--json`) for the latest turn its own history records: `working` means that history shows an unfinished turn, so its reply may not be there yet, and `done` means the turn ended with its reply in the read. A terminal agent that exited mid-turn may keep reading `working`; check `orca agent show`. No state means unknown, never done. `agent list` and `agent show` report the last state known to Orca, which may differ. To send an agent Orca mail, use `orca orchestration send` with its terminal handle (a terminal agent) or `orca_session_id:<id>` (a chat), not `orca terminal send`; a sleeping terminal agent can't be messaged, so reopen its workspace first.
+`agent read` 读取对话而非屏幕：聊天的历史，或终端代理自身的转录。代理不必在运行且读取永不启动它。终端代理在 Orca 知道其转录位置时可读（它是打开的，或在休眠的工作区中；Windows 上休眠的 WSL 代理仅在其标签页被重新打开后）。读取可以以状态开始（`--json` 中的 `state`）为其自身历史记录的最新回合：`working` 意味着该历史显示未完成的回合（所以其回复可能还不在），`done` 意味着回合以其回复在读中结束。中途退出的终端代理可能保持读取 `working`；检查 `orca agent show`。无状态意味着未知（永非 done）。`agent list` 和 `agent show` 报告 Orca 已知的最后状态（可能不同）。要发送 Orca mail 给代理，使用 `orca orchestration send` 加其 terminal handle（终端代理）或 `orca_session_id:<id>`（聊天），而非 `orca terminal send`；休眠的终端代理不能被发消息（先重新打开其工作区）。
 
-`agent send` sends a message to a chat agent on the host it runs on (add `--environment <host>` for a paired host). A busy chat queues it behind its current turn; `--now` steers the running turn instead. It reports the message as accepted, which means the chat took it, not that the agent read or answered it, and prints a request ID. Terminal agents are refused. If the reply is lost, rerun the exact command with `--retry-request <request-id>`: it only replays that send, never sends twice, and is refused once the host no longer keeps its receipt (normally up to about 30 days, on the same host and from the same caller).
+`agent send` 向代理运行的主机上的聊天代理发送消息（已配对主机添加 `--environment <host>`）。忙碌的聊天将其排在当前回合之后；`--now` 改为引导运行中的回合。它报告消息被接受（意味着聊天 took 了它，而非代理读取或回答了它），并打印请求 ID。终端代理被拒绝。如果回复丢失，用 `--retry-request <request-id>` 重新运行精确命令：它仅重放该发送（永不发送两次），在主机不再保留其收据时被拒绝（通常最多约 30 天，同一主机且来自同一调用者）。
 
-`agent wait <request-id>` waits, up to `--timeout` seconds (default 60, at most 600), for the turn that took that message, on the same host as the send. `done` means that turn ended, with its outcome; only `success` means it answered, and `shared` means the message joined a turn another message opened. `timed_out` means it is still queued or running; `unproven` means Orca can't tell which turn handled it; `fenced` means the chat's conversation was replaced; `refused` means the agent refused it before any turn. It exits 0 only for `done`, 2 for `timed_out` and 1 otherwise.
+`agent wait <request-id>` 等待（最多 `--timeout` 秒——默认 60，最多 600）取了该消息的回合（与发送在同一主机上）。`done` 意味着该回合结束（带其结果）；仅 `success` 意味着它回答了，`shared` 意味着消息加入了另一条消息打开的回合。`timed_out` 意味着仍在排队或运行；`unproven` 意味着 Orca 无法判断哪个回合处理了它；`fenced` 意味着聊天的对话被替换；`refused` 意味着代理在任何回合前拒绝了它。仅 `done` 退出 0，`timed_out` 退出 2，其他退出 1。
 
 ## Bots
 
-Bot commands run against the host selected by the current runtime. See [Bots quickstart](/docs/bots) for the app flow.
+Bot 命令针对当前运行时选择的主机运行。参见 [Bots quickstart](/docs/bots) 了解应用流程。
 
 ```bash
 orca bot list --json
@@ -305,7 +297,7 @@ orca bot chats --bot <name> --json
 orca bot chats open <chat-id> --bot <name> --json
 ```
 
-`orca bot set` changes an existing bot's model, reasoning effort, or both. Omit a flag to keep its current value; pass `--model`, `--effort`, or both. On hosts that sync bot settings to open chats, chats using the bot's defaults pick up the change on their next turn.
+`orca bot set` 更改现有 bot 的模型、推理 effort 或两者。省略标志保持其当前值；传入 `--model`、`--effort` 或两者。在将 bot 设置同步到打开聊天的主机上，使用 bot 默认值的聊天在其下一个回合获取更改。
 
 ## Chats
 
@@ -314,7 +306,7 @@ orca chat rename --session <sessionId> --name "Release notes" --json
 orca chat rename --name "Migrate auth"
 ```
 
-Renames a chat tab, the same as renaming it by hand. `--session` takes the `sessionId` that `orca agent launch` prints. Run inside a chat, it defaults to that chat; with `--environment` it is required.
+重命名聊天标签页（与手动重命名相同）。`--session` 接受 `orca agent launch` 打印的 `sessionId`。在聊天内运行时默认为该聊天；与 `--environment` 一起时必填。
 
 ## Files
 
@@ -325,13 +317,13 @@ orca file diff src/App.tsx --staged --worktree active --json
 orca file open-changed --mode both --worktree active --json
 ```
 
-Paths are relative to the selected worktree; a leading `./` resolves from the current directory locally. `--line` and `--column` are 1-based; a column requires a line. Positions are applied when you select the file, or immediately with `--focus`. Markdown switches to source view for positioning. Older hosts open the file without positioning. `open-changed` reads git status and opens changed files in edit, diff, or both modes. Tabs open without changing what you are looking at; pass `--focus` to be brought to them.
+路径相对于选定的 worktree；前导 `./` 从当前目录本地解析。`--line` 和 `--column` 是 1-based；column 需要 line。位置在选择文件时应用，或 `--focus` 立即应用。Markdown 切换到 source view 用于定位。较旧主机打开文件不定位。`open-changed` 读取 git status 并以 edit、diff 或两种模式打开更改的文件。标签页打开而不改变你正在看的内容；传入 `--focus` 被带到它们那里。
 
 ## Built-in browser
 
-Browser commands control Orca's embedded browser tab for the selected worktree. They do not control Chrome, Safari, or the Orca desktop UI. A chat agent's untargeted commands use its chat workspace when Orca can resolve it, even if the agent runs outside that folder. If the workspace cannot be resolved, pass `--worktree` or run from the intended workspace folder; commands acting on an existing page can instead use `--page` with an ID from `orca tab list --json`.
+浏览器命令控制 Orca 为选定 worktree 嵌入的浏览器标签页。它们不控制 Chrome、Safari 或 Orca 桌面 UI。聊天代理的无目标命令在 Orca 能解析时使用其聊天工作区（即使代理在该文件夹外运行）。如果工作区无法解析，传入 `--worktree` 或从预期工作区文件夹运行；作用于现有页面的命令可以改用 `--page` 加来自 `orca tab list --json` 的 ID。
 
-Use a snapshot -> act -> snapshot loop:
+使用 snapshot -> act -> snapshot 循环：
 
 ```bash
 orca goto --url http://localhost:3000 --worktree active --json
@@ -342,11 +334,11 @@ orca wait --text "Welcome" --worktree active --json
 orca screenshot --worktree active --json
 ```
 
-Refs such as `@e3` come from `snapshot`. Re-snapshot after navigation, tab switches, clicks that change the page, and any stale-ref error. For supported page actions, add `--expect-url <absolute-url>` to refuse the action if the page has moved to another URL. The comparison includes the path, query, fragment, and trailing slash. This is a URL precondition, not a lock or proof of page identity; it does not check iframe content. Older hosts that cannot enforce it refuse the flag.
+Refs（如 `@e3`）来自 `snapshot`。在导航、标签页切换、改变页面的点击和任何过期 ref 错误后重新 snapshot。对于支持的页面操作，添加 `--expect-url <absolute-url>` 在页面移动到另一个 URL 时拒绝操作。比较包括路径、查询、片段和尾部斜杠。这是 URL 前置条件（非锁或页面身份证明）；不检查 iframe 内容。无法强制它的较旧主机拒绝该标志。
 
-`snapshot --interactive` lists only controls and links, `--delta` returns only what changed since the last `--delta` snapshot, and `--selector <css>` or `--depth <n>` narrow the tree. `screenshot` and `full-screenshot` save the image where the CLI runs and print its path; `screenshot` is in CSS pixels in Orca's desktop browser.
+`snapshot --interactive` 仅列出控件和链接，`--delta` 仅返回自上次 `--delta` snapshot 以来变化的内容，`--selector <css>` 或 `--depth <n>` 缩小树。`screenshot` 和 `full-screenshot` 将图像保存在 CLI 运行的位置并打印其路径；`screenshot` 在 Orca 桌面浏览器中是 CSS pixels。
 
-Tab and capture commands:
+Tab and capture commands：
 
 ```bash
 orca tab list --worktree active --json
@@ -359,9 +351,9 @@ orca full-screenshot --worktree active --json
 orca pdf --worktree active --json
 ```
 
-Use `orca exec --command "<agent-browser command>" --json` only for browser actions that do not have a typed Orca command yet.
+仅对尚无类型化 Orca 命令的浏览器操作使用 `orca exec --command "<agent-browser command>" --json`。
 
-Browser device emulation:
+Browser device emulation：
 
 ```bash
 orca set device --name "iPhone 12" --worktree active --json
@@ -370,7 +362,7 @@ orca screenshot --worktree active --json
 
 ## Desktop computer use
 
-Use `orca computer` for native desktop apps outside the built-in browser:
+使用 `orca computer` 控制内置浏览器外的原生桌面应用：
 
 ```bash
 orca computer permissions --json
@@ -381,11 +373,11 @@ orca computer click --app com.apple.Safari --element-index 12 --json
 orca computer paste-text --app com.apple.Safari --text "hello" --json
 ```
 
-See [Computer use](/docs/cli/computer-use) for the full workflow and permission setup.
+参见 [Computer use](/docs/cli/computer-use) 获取完整工作流和权限设置。
 
 ## Mobile emulator
 
-The mobile emulator commands control iOS Simulator devices through Orca's worktree-scoped bridge. Use them instead of raw `serve-sim` or `simctl` when an agent is operating from inside Orca, so lifecycle and active-device state stay attached to the current worktree.
+移动端模拟器命令通过 Orca 的 worktree 范围桥接控制 iOS Simulator 设备。当代理从 Orca 内部操作时使用它们（替代原始 `serve-sim` 或 `simctl`），使生命周期和活跃设备状态附加到当前 worktree。
 
 ```bash
 orca emulator list --worktree active --json
@@ -400,15 +392,15 @@ orca emulator kill --worktree active --json
 orca emulator shutdown --worktree active --json
 ```
 
-Coordinates are normalized from `0` to `1`. Prefer `tap` for single taps, and use `gesture` for drags or multi-step touch input. Pass `--device <udid-or-name>` or `--emulator <id>` when a script must target a specific simulator instead of the worktree's active emulator.
+坐标从 `0` 到 `1` 归一化。单次点击优先使用 `tap`，拖拽或多步触摸输入使用 `gesture`。脚本必须针对特定模拟器（而非 worktree 的活跃模拟器）时传入 `--device <udid-or-name>` 或 `--emulator <id>`。
 
 ## Linear
 
-The `orca linear` surface is what agents use via the `orca-linear` skill (legacy install name `linear-tickets` still works). Prefer `--json`. Linked worktrees resolve with `--current`.
+`orca linear` 界面是代理通过 `orca-linear` skill 使用的（旧安装名 `linear-tickets` 仍工作）。优先使用 `--json`。链接的 worktrees 用 `--current` 解析。
 
 ### Connect
 
-Each Orca host keeps its own Linear connection. For a paired server, add it in Orca under Settings > Integrations > Linear, with that server picked in the Host menu. Or connect a paired server, headless server or recipe VM from its own shell, with the API key on stdin:
+每个 Orca 主机保留其自身的 Linear 连接。对于已配对服务器，在 Orca 中 Settings > Integrations > Linear 添加（Host 菜单中选择该服务器）。或从已配对服务器、无头服务器或 recipe VM 的自身 shell 用 stdin 上的 API key 连接：
 
 ```bash
 printf %s "$LINEAR_API_KEY" | orca linear connect
@@ -436,9 +428,9 @@ orca linear view issues <view-id|url> --limit 50 --json
 orca linear view projects <view-id|url> --json
 ```
 
-`--full` expands comments, children, attachments, relations, and activity. Section flags (`--comments`, `--children`, `--attachments`, `--relations`, `--activity`) work individually.
+`--full` 展开 comments、children、attachments、relations 和 activity。Section flags（`--comments`、`--children`、`--attachments`、`--relations`、`--activity`）单独工作。
 
-`orca linear view` reads Linear custom views. `view show`, `view issues`, and `view projects` take a view UUID, slug, or `https://linear.app/<org>/view/...` URL; `view issues` needs an issue view and `view projects` a project view.
+`orca linear view` 读取 Linear custom views。`view show`、`view issues` 和 `view projects` 接受 view UUID、slug 或 `https://linear.app/<org>/view/...` URL；`view issues` 需要 issue view，`view projects` 需要 project view。
 
 ### MCP-style write
 
@@ -452,7 +444,7 @@ orca linear relation add ENG-1 --related ENG-2 --type blocks --json
 orca linear relation remove ENG-1 --related ENG-2 --type related --json
 ```
 
-`save-issue` labels **replace** the full label set (Linear MCP `save_issue` semantics). Literal `null` clears assignee, estimate, due date, project, or parent.
+`save-issue` 标签**替换**完整标签集（Linear MCP `save_issue` 语义）。字面 `null` 清除 assignee、estimate、due date、project 或 parent。
 
 ### Field helpers (still valid)
 
@@ -470,13 +462,13 @@ orca linear attach --current --url https://example.com/repro --title "Repro" --j
 orca linear create --title "Flaky login test" --team ENG --priority high --json
 ```
 
-`comment edit` and `comment delete` target the exact Linear comment ID; `comment rm` is an alias for delete. Use `--body-file <path|->` with edit when the replacement text comes from a file or standard input.
+`comment edit` 和 `comment delete` 针对精确的 Linear comment ID；`comment rm` 是 delete 的别名。替换文本来自文件或标准输入时对 edit 使用 `--body-file <path|->`。
 
-Run `orca linear --help` or `orca skills get orca-linear` for the version-matched list. Pass an explicit issue id (e.g. `ENG-123`) when a script may run outside an Orca-linked worktree.
+运行 `orca linear --help` 或 `orca skills get orca-linear` 获取版本匹配的列表。脚本可能在 Orca 链接的 worktree 外部运行时传入显式 issue id（如 `ENG-123`）。
 
 ## Skills (local, no runtime required)
 
-List bundled guides, print a version-matched guide, or install/update hybrid skill packages without the desktop Settings UI:
+列出捆绑指南、打印版本匹配的指南，或在没有桌面 Settings UI 的情况下安装/更新混合 skill 包：
 
 ```bash
 orca skills list
@@ -489,11 +481,11 @@ orca skills install --all --dry-run
 orca skills update --all
 ```
 
-`install` / `update` run Orca's own skill installer on the machine that runs them, the same planner the app's **Update skills** uses. They do not contact the Orca runtime or need `npx`. See [Orca skills](/docs/cli/skills#keep-skills-up-to-date).
+`install` / `update` 在运行它们的机器上运行 Orca 自身的 skill installer（与应用中的 **Update skills** 相同的规划器）。它们不联系 Orca 运行时也不需要 `npx`。参见 [Orca skills](/docs/cli/skills#keep-skills-up-to-date)。
 
 ## Account (host-local runtime)
 
-On a headless host running Orca (`orca serve` or the desktop app), add managed Claude/Codex accounts when the remote client cannot use **Add account** (remote runtime scope disables that button):
+在运行 Orca 的无头主机上（`orca serve` 或桌面应用），当远程客户端无法使用 **Add account** 时添加托管的 Claude/Codex 账户（远程运行时范围禁用该按钮）：
 
 ```bash
 orca account list
@@ -501,9 +493,9 @@ orca account add                 # Claude by default
 orca account add --agent codex
 ```
 
-`account add` runs `claude login` / `codex login` in **this** terminal on the host, then registers the captured credentials with the local runtime. Codex uses device authorization so the browser can finish on another machine. Run these on the machine that owns the accounts — not through a client-only remote session.
+`account add` 在主机上**此**终端中运行 `claude login` / `codex login`，然后将捕获的凭据注册到本地运行时。Codex 使用设备授权所以浏览器可以在另一台机器上完成。在拥有账户的机器上运行这些——不通过仅客户端的远程会话。
 
-Switch which saved account new agents launch with, for any provider with saved accounts (Claude, Codex, OpenCode, Devin, Antigravity):
+切换新代理启动时使用哪个已保存账户（任何有已保存账户的 provider：Claude、Codex、OpenCode、Devin、Antigravity）：
 
 ```bash
 orca account list                                               # ids, emails/labels, and the active one
@@ -513,11 +505,11 @@ orca account select --agent claude --account system             # back to your o
 orca account rm --agent codex --account old@example.com         # forget a saved account
 ```
 
-A selection applies to every agent of that provider launched on the host after it — the same switch as the status-bar account menu — not to a single workspace. An email shared by several accounts (one sign-in in two organizations) is refused; pass the id instead. Antigravity has no `system` default, and `account rm` never removes system credentials.
+选择适用于该 provider 在该主机上启动的每个代理——与状态栏账户菜单相同的开关——而非单个工作区。多个账户共享的 email（两个组织中的一个登录）被拒绝；改为传入 id。Antigravity 没有 `system` 默认值，`account rm` 永不移除系统凭据。
 
 ## Artifacts
 
-Publish HTML or Markdown through the signed-in Orca account. Viewing a public link does not require sign-in; create/list/update/delete do. Publishing follows **Settings → Artifacts → Allow publishing public artifact links** on the device: on by default for new profiles, while profiles created before this default keep their previous setting. Only a human can change it; there is no CLI flag that grants the gate. `list`, `unshare`, and `delete` stay available so you can audit or revoke links after turning publishing off.
+通过已登录的 Orca 账户发布 HTML 或 Markdown。查看公共链接不需要登录；create/list/update/delete 需要。发布遵循设备上的 **Settings → Artifacts → Allow publishing public artifact links**：新配置文件默认开启，在此默认值之前创建的配置文件保持其之前的设置。只有人可以更改它；没有 CLI 标志授予该门。`list`、`unshare` 和 `delete` 保持可用以便你在关闭发布后审计或撤销链接。
 
 ```bash
 orca artifacts share ./report.html --json
@@ -529,18 +521,18 @@ orca artifacts list --cursor <cursor> --json
 orca artifacts delete <id> --json
 ```
 
-- Accepted files: `.html`, `.htm`, `.md`, `.markdown`.
-- Shared artifact content is limited to **10 MiB** per file.
-- `share` stores the edit token in the active Orca profile and does not print it. `update` / `unshare` resolve by the same local path and profile that originally shared the file.
-- `list` is paged (`nextCursor` → `--cursor`). `delete` takes the artifact id from `list` and does not need the original file.
-- Relative HTML assets are not uploaded — share self-contained HTML or absolute asset URLs.
-- Denied publish/update fails with `artifact_sharing_disabled`; fix Settings instead of retrying.
-- Headless Orca servers have no Orca cloud sign-in, so artifact and skill-sharing commands there fail with `sharing_unavailable_on_host`; share from the desktop app.
-- Desktop: open a local HTML or Markdown file and use **Share as artifact**, or manage links from the sidebar **Artifacts** page.
+- 接受的文件：`.html`、`.htm`、`.md`、`.markdown`。
+- 共享的 artifact 内容限制为每文件 **10 MiB**。
+- `share` 将编辑 token 存储在活跃 Orca profile 中且不打印它。`update` / `unshare` 通过最初共享文件的相同本地路径和 profile 解析。
+- `list` 是分页的（`nextCursor` → `--cursor`）。`delete` 接受来自 `list` 的 artifact id 且不需要原始文件。
+- 相对 HTML assets 不上传——共享自包含 HTML 或绝对 asset URL。
+- 被拒绝的 publish/update 以 `artifact_sharing_disabled` 失败；修复 Settings 而非重试。
+- 无头 Orca 服务器没有 Orca cloud 登录（artifact 和 skill-sharing 命令以 `sharing_unavailable_on_host` 失败）；从桌面应用分享。
+- Desktop：打开本地 HTML 或 Markdown 文件并使用 **Share as artifact**，或从侧边栏 **Artifacts** 页面管理链接。
 
 ## Automations, environments, and hooks
 
-Scheduled prompts:
+Scheduled prompts：
 
 ```bash
 orca automations list --json
@@ -548,9 +540,9 @@ orca automations create --name "Daily review" --trigger daily --time 09:00 --pro
 orca automations run <automationId> --json
 ```
 
-`--extra-agent-args` sets a model or effort for one automation's fresh runs without changing the host's defaults; see [Scheduled automations](/docs/cli/automations#extra-agent-arguments).
+`--extra-agent-args` 为一个自动化任务的新运行设置模型或 effort 而不更改主机默认值；参见 [Scheduled automations](/docs/cli/automations#extra-agent-arguments)。
 
-Managed SSH servers:
+Managed SSH servers：
 
 ```bash
 orca environment list --json
@@ -562,9 +554,9 @@ orca environment stop --environment <selector> --yes --json
 orca environment forget --environment <selector> --yes --json
 ```
 
-`--environment` names a managed Orca server this machine deployed over SSH (the same actions as **Settings → Managed servers**); `stop` decommissions a server and `forget` unlinks one whose host is gone. See [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server).
+`--environment` 命名此机器通过 SSH 部署的托管 Orca 服务器（与 **Settings → Managed servers** 相同的操作）；`stop` 退役服务器，`forget` 取消链接主机已消失的服务器。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
 
-Remote runtime environments:
+Remote runtime environments：
 
 ```bash
 orca environment add --name work-laptop --pairing-code "orca://pair?code=..." --json
@@ -572,7 +564,7 @@ orca environment list --json
 orca environment rm --environment <selector> --json
 ```
 
-Agent status hooks:
+Agent status hooks：
 
 ```bash
 orca agent hooks status --json
@@ -582,8 +574,8 @@ orca agent hooks off --json
 
 ## Agent habits
 
-- Prefer `--json` for automation and agent calls.
-- Prefer selectors over parsing UI labels.
-- Read terminal state before sending input unless the next input is obvious.
-- Use worktree comments for progress checkpoints. See [Worktree checkpoints](/docs/cli/worktree-checkpoints).
-- Use [Orchestration](/docs/cli/orchestration) for tracked multi-agent dispatches instead of ad hoc terminal prompts.
+- 自动化和代理调用优先使用 `--json`。
+- 选择器优先于解析 UI 标签。
+- 发送输入前读取终端状态（除非下一个输入是明显的）。
+- 使用 worktree comments 作为进度检查点。参见 [Worktree checkpoints](/docs/cli/worktree-checkpoints)。
+- 对于跟踪的多代理调度使用 [Orchestration](/docs/cli/orchestration) 而非临时终端提示。
