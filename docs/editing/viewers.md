@@ -1,49 +1,49 @@
-# HTML, Mermaid, PDF & image viewers
+# HTML、Mermaid、PDF 与图片查看器
 
 Source: https://orca.dev/docs/editing/viewers
 
-Orca includes built-in viewers for the formats that show up in most repos.
+Orca 包含大多数仓库中出现的格式的内置查看器。
 
 ## HTML
 
-Open a local, SSH, or paired-runtime `.html` file with **Open in Orca Browser** or **Open Preview to the Side**. Orca renders the document locally in a sandboxed browser tab and reads the file and its relative assets through the workspace's file connection, so a remote design document stays crisp without exposing your desktop filesystem.
+用 **Open in Orca Browser** 或 **Open Preview to the Side** 打开本地、SSH 或配对运行时的 `.html` 文件。Orca 在沙箱浏览器标签页中本地渲染文档，通过工作区的文件连接读取文件和其相对资产，使远程设计文档保持清晰而无需暴露你的桌面文件系统。
 
-The preview asks before reading additional folders, and grants only the folders you approve for that tab. External HTTP(S) links require confirmation and open in a normal Orca browser tab; downloads are disabled inside document previews. Pages that request web fonts from a provider you have authorized — for example a Google Fonts link — render them instead of falling back. Use **Preview options** to reload from disk, open the source file, or copy its full or workspace-relative path.
+预览在读取额外文件夹前询问，仅授予你为该标签页批准的文件夹。外部 HTTP(S) 链接需要确认并在普通 Orca 浏览器标签页中打开；下载在文档预览内禁用。从你已授权的提供商请求 web fonts 的页面（例如 Google Fonts 链接）渲染它们而非回退。使用 **Preview options** 从磁盘重新加载、打开源文件或复制其完整或工作区相对路径。
 
-The preview's document chip doubles as an address bar. Edit it and enter a web URL to turn that tab into a normal browser tab; enter a workspace HTML path from a browser tab to turn it back into a preview. **Back** crosses between the two when there is no intervening page history.
+预览的文档 chip 兼作地址栏。编辑它并输入 web URL 将该标签页变为普通浏览器标签页；从浏览器标签页输入工作区 HTML 路径将其变回预览。**Back** 在没有中间页面历史时在两者之间穿越。
 
-On paired runtimes, HTML links can also preview files outside registered workspaces. Orca uses the server's per-file access grants; no project registration or web server is needed. For these documents, the preview initially reads only the opened file and asks before loading other files from its directory. Update an older paired server if it cannot grant the file. Very old paired servers may render documents without binary assets; update the server if remote images do not load.
+在配对运行时上，HTML 链接还可以预览已注册工作区之外的文件。Orca 使用服务器的按文件访问授权；不需要项目注册或 web 服务器。对于这些文档，预览最初仅读取打开的文件并在从其目录加载其他文件前询问。较旧的配对服务器无法授予文件时请更新。非常旧的配对服务器可能渲染文档而无二进制资产；远程图片不加载时更新服务器。
 
 ## Mermaid
 
-Mermaid diagrams render inline inside markdown preview. Standalone `.mmd` files open in a dedicated viewer with pan/zoom.
+Mermaid 示意图在 markdown 预览中内联渲染。独立的 `.mmd` 文件在专用查看器中打开，带 pan/zoom。
 
 ## PDF
 
-PDFs open fit to the preview pane width unless you have saved another zoom; fit-to-width adjusts when you resize the pane. You can scroll, zoom, and select text. Pinch on a trackpad, Ctrl+scroll, or `Cmd`/`Ctrl` with `=` / `-` / `0` zooms the page and keeps the spot under your cursor. Orca remembers your PDF zoom across tabs and restarts. Scroll position is restored when you switch away from a PDF tab and come back (including close-and-reopen in the same session) — page plus mid-page offset, so you land where you left off. Positions are session-only and clear when Orca restarts.
+PDF 打开时适配预览面板宽度，除非你保存了其他缩放；fit-to-width 在调整面板大小时调整。你可以滚动、缩放和选择文本。触控板捏合、Ctrl+scroll 或 `Cmd`/`Ctrl` 加 `=` / `-` / `0` 缩放页面并保持光标下的位置。Orca 跨标签页和重启记住你的 PDF 缩放。切换离开 PDF 标签页再回来时恢复滚动位置（包括同一会话中的关闭并重新打开）——页码加页内偏移，所以你落在离开的地方。位置仅会话有效，Orca 重启时清除。
 
-## Images
+## 图片
 
-`.png`, `.jpg`, `.svg`, `.webp`, `.gif`. Image-diff mode compares two versions of the same file side-by-side.
+`.png`、`.jpg`、`.svg`、`.webp`、`.gif`。Image-diff 模式并排比较同一文件的两个版本。
 
-## Audio & video
+## 音频与视频
 
-Audio and video files play inside Orca with native controls — `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`, `.flac`, `.mp4`, `.mov`, `.webm`, `.mkv`, and `.avi`. The desktop streams local, SSH, and paired-server previews, so a large clip starts playing without loading the whole file first, and a local file offers **Open in Default App** when you want your OS player instead. A file Orca cannot decode reads as a playback error rather than a blank pane.
+音频和视频文件在 Orca 内用原生控件播放——`.mp3`、`.wav`、`.ogg`、`.m4a`、`.aac`、`.flac`、`.mp4`、`.mov`、`.webm`、`.mkv` 和 `.avi`。桌面流式传输本地、SSH 和配对服务器预览，所以大片段无需先加载整个文件就开始播放，本地文件在你想要 OS 播放器时提供 **Open in Default App**。Orca 无法解码的文件读取为播放错误而非空白面板。
 
 ## CSV / TSV
 
-`.csv` and `.tsv` files open in a table you can edit in place. Click a cell to edit it, select and copy/paste ranges, and use the row and column menus to add or remove rows and columns; the **Columns** menu reorders them. Sort or filter to inspect the data — that view never rewrites the file's row order — and whole-cell `http(s)` links open on click. The file stays the source of truth: edits preserve its BOM, record endings, quoting, and final newline. Column widths you set are remembered across view switches and app restarts. Useful for fixtures, exports, and any tabular data checked into the repo.
+`.csv` 和 `.tsv` 文件在可就地编辑的表格中打开。点击单元格编辑、选择和复制/粘贴范围，使用行和列菜单添加或删除行列；**Columns** 菜单重新排序它们。排序或过滤检查数据——该视图永不重写文件的行顺序——整单元格 `http(s)` 链接点击打开。文件保持真实来源：编辑保留其 BOM、记录结尾、引号和 final newline。你设置的列宽跨视图切换和应用重启记住。对于 fixtures、导出和仓库中检入的任何表格数据很有用。
 
-The viewer auto-detects the delimiter (comma, semicolon, or tab), and a **Delimiter** picker lets you force **Auto**, **Comma**, **Semicolon**, or **Tab** — useful for semicolon-separated exports. Use the toolbar to switch to the raw text view.
+查看器自动检测分隔符（逗号、分号或 tab），**Delimiter** 选择器让你强制 **Auto**、**Comma**、**Semicolon** 或 **Tab**——对分号分隔的导出很有用。使用工具栏切换到原始文本视图。
 
-Files of 1 MiB or larger open as a read-only paged preview: Orca indexes the file and renders only the rows and columns on screen, so a large export stays responsive without loading it all into memory. Table edits must stay under that size — switch to the raw text view for larger files.
+1 MiB 或更大的文件作为只读分页预览打开：Orca 索引文件并仅渲染屏幕上的行和列，使大导出保持响应而无需全部加载到内存中。表格编辑必须保持在该大小以下——更大的文件切换到原始文本视图。
 
 ## Jupyter notebooks
 
-Open a `.ipynb` file to read rendered markdown, code cells, and saved outputs. Click a code cell to edit it; double-click a markdown cell or press Enter to edit its source. Edits save to the notebook file while preserving nbformat.
+打开 `.ipynb` 文件阅读渲染的 markdown、代码单元格和保存的输出。点击代码单元格编辑；双击 markdown 单元格或按 Enter 编辑其源。编辑保存到 notebook 文件同时保留 nbformat。
 
-For local Python notebooks, run cells with **Shift+Enter** to advance or **Cmd/Ctrl+Enter** to stay on the cell. From the first run until you close the tab, Orca keeps a Jupyter kernel for that notebook, so variables persist between cells. Plots, rich outputs, errors, and execution counts appear with the cells. Use the notebook header to **Run All**, **Interrupt**, **Restart**, or **Clear All Outputs**.
+对于本地 Python notebooks，用 **Shift+Enter** 运行单元格前进或用 **Cmd/Ctrl+Enter** 留在单元格。从首次运行到关闭标签页，Orca 为该 notebook 保持 Jupyter kernel，使变量在单元格之间持久化。图表、富输出、错误和执行计数随单元格出现。使用 notebook 标题 **Run All**、**Interrupt**、**Restart** 或 **Clear All Outputs**。
 
-The kernel picker in the header recommends a nearby `.venv` or `.conda` environment. You can choose another Python or browse for one; Orca remembers the choice for that notebook. Python needs `ipykernel` and `jupyter_client`. If `ipykernel` is missing, Orca offers to install it. When the selected Python blocks package installs, choose **Create .venv** to set up a workspace environment instead. The setup dialog shows progress and errors.
+标题中的 kernel 选择器推荐附近的 `.venv` 或 `.conda` 环境。你可以选择另一个 Python 或浏览；Orca 为该 notebook 记住选择。Python 需要 `ipykernel` 和 `jupyter_client`。如果 `ipykernel` 缺失，Orca 提供安装。选定的 Python 阻止包安装时，选择 **Create .venv** 改为设置工作区环境。设置对话框显示进度和错误。
 
-Before running notebook code, confirm Orca's trust prompt. Orca does not start a workspace Python interpreter until you trust the notebook. Notebooks in SSH worktrees and notebooks in other languages can still be viewed and edited. See [File explorer](/docs/editing/file-explorer) to find notebooks in your worktree.
+运行 notebook 代码前确认 Orca 的信任提示。Orca 在你信任 notebook 前不启动工作区 Python 解释器。SSH worktrees 中的 notebooks 和其他语言的 notebooks 仍可查看和编辑。参见 [File explorer](/docs/editing/file-explorer) 在 worktree 中查找 notebooks。
