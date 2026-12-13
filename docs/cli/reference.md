@@ -6,7 +6,7 @@ Source: https://orca.dev/docs/cli/reference
 
 ## Verify the runtime
 
-在 [Settings → General → Orca CLI](/docs/settings) 下注册 CLI，然后检查它是否能到达 Orca。
+在 [Settings → General → Orca CLI](/docs/settings/reference) 下注册 CLI，然后检查它是否能到达 Orca。
 
 > **On Linux the command is orca-ide：** GNOME Orca（大多数 GNOME 桌面附带的屏幕阅读器）已经拥有 `/usr/bin/orca`，
 >   所以 Orca 的 Linux CLI 安装为 `orca-ide`。不要用 `command -v orca` 检查：它在 GNOME 桌面上成功并解析到屏幕阅读器而非 Orca。本页全程写 `orca`——在 Linux 上读作 `orca-ide`。参见 [Install → Linux](/docs/install#linux)。
@@ -58,7 +58,7 @@ orca worktree show --worktree issue:123 --json
 orca host list --json
 ```
 
-结果包含此机器、其注册的 [SSH targets](/docs/ssh) 和已配对的 [Remote Orca Servers](/docs/remote-servers)。使用 `--host local` 为此机器，`--host ssh:<target-id>` 为 SSH 目标，`--environment <server-name>` 为已配对服务器。SSH 行在目标连接后包含检测到的远程平台（`linux`、`darwin` 或 `win32`）；较旧或断开的目标报告 `platform unknown`。它们还包含 `connected` 和（已知时）SSH 生命周期 `connectionStatus`。如果你将机器名放在错误的选择器上，Orca 报告匹配的机器和应使用的标志而非返回空结果。
+结果包含此机器、其注册的 [SSH targets](/docs/remote/ssh) 和已配对的 [Remote Orca Servers](/docs/remote/servers)。使用 `--host local` 为此机器，`--host ssh:<target-id>` 为 SSH 目标，`--environment <server-name>` 为已配对服务器。SSH 行在目标连接后包含检测到的远程平台（`linux`、`darwin` 或 `win32`）；较旧或断开的目标报告 `platform unknown`。它们还包含 `connected` 和（已知时）SSH 生命周期 `connectionStatus`。如果你将机器名放在错误的选择器上，Orca 报告匹配的机器和应使用的标志而非返回空结果。
 
 `--host` 也接受 `name` 列中显示的裸名称——两个轴上都是如此——`--host trader-local` 到达与 `--host ssh:ssh-1783599077486-fyasux` 相同的机器。名称仅在唯一时解析：被两个 SSH 目标、两个已配对服务器或各一个持有的名称被拒绝，错误交回每个候选的 id 形式——SSH 目标的 `--host ssh:<target-id>` 和已配对服务器的 `--host runtime:<environment-id>`。使用那些来解决（因为 `--environment <server-name>` 无法分隔共享名称的两个服务器）。
 
@@ -83,7 +83,7 @@ orca serve service uninstall --json
 orca serve restore resume --json
 ```
 
-`orca serve` 在前台启动运行时服务器而不打开桌面窗口。用于 [Remote Orca Servers](/docs/remote-servers) 或无头环境，用 `Ctrl-C` 停止。它接受来自 localhost、LAN 和 Tailscale 地址的客户端；添加 `--allow-public` 也接受公共互联网地址。使用 `--bind <literal-ip>` 选择监听接口；`--pairing-address` 更改向客户端广告的地址。
+`orca serve` 在前台启动运行时服务器而不打开桌面窗口。用于 [Remote Orca Servers](/docs/remote/servers) 或无头环境，用 `Ctrl-C` 停止。它接受来自 localhost、LAN 和 Tailscale 地址的客户端；添加 `--allow-public` 也接受公共互联网地址。使用 `--bind <literal-ip>` 选择监听接口；`--pairing-address` 更改向客户端广告的地址。
 
 `orca serve --supervise` 用于服务管理器：服务器以递增延迟重启自身而非在停止时退出、在更新替换应用时等待，并在重复失败后放弃。`orca serve service install` 写入每用户 LaunchAgent（macOS）或 systemd user unit（Linux）为此 profile 运行 `orca serve --supervise --no-pairing`；`orca serve service status` 报告是否在运行，`orca serve service uninstall` 停止并移除它。`orca serve restore resume` 清除自动终端恢复的暂停并列出较旧客户端请求的恢复。这些在 Windows 上尚不可用，服务和监督命令需要机器上安装的 Orca 应用。参见 [Remote Orca Servers → `orca serve` as a service](/docs/remote-servers#orca-serve-as-a-service)。
 

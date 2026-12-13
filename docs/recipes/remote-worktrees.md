@@ -2,11 +2,11 @@
 
 Source: https://orca.dev/docs/recipes/remote-worktrees
 
-将 Orca 指向任何 SSH 目标——更强的开发盒、GPU 主机、云沙箱——感觉就像本地 worktree。相同的编辑器、相同的 diff 视图、相同的代理，不同的计算。你可以打开远程仓库或仅任意文件夹。完整的 local / SSH / server / ephemeral-VM 模式菜单参见 [Ways to run Orca](/docs/ways-to-run)。
+将 Orca 指向任何 SSH 目标——更强的开发盒、GPU 主机、云沙箱——感觉就像本地 worktree。相同的编辑器、相同的 diff 视图、相同的代理，不同的计算。你可以打开远程仓库或仅任意文件夹。完整的 local / SSH / server / ephemeral-VM 模式菜单参见 [Ways to run Orca](/docs/remote/ways-to-run)。
 
 ## Setup
 
-1. 在 [Settings → SSH](/docs/settings) 下添加主机。
+1. 在 [Settings → SSH](/docs/settings/reference) 下添加主机。
 1. 测试连接。使用仓库时确保 git 安装在主机上。
 1. 将 repo 添加到 Orca（选择 SSH 目标作为其位置）——或从文件选择器直接打开任何远程文件夹。
 

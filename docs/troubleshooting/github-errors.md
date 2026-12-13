@@ -10,7 +10,7 @@ Orca 通过你机器上的 **GitHub CLI (`gh`)**（或远程 Orca 主机）与 G
 
 | What you see                                                                     | Likely cause                                                | First thing to try                                                                                               |
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| "GitHub is rate-limiting requests" / "rate limit exceeded (core)" or "(graphql)" | GitHub REST (core) 或 GraphQL 配额对你的用户耗尽              | Wait for reset; stop extra `gh` / agent / Orca usage; check [Settings → Git → GitHub API Budget](/docs/settings) |
+| "GitHub is rate-limiting requests" / "rate limit exceeded (core)" or "(graphql)" | GitHub REST (core) 或 GraphQL 配额对你的用户耗尽              | Wait for reset; stop extra `gh` / agent / Orca usage; check [Settings → Git → GitHub API Budget](/docs/settings/reference) |
 | "GitHub authentication is unavailable" / `gh auth` prompts                       | `gh` 未登录、过期 token 或坏的 `GITHUB_TOKEN`                | `gh auth status`，然后 `gh auth login`                                                                           |
 | "GitHub did not allow access" / HTTP 403（非 rate limit）                        | 缺失 scopes 或无 repo 访问权限                              | Re-auth with `repo`（和需要的 org SSO）；确认你能在浏览器中打开 PR                                               |
 | "repository is unavailable" / HTTP 404                                           | 错误的 remote、无访问权限的私有 repo，或重命名的 repo        | Check `git remote -v` 和浏览器访问                                                                               |
@@ -145,7 +145,7 @@ Fixes：
 
 ## Check GitHub API Budget in Orca
 
-打开 **[Settings → Git](/docs/settings)** 找到 **GitHub API Budget**：
+打开 **[Settings → Git](/docs/settings/reference)** 找到 **GitHub API Budget**：
 
 - **REST / Search / GraphQL** 来自 GitHub 探测的剩余计数
 - 等待限制过后刷新
@@ -163,6 +163,6 @@ Fixes：
 ## Related
 
 - [Hosted reviews, issues & Actions](/docs/review/github) — 依赖 GitHub 的 PR 和 Checks 功能
-- [Settings reference](/docs/settings) — Integrations 和 Git panes
+- [Settings reference](/docs/settings/reference) — Integrations 和 Git panes
 - [Usage & rate-limit tracking](/docs/agents/usage-tracking) — AI provider limits（Claude/Codex），非 GitHub API
-- [Troubleshooting & FAQ](/docs/troubleshooting) — 一般 Orca 问题
+- [Troubleshooting & FAQ](/docs/troubleshooting/faq) — 一般 Orca 问题

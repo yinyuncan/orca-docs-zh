@@ -5,7 +5,7 @@ Source: https://orca.dev/docs/troubleshooting
 ## Agent won't start
 
 - 在 Orca 外的常规终端中运行代理的 CLI。如果那里也失败，检查 CLI 安装和登录。如果仅在 Orca 中失败，检查以下指导。
-- 确保 CLI 在 Orca 看到的 `PATH` 上（检查 [Settings → Agents](/docs/settings)）。
+- 确保 CLI 在 Orca 看到的 `PATH` 上（检查 [Settings → Agents](/docs/settings/reference)）。
 - 尝试标签页上的 **Restart** chip。
 
 ## Codex reports `path must be shorter than SUN_LEN`
@@ -28,7 +28,7 @@ Source: https://orca.dev/docs/troubleshooting
 
 ## Orca CLI says "command not found"
 
-在 [Settings → General → Orca CLI](/docs/settings) 下注册 CLI。macOS 上它在 `~/.local/bin` 中安装 shim；确保它在 shell 的 `PATH` 上。Windows 上 `orca` 是安装程序添加到 `PATH` 的原生程序。
+在 [Settings → General → Orca CLI](/docs/settings/reference) 下注册 CLI。macOS 上它在 `~/.local/bin` 中安装 shim；确保它在 shell 的 `PATH` 上。Windows 上 `orca` 是安装程序添加到 `PATH` 的原生程序。
 
 ## SSH connects but remote terminals fail
 
@@ -36,7 +36,7 @@ Source: https://orca.dev/docs/troubleshooting
 - **Settings → SSH Hosts** 说明主机运行哪个服务器，**Settings → Orca on your SSH hosts** 可以更新、回滚或恢复它。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
 - 托管服务器无法运行的主机不再回退到旧 SSH 运行时：**Settings → SSH Hosts** 解释原因，连接以该原因失败。使用较旧的 Orca 版本继续连接到该主机。
 - 从 v1.4.224 带过来的终端继续接受输入和输出但没有 `orca` CLI。在同一主机上打开新终端运行 `orca` 命令。
-- Linux 主机上没有匹配的预构建 `node-pty` 二进制文件时，安装 C/C++ 工具链（`make`、`g++`/`clang++`、`python3`）并重连以便 Orca 构建原生模块（参见 [SSH worktrees](/docs/ssh)）。
+- Linux 主机上没有匹配的预构建 `node-pty` 二进制文件时，安装 C/C++ 工具链（`make`、`g++`/`clang++`、`python3`）并重连以便 Orca 构建原生模块（参见 [SSH worktrees](/docs/remote/ssh)）。
 
 ## SSH works for files but not "Download Folder"
 
@@ -73,7 +73,7 @@ Orca 工作负载启动许多短生命周期进程（hooks、`git status` 轮询
 
 ## GitHub PR panel / checks / Tasks errors
 
-Rate limits、坏的 `gh` auth、缺失 scopes 和 repo 访问问题都出现在 Source Control 和 PR Checks 面板中。参见 **[Troubleshooting GitHub errors](/docs/github-errors)** 获取完整矩阵（包括 Settings 中的 **GitHub API Budget** 看起来正常但 REST 仍被阻止的原因）。
+Rate limits、坏的 `gh` auth、缺失 scopes 和 repo 访问问题都出现在 Source Control 和 PR Checks 面板中。参见 **[Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)** 获取完整矩阵（包括 Settings 中的 **GitHub API Budget** 看起来正常但 REST 仍被阻止的原因）。
 
 如果 Orca 说 GitHub CLI 未安装即使 `gh` 在你的终端中工作，你 `PATH` 上的 `gh` launcher 可能卡住了。Orca 继续越过卡住的 launcher 查找通过其版本检查的副本（而非报告 CLI 缺失）。
 

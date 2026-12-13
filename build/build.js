@@ -1,0 +1,892 @@
+const fs = require('fs');
+const path = require('path');
+const { marked } = require('marked');
+
+const ROOT = path.resolve(__dirname, '..');
+const DOCS_DIR = path.join(ROOT, 'docs');
+const SITE_DIR = path.join(ROOT, 'site');
+const OUT_DIR = path.join(ROOT, '_site');
+
+// ── Helpers ──────────────────────────────────────────────
+
+function walk(dir, base = '') {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = base ? `${base}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      results.push(...walk(path.join(dir, entry.name), rel));
+    } else if (entry.name.endsWith('.md')) {
+      results.push(rel);
+    }
+  }
+  return results;
+}
+
+function readMd(file) {
+  return fs.readFileSync(file, 'utf-8');
+}
+
+function writeOut(outPath, content) {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, content, 'utf-8');
+}
+
+// ── Sidebar definition (matches orca.dev/docs nav) ─────
+
+const SIDEBAR = [
+  {
+    title: 'Start Here',
+    items: [
+      { text: '什么是 Orca？', file: 'start/what-is-orca' },
+      { text: '安装', file: 'start/install' },
+      { text: '你的第一个 3 代理会话', file: 'start/first-session' },
+      { text: '从 Conductor 迁移', file: 'start/migrate-from-conductor' },
+    ],
+  },
+  {
+    title: 'The Orca Model',
+    items: [
+      { text: 'Worktrees', file: 'model/worktrees' },
+      { text: '多仓库项目与任务文件夹', file: 'model/multi-repo-projects' },
+      { text: 'orca.yaml 与 .worktreeinclude', file: 'model/orca-yaml' },
+      { text: '环境变量与密钥', file: 'model/secrets-and-environment' },
+      { text: '标签页、面板与分屏布局', file: 'model/tabs-panes-splits' },
+      { text: '代理与会话', file: 'model/agents-sessions' },
+      { text: '会话恢复', file: 'model/session-restore' },
+      { text: '快速打开与跳转面板', file: 'model/quick-open' },
+    ],
+  },
+  {
+    title: 'Working with Agents',
+    items: [
+      { text: '支持的代理', file: 'agents/supported' },
+      { text: 'Claude Code in Orca', file: 'agents/claude-code' },
+      { text: 'GLM-5.2 在 Orca ADE 中', file: 'agents/glm-agent' },
+      { text: 'Codex in Orca', file: 'agents/codex' },
+      { text: 'Cursor CLI in Orca', file: 'agents/cursor-cli' },
+      { text: 'Codex 账户热切换', file: 'agents/codex-hot-swap' },
+      { text: 'Antigravity CLI 设置', file: 'agents/antigravity' },
+      { text: 'Antigravity 账户', file: 'agents/antigravity-accounts' },
+      { text: 'Hermes Agent 设置', file: 'agents/hermes' },
+      { text: '聊天 UI（原生聊天）', file: 'agents/native-chat' },
+      { text: 'MCP 服务器', file: 'agents/mcp-servers' },
+      { text: '代理会话历史', file: 'agents/session-history' },
+      { text: '代理休眠', file: 'agents/hibernation' },
+      { text: '用量与速率限制跟踪', file: 'agents/usage-tracking' },
+      { text: '代理钩子与记忆', file: 'agents/hooks-memory' },
+    ],
+  },
+  {
+    title: 'Reviewing & Shipping Code',
+    items: [
+      { text: 'Diff 查看器', file: 'review/diff-viewer' },
+      { text: '标注 AI Diff', file: 'review/annotate-ai-diff' },
+      { text: '归因', file: 'review/attribution' },
+      { text: '从 Orca 提交与推送', file: 'review/commit-push' },
+      { text: '托管审查、Issue 与 Actions', file: 'review/github' },
+      { text: 'Linear 事项抽屉', file: 'review/linear' },
+      { text: 'Jira 事项抽屉', file: 'review/jira' },
+    ],
+  },
+  {
+    title: 'Editing in Orca',
+    items: [
+      { text: 'Monaco 编辑器与自动保存', file: 'editing/monaco' },
+      { text: '富文本 Markdown 编辑器', file: 'editing/markdown' },
+      { text: 'HTML、Mermaid、PDF 与图片查看器', file: 'editing/viewers' },
+      { text: '文件浏览器与外部拖放', file: 'editing/file-explorer' },
+    ],
+  },
+  {
+    title: 'Browser & Design Mode',
+    items: [
+      { text: '按 Worktree 的浏览器', file: 'browser/overview' },
+      { text: '设计模式', file: 'browser/design-mode' },
+      { text: '浏览器配置文件', file: 'browser/profiles' },
+    ],
+  },
+  {
+    title: 'Bots',
+    items: [
+      { text: 'Bots 快速入门', file: 'bots' },
+      { text: 'Bot 用例', file: 'bots/use-cases' },
+      { text: 'Bot 连接器', file: 'bots/connectors' },
+      { text: '导入 Bot', file: 'bots/import' },
+      { text: 'Bot 安全', file: 'bots/security' },
+    ],
+  },
+  {
+    title: 'Terminal',
+    items: [
+      { text: '终端', file: 'terminal/terminal' },
+    ],
+  },
+  {
+    title: 'Remote & SSH',
+    items: [
+      { text: '运行 Orca 的方式', file: 'remote/ways-to-run' },
+      { text: 'SSH Worktrees', file: 'remote/ssh' },
+      { text: '远程 Orca 服务器', file: 'remote/servers' },
+      { text: 'WSL 主机', file: 'remote/wsl-hosts' },
+    ],
+  },
+  {
+    title: 'CLI & Automation',
+    items: [
+      { text: 'Orca CLI 概述', file: 'cli/overview' },
+      { text: 'Orca CLI 参考', file: 'cli/reference' },
+      { text: '编排', file: 'cli/orchestration' },
+      { text: '定时自动化', file: 'cli/automations' },
+      { text: '计算机控制', file: 'cli/computer-use' },
+      { text: 'Worktree 检查点', file: 'cli/worktree-checkpoints' },
+      { text: 'Orca 技能注册表与 MCP', file: 'cli/skills' },
+    ],
+  },
+  {
+    title: 'Mobile',
+    items: [
+      { text: '移动伴侣', file: 'mobile/companion' },
+      { text: 'Android APK 安装', file: 'mobile/android-apk' },
+    ],
+  },
+  {
+    title: 'Notifications & Inbox',
+    items: [
+      { text: '通知与收件箱', file: 'notifications/inbox' },
+      { text: 'Agents feed', file: 'notifications/activity' },
+    ],
+  },
+  {
+    title: 'Recipes',
+    items: [
+      { text: '三个代理竞赛同一任务', file: 'recipes/parallel-agents' },
+      { text: '逐行审查 AI Diff', file: 'recipes/review-ai-diff' },
+      { text: '在 10 个 worktree 间跳转', file: 'recipes/jump-worktrees' },
+      { text: '用设计模式修复 UI Bug', file: 'recipes/design-mode-fix' },
+      { text: '通过 SSH 在远程机器上工作', file: 'recipes/remote-worktrees' },
+    ],
+  },
+  {
+    title: 'Settings Reference',
+    items: [
+      { text: '设置参考', file: 'settings/reference' },
+      { text: '托管配置（MDM）', file: 'settings/managed-configuration' },
+    ],
+  },
+  {
+    title: 'Privacy & Telemetry',
+    items: [
+      { text: '隐私与遥测', file: 'telemetry' },
+    ],
+  },
+  {
+    title: 'Troubleshooting & FAQ',
+    items: [
+      { text: '故障排除与常见问题', file: 'troubleshooting/faq' },
+      { text: 'GitHub 错误排查', file: 'troubleshooting/github-errors' },
+    ],
+  },
+];
+
+// ── Link rewriting ──────────────────────────────────────
+// /docs/xxx → #/xxx  (for docsify hash routing)
+// /docs/raw/xxx → strip
+
+function rewriteLinks(html) {
+  // /docs/some/path → #/some/path
+  html = html.replace(/\]\(\/docs\/([^)]+)\)/g, '](#/$1)');
+  // Also handle href="/docs/..."
+  html = html.replace(/href="\/docs\/([^"]+)"/g, 'href="#/$1"');
+  return html;
+}
+
+// ── Markdown → HTML ─────────────────────────────────────
+
+const renderer = new marked.Renderer();
+
+function mdToHtml(md) {
+  // Strip the "Source:" line from the top
+  md = md.replace(/^Source: https?:\/\/[^\n]+\n+/, '');
+  let html = marked.parse(md);
+  html = rewriteLinks(html);
+  return html;
+}
+
+// ── HTML template ───────────────────────────────────────
+
+function pageTemplate(title, content, sidebarHtml, opts = {}) {
+  const { isHome = false, noSidebar = false } = opts;
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title} — Orca 中文文档</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-sidebar: #f6f8fa;
+  --text: #1a1a2e;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --border: #e1e4e8;
+  --accent: #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-bg: #f0edff;
+  --code-bg: #f4f4f8;
+  --code-border: #e0e0e8;
+  --sidebar-w: 280px;
+  --toc-w: 220px;
+  --header-h: 56px;
+  --content-max: 780px;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06);
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-sidebar: #0d1117;
+  --text: #e6edf3;
+  --text-secondary: #b0b8c4;
+  --text-muted: #6e7681;
+  --border: #21262d;
+  --accent: #a78bfa;
+  --accent-light: #7c3aed;
+  --accent-bg: #1a1528;
+  --code-bg: #161b22;
+  --code-border: #21262d;
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ───────────────────────────────────── */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.85);
+}
+[data-theme="dark"] .site-header {
+  background: rgba(13,17,23,.85);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; max-width: 1400px; margin: 0 auto;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text);
+  font-weight: 700; font-size: 17px;
+  white-space: nowrap;
+}
+.logo svg { width: 28px; height: 28px; }
+.logo .badge {
+  font-size: 11px; font-weight: 500;
+  background: var(--accent-bg); color: var(--accent);
+  padding: 2px 8px; border-radius: 12px;
+}
+.header-nav {
+  display: flex; align-items: center; gap: 4px;
+  margin-left: auto;
+}
+.header-nav a {
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13.5px; font-weight: 500; padding: 6px 12px;
+  border-radius: 6px; transition: all .15s;
+}
+.header-nav a:hover { color: var(--text); background: var(--bg-secondary); }
+.header-nav a.active { color: var(--accent); }
+.theme-toggle {
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; cursor: pointer;
+  color: var(--text-secondary); font-size: 14px;
+  display: flex; align-items: center;
+  transition: all .15s;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.menu-toggle {
+  display: none; background: none; border: none;
+  cursor: pointer; color: var(--text); font-size: 20px;
+  padding: 4px 8px;
+}
+
+/* ── Layout ───────────────────────────────────── */
+.layout {
+  display: flex;
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* ── Sidebar ──────────────────────────────────── */
+.sidebar {
+  position: fixed; top: var(--header-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  overflow-y: auto; overflow-x: hidden;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-group { margin-bottom: 4px; }
+.sidebar-group-title {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 20px; cursor: pointer; user-select: none;
+  font-size: 12.5px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted);
+  transition: color .15s;
+}
+.sidebar-group-title:hover { color: var(--text); }
+.sidebar-group-title::after {
+  content: '›'; font-size: 14px; transition: transform .2s;
+  display: inline-block;
+}
+.sidebar-group.open .sidebar-group-title::after { transform: rotate(90deg); }
+.sidebar-group-items { display: none; }
+.sidebar-group.open .sidebar-group-items { display: block; }
+
+.sidebar-link {
+  display: block; padding: 5px 20px 5px 28px;
+  color: var(--text-secondary); text-decoration: none;
+  font-size: 13.5px; line-height: 1.5;
+  border-left: 2px solid transparent;
+  transition: all .12s;
+}
+.sidebar-link:hover {
+  color: var(--text); background: var(--bg);
+  border-left-color: var(--border);
+}
+.sidebar-link.active {
+  color: var(--accent); font-weight: 500;
+  border-left-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* ── Content ──────────────────────────────────── */
+.content-wrap {
+  margin-left: var(--sidebar-w);
+  flex: 1; display: flex; justify-content: center;
+  min-width: 0;
+}
+.content {
+  max-width: var(--content-max);
+  width: 100%;
+  padding: 40px 48px 80px;
+}
+
+/* ── Typography ───────────────────────────────── */
+.content h1 {
+  font-size: 2em; font-weight: 700; line-height: 1.3;
+  margin-bottom: .6em; letter-spacing: -.02em;
+}
+.content h2 {
+  font-size: 1.45em; font-weight: 600; line-height: 1.35;
+  margin-top: 2em; margin-bottom: .5em;
+  padding-bottom: .3em; border-bottom: 1px solid var(--border);
+  letter-spacing: -.01em;
+}
+.content h3 {
+  font-size: 1.15em; font-weight: 600; line-height: 1.4;
+  margin-top: 1.5em; margin-bottom: .4em;
+}
+.content h4 {
+  font-size: 1em; font-weight: 600;
+  margin-top: 1.2em; margin-bottom: .3em;
+}
+.content p { margin-bottom: 1em; }
+.content a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+.content a:hover { border-bottom-color: var(--accent); }
+.content strong { font-weight: 600; }
+.content ul, .content ol {
+  margin-bottom: 1em; padding-left: 1.5em;
+}
+.content li { margin-bottom: .35em; }
+.content li > ul, .content li > ol { margin-top: .35em; margin-bottom: 0; }
+
+/* ── Code ─────────────────────────────────────── */
+.content code {
+  font-family: var(--font-mono);
+  font-size: .88em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  padding: 2px 6px; border-radius: 4px;
+}
+.content pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin-bottom: 1.2em;
+  line-height: 1.55;
+}
+.content pre code {
+  background: none; border: none; padding: 0;
+  font-size: .85em;
+}
+
+/* ── Tables ───────────────────────────────────── */
+.content table {
+  width: 100%; border-collapse: collapse;
+  margin-bottom: 1.2em; font-size: .92em;
+}
+.content th {
+  text-align: left; font-weight: 600;
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border);
+}
+.content td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.content tr:hover td { background: var(--bg-secondary); }
+
+/* ── Blockquote ───────────────────────────────── */
+.content blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 12px 20px;
+  margin-bottom: 1em;
+  background: var(--accent-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-secondary);
+}
+.content blockquote p:last-child { margin-bottom: 0; }
+
+/* ── Horizontal rule ──────────────────────────── */
+.content hr {
+  border: none; border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+/* ── Image placeholder ────────────────────────── */
+.content em:only-child {
+  display: block; text-align: center;
+  color: var(--text-muted); font-style: normal;
+  padding: 20px; margin-bottom: 1em;
+  background: var(--bg-secondary); border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+/* ── TOC (right side) ─────────────────────────── */
+.toc {
+  position: fixed; top: calc(var(--header-h) + 24px);
+  right: 24px; width: var(--toc-w);
+  max-height: calc(100vh - var(--header-h) - 48px);
+  overflow-y: auto; font-size: 12.5px;
+}
+.toc-title {
+  font-weight: 600; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted);
+  margin-bottom: 12px; font-size: 11px;
+}
+.toc a {
+  display: block; color: var(--text-muted);
+  text-decoration: none; padding: 3px 0 3px 12px;
+  border-left: 2px solid var(--border);
+  transition: all .12s; line-height: 1.4;
+}
+.toc a:hover { color: var(--text); }
+.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+.toc a.toc-h3 { padding-left: 24px; font-size: 12px; }
+
+/* ── Footer nav ───────────────────────────────── */
+.page-nav {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin-top: 3em; padding-top: 2em;
+  border-top: 1px solid var(--border);
+}
+.page-nav a {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 12px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius); text-decoration: none;
+  transition: all .15s; max-width: 45%;
+}
+.page-nav a:hover { border-color: var(--accent); }
+.page-nav .nav-label {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-muted); font-weight: 600;
+}
+.page-nav .nav-title {
+  font-size: 14px; font-weight: 500; color: var(--accent);
+}
+.page-nav a.next { text-align: right; margin-left: auto; }
+
+/* ── Search ───────────────────────────────────── */
+.search-box {
+  position: relative; margin: 0 16px 16px;
+}
+.search-input {
+  width: 100%; padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text);
+  font-size: 13px; font-family: var(--font-sans);
+  outline: none; transition: border-color .15s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+.search-icon {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); color: var(--text-muted);
+  font-size: 13px; pointer-events: none;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 1200px) {
+  .toc { display: none; }
+}
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%;
+    transition: transform .25s ease;
+    z-index: 90;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .content-wrap { margin-left: 0; }
+  .content { padding: 24px 20px 60px; }
+  .menu-toggle { display: block; }
+  .header-nav a:not(.always) { display: none; }
+}
+
+/* ── Overlay for mobile sidebar ───────────────── */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.3); z-index: 89;
+}
+.sidebar-overlay.show { display: block; }
+
+/* ── Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body${opts.dark ? ' data-theme="dark"' : ''}>
+
+<!-- Header -->
+<header class="site-header">
+<div class="header-inner">
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+  <a href="./index.html" class="logo">
+    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
+    Orca 中文文档
+    <span class="badge">ZH</span>
+  </a>
+  <nav class="header-nav">
+    <a href="./index.html" class="always">首页</a>
+    <a href="#/start/what-is-orca">文档</a>
+    <a href="https://orca.dev/changelog">更新日志</a>
+    <a href="https://orca.dev/download">下载</a>
+    <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
+  </nav>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">🌓</button>
+</div>
+</header>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="搜索文档…" id="searchInput" oninput="filterSidebar(this.value)">
+  </div>
+  ${sidebarHtml}
+</aside>
+
+<!-- Content -->
+<main class="content-wrap">
+<div class="content" id="content">
+${content}
+${opts.pageNav || ''}
+</div>
+</main>
+</div>
+
+<!-- TOC -->
+${opts.toc ? `<nav class="toc" id="toc"><div class="toc-title">On this page</div>${opts.toc}</nav>` : ''}
+
+<script>
+// ── Theme toggle ────────────────────────────────
+function toggleTheme() {
+  const b = document.body;
+  const next = b.dataset.theme === 'dark' ? '' : 'dark';
+  if (next) b.dataset.theme = 'dark'; else delete b.dataset.theme;
+  localStorage.setItem('orca-theme', next);
+}
+(function() {
+  const saved = localStorage.getItem('orca-theme');
+  if (saved) document.body.dataset.theme = saved;
+  else if (matchMedia('(prefers-color-scheme:dark)').matches) document.body.dataset.theme = 'dark';
+})();
+
+// ── Sidebar toggle ──────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+// ── Sidebar group collapse ──────────────────────
+document.querySelectorAll('.sidebar-group-title').forEach(el => {
+  el.addEventListener('click', () => el.parentElement.classList.toggle('open'));
+});
+
+// Auto-open group containing active link
+(function() {
+  const active = document.querySelector('.sidebar-link.active');
+  if (active) {
+    const group = active.closest('.sidebar-group');
+    if (group) group.classList.add('open');
+  }
+})();
+
+// ── Search filter ───────────────────────────────
+function filterSidebar(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('.sidebar-group').forEach(g => {
+    let any = false;
+    g.querySelectorAll('.sidebar-link').forEach(a => {
+      const match = !q || a.textContent.toLowerCase().includes(q);
+      a.style.display = match ? '' : 'none';
+      if (match) any = true;
+    });
+    g.style.display = any ? '' : 'none';
+    if (q && any) g.classList.add('open');
+  });
+}
+
+// ── TOC active tracking ─────────────────────────
+(function() {
+  const tocLinks = document.querySelectorAll('.toc a');
+  if (!tocLinks.length) return;
+  const headings = [];
+  tocLinks.forEach(a => {
+    const id = a.getAttribute('href')?.slice(1);
+    if (id) { const el = document.getElementById(id); if (el) headings.push({ el, a }); }
+  });
+  if (!headings.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const h = headings.find(h => h.el === e.target);
+      if (h) h.a.classList.toggle('active', e.isIntersecting);
+    });
+  }, { rootMargin: '-80px 0px -80% 0px' });
+  headings.forEach(h => obs.observe(h.el));
+})();
+
+// ── Keyboard shortcut for search ────────────────
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+</script>
+</body>
+</html>`;
+}
+
+// ── Generate sidebar HTML ───────────────────────────────
+
+function buildSidebar(currentFile) {
+  let html = '';
+  for (const group of SIDEBAR) {
+    const isOpen = group.items.some(i => i.file === currentFile);
+    html += `<div class="sidebar-group${isOpen ? ' open' : ''}">`;
+    html += `<div class="sidebar-group-title">${group.title}</div>`;
+    html += `<div class="sidebar-group-items">`;
+    for (const item of group.items) {
+      const active = item.file === currentFile ? ' active' : '';
+      html += `<a href="./${item.file}.html" class="sidebar-link${active}">${item.text}</a>`;
+    }
+    html += `</div></div>`;
+  }
+  return html;
+}
+
+// ── Generate TOC from headings ──────────────────────────
+
+function buildToc(html) {
+  const ids = new Set();
+  let toc = '';
+  const re = /<h([23])[^>]*>(.*?)<\/h\1>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const level = m[1];
+    let text = m[2].replace(/<[^>]+>/g, '');
+    let id = text.toLowerCase()
+      .replace(/[^\w一-鿿\s-]/g, '')
+      .replace(/\s+/g, '-');
+    // Deduplicate
+    let baseId = id;
+    let n = 1;
+    while (ids.has(id)) { id = `${baseId}-${++n}`; }
+    ids.add(id);
+    // Inject id into the heading in the content HTML
+    html = html.replace(
+      new RegExp(`(<h${level}[^>]*)>(.*?)</h${level}>`, 'i'),
+      `$1 id="${id}">$2</h${level}>`
+    );
+    const cls = level === '3' ? ' class="toc-h3"' : '';
+    toc += `<a href="#${id}"${cls}>${text}</a>`;
+  }
+  return { html, toc };
+}
+
+// ── Generate page nav (prev/next) ───────────────────────
+
+function buildPageNav(currentFile) {
+  // Flatten sidebar items in order
+  const flat = [];
+  for (const group of SIDEBAR) {
+    for (const item of group.items) flat.push(item);
+  }
+  const idx = flat.findIndex(i => i.file === currentFile);
+  if (idx < 0) return '';
+
+  let nav = '<div class="page-nav">';
+  if (idx > 0) {
+    const prev = flat[idx - 1];
+    nav += `<a href="./${prev.file}.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">${prev.text}</span></a>`;
+  }
+  if (idx < flat.length - 1) {
+    const next = flat[idx + 1];
+    nav += `<a href="./${next.file}.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">${next.text}</span></a>`;
+  }
+  nav += '</div>';
+  return nav;
+}
+
+// ── Build all pages ─────────────────────────────────────
+
+function build() {
+  // Clean output
+  if (fs.existsSync(OUT_DIR)) fs.rmSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  let count = 0;
+
+  // Build doc pages
+  const docFiles = walk(DOCS_DIR);
+  for (const rel of docFiles) {
+    const noExt = rel.replace(/\.md$/, '');
+    const md = readMd(path.join(DOCS_DIR, rel));
+    let html = mdToHtml(md);
+
+    // Build TOC + inject heading IDs
+    const result = buildToc(html);
+    html = result.html;
+    const tocHtml = result.toc;
+
+    const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
+    const sidebarHtml = buildSidebar(noExt);
+    const pageNav = buildPageNav(noExt);
+
+    const outPath = path.join(OUT_DIR, `${noExt}.html`);
+    writeOut(outPath, pageTemplate(title, html, sidebarHtml, {
+      toc: tocHtml || undefined,
+      pageNav,
+    }));
+    count++;
+  }
+
+  // Build site pages (as standalone, no sidebar)
+  const siteFiles = walk(SITE_DIR);
+  for (const rel of siteFiles) {
+    const noExt = rel.replace(/\.md$/, '');
+    const md = readMd(path.join(SITE_DIR, rel));
+    let html = mdToHtml(md);
+
+    const result = buildToc(html);
+    html = result.html;
+
+    const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
+    const outPath = path.join(OUT_DIR, `site-${noExt}.html`);
+    writeOut(outPath, pageTemplate(title, html, buildSidebar(''), {
+      toc: result.toc || undefined,
+    }));
+    count++;
+  }
+
+  // ── Home page ───────────────────────────────────
+  const homeHtml = `
+<div style="text-align:center; padding: 40px 0 20px;">
+  <div style="font-size: 48px; margin-bottom: 16px;">🐋</div>
+  <h1 style="border:none; font-size: 2.4em; margin-bottom: .3em;">Orca 中文文档</h1>
+  <p style="color: var(--text-secondary); font-size: 1.15em; max-width: 600px; margin: 0 auto 2em;">
+    Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理（Claude Code、Codex、Cursor CLI 等）。每个任务获得自己的 git worktree、代理终端和浏览器标签页。
+  </p>
+  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:3em;">
+    <a href="./start/what-is-orca.html" style="display:inline-block; padding:10px 24px; background:var(--accent); color:#fff; border-radius:8px; text-decoration:none; font-weight:600; font-size:15px;">开始阅读 →</a>
+    <a href="https://orca.dev/download" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--text); font-weight:500; font-size:15px;">下载 Orca</a>
+    <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--text); font-weight:500; font-size:15px;">GitHub</a>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px; margin-bottom:3em;">
+${SIDEBAR.map(group => {
+  const firstItem = group.items[0];
+  return `  <a href="./${firstItem.file}.html" style="display:block; padding:20px; border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; transition:all .15s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+    <div style="font-weight:600; font-size:15px; color:var(--text); margin-bottom:6px;">${group.title}</div>
+    <div style="font-size:13px; color:var(--text-muted);">${group.items.length} 篇文档</div>
+  </a>`;
+}).join('\n')}
+</div>
+
+<div style="border-top:1px solid var(--border); padding-top:2em;">
+  <h2 style="border:none; margin-top:0;">网站页面</h2>
+  <div style="display:flex; gap:12px; flex-wrap:wrap;">
+${siteFiles.map(rel => {
+  const noExt = rel.replace(/\.md$/, '');
+  const md = readMd(path.join(SITE_DIR, rel));
+  const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
+  return `    <a href="./site-${noExt}.html" style="padding:8px 16px; border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--text); font-size:14px;">${title}</a>`;
+}).join('\n')}
+  </div>
+</div>
+
+<div style="border-top:1px solid var(--border); padding-top:2em; margin-top:2em; text-align:center; color:var(--text-muted); font-size:13px;">
+  <p>翻译项目：<a href="https://github.com/yinyuncan/orca-docs-zh" style="color:var(--accent);">yinyuncan/orca-docs-zh</a></p>
+  <p>英文原文：<a href="https://orca.dev/docs" style="color:var(--accent);">orca.dev/docs</a> · 上游仓库：<a href="https://github.com/stablyai/orca" style="color:var(--accent);">stablyai/orca</a></p>
+  <p style="margin-top:8px;">© 2026 Lovecast Inc. d/b/a Stably AI · 中文翻译 © 2025 yinyuncan</p>
+</div>`;
+
+  writeOut(path.join(OUT_DIR, 'index.html'), pageTemplate('首页', homeHtml, buildSidebar(''), { isHome: true }));
+  count++;
+
+  console.log(`✅ Built ${count} pages → _site/`);
+}
+
+build();

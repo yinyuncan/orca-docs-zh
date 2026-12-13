@@ -9,7 +9,7 @@ Source: https://orca.dev/docs/recipes/jump-worktrees
 1. `Cmd-J` 打开 jump palette。输入任务名的片段。Enter 跳转。列表较大时按 **Tab** 按主机或项目过滤。
 1. 扫描侧边栏——有活跃代理的 worktrees 有绿点。先去需要输入的（黄色）。
 1. 在每个 worktree 中，**Restart** chip 重新启动任何退出的代理。笔记本休眠后批量恢复时很有用。
-1. 使用[持久铃铛](/docs/notifications)清空"agent finished"队列——点击通知，它跳转到 worktree。
+1. 使用[持久铃铛](/docs/notifications/inbox)清空"agent finished"队列——点击通知，它跳转到 worktree。
 
 ## Hygiene
 

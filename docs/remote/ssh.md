@@ -5,13 +5,13 @@ Source: https://orca.dev/docs/ssh
 Orca 可以通过 SSH 在远程机器上驱动代理——适用于长时间运行的构建、GPU 盒子，或你的笔记本不是运行工作的正确位置的任何环境。
 
 > **四种运行模式之一：** SSH 是将代理放在远程计算上的一种方式。对于本地、自托管服务器和临时 VM，
->   参见 [Ways to run Orca](/docs/ways-to-run)。
+>   参见 [Ways to run Orca](/docs/remote/ways-to-run)。
 
 *[图：SSH 远程工作区——代理在远程主机上运行，编辑器和 diff 留在本地]*
 
 ## 添加 SSH 目标
 
-1. 打开 [Settings → SSH](/docs/settings)。
+1. 打开 [Settings → SSH](/docs/settings/reference)。
 1. 点击 **Add Target**。主机表单在模态框中打开（不在列表下方内联），所以 Host、Advanced 和 Save 即使有长主机列表也保持可达。Edit 使用相同对话框并显示目标标签加 `user@host:port`。
 1. 填写 host、user、port 和可选的 identity file——或在同一对话框中打开 **OpenSSH config** 选择器搜索 `~/.ssh/config`（包括 `Include` 的文件），选择一个主机并预填表单。已保存在 Orca 中的主机显示 **In Orca** 徽章。该流程可用时你仍可以从 config 批量导入主机。
 1. 如果密钥有密码保护，Orca 在首次时提示。
@@ -141,7 +141,7 @@ Orca 使用与连接相同的 SSH 传输路径。文件夹下载仅在连接广�
 
 ## Windows hosts
 
-Orca 可以使用 Windows PC 作为 SSH 主机。OpenSSH Server 需要 Windows 10 build 1809 或更新版本，或 Windows Server 2019 或更新版本。如果该 PC 已经运行 Orca 桌面应用，[Remote Orca Server](/docs/remote-servers) 通常更简单，因为它不需要 OpenSSH Server 设置。要使用 SSH 替代，准备 PC 一次。Microsoft 的 [Get started with OpenSSH for Windows](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse) 更详细地涵盖每个步骤。
+Orca 可以使用 Windows PC 作为 SSH 主机。OpenSSH Server 需要 Windows 10 build 1809 或更新版本，或 Windows Server 2019 或更新版本。如果该 PC 已经运行 Orca 桌面应用，[Remote Orca Server](/docs/remote/servers) 通常更简单，因为它不需要 OpenSSH Server 设置。要使用 SSH 替代，准备 PC 一次。Microsoft 的 [Get started with OpenSSH for Windows](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse) 更详细地涵盖每个步骤。
 
 ### 1. Install OpenSSH Server
 

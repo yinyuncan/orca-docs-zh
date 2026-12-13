@@ -40,7 +40,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 
 ## Chat
 
-在 **Settings → Chat** 或 **Settings → Agents** 下为此电脑选择代理是否作为聊天打开（[Remote Orca Server](/docs/remote-servers) 的设置页面不提供它）。**Open agents as** 将默认设为 **Chat** 或 **Terminal**，**Installed** 列表中每个支持的代理行有其自己的 **Chat | CLI** 覆盖。现有用户保留之前的启动选择，现有对话保留其形式。参见 [Chat UI](/docs/agents/native-chat)。
+在 **Settings → Chat** 或 **Settings → Agents** 下为此电脑选择代理是否作为聊天打开（[Remote Orca Server](/docs/remote/servers) 的设置页面不提供它）。**Open agents as** 将默认设为 **Chat** 或 **Terminal**，**Installed** 列表中每个支持的代理行有其自己的 **Chat | CLI** 覆盖。现有用户保留之前的启动选择，现有对话保留其形式。参见 [Chat UI](/docs/agents/native-chat)。
 
 - **Behavior** — 选择后续是否排队、发送是否移动滚动位置、空闲聊天代理何时停止、工作聊天是否在重启后恢复，以及 usage-limited 聊天在限制重置后是否自动继续。在 **Agents** 下设置新会话的权限默认值；现有聊天保留其模式。
 - **Agents** — 为每个支持的代理选择 Chat 或 CLI。选择适用于从此桌面启动的（包括 CLI、orchestration 和 relayed phone launches）。如果 Antigravity 的聊天运行时未安装，其行提供 **Install**；**Remove** 停止其运行中的聊天并移除运行时（保留聊天历史）。
@@ -54,7 +54,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 - Commit signing options。
 - External git tools 的编辑器。
 - Auto-Rename Branch From Work — 代理开始工作后重命名 Orca 生成的生物分支。
-- **GitHub API Budget** — 来自本地 `gh` CLI 的剩余 REST（core）、Search 和 GraphQL 配额。PR checks 或 Tasks 停止刷新时有用；数字看起来正常但 GitHub 仍限制实时调用时参见 [Troubleshooting GitHub errors](/docs/github-errors)。
+- **GitHub API Budget** — 来自本地 `gh` CLI 的剩余 REST（core）、Search 和 GraphQL 配额。PR checks 或 Tasks 停止刷新时有用；数字看起来正常但 GitHub 仍限制实时调用时参见 [Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)。
 
 ## Terminal
 
@@ -70,7 +70,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 ## Quick Commands
 
 - 保存的终端命令和代理提示预设，全局或项目范围限定。每行有命令体的复制控件。
-- 审查和编辑命令列表的范围过滤器。同一列表同步到[移动端伴侣](/docs/mobile)。
+- 审查和编辑命令列表的范围过滤器。同一列表同步到[移动端伴侣](/docs/mobile/companion)。
 - 远程或多主机设置中，命令按拥有它们的 Orca 主机分组（**Saved on**）。主机所有权与 Global/Project scope 和命令运行位置分开——参见 [Terminal → Quick Commands](/docs/terminal#quick-commands)。
 
 ## Agents
@@ -124,10 +124,10 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 
 ## Integrations
 
-- GitHub — 使用运行 Orca 的机器上的 `gh` CLI 登录（[Remote Orca Server](/docs/remote-servers) 上在服务器运行 `gh auth login`）；没有需要批准或撤销的 Orca OAuth app。期望 `repo`、`read:org` 和 `project` scopes。参见 [Troubleshooting GitHub errors](/docs/github-errors)。
+- GitHub — 使用运行 Orca 的机器上的 `gh` CLI 登录（[Remote Orca Server](/docs/remote/servers) 上在服务器运行 `gh auth login`）；没有需要批准或撤销的 Orca OAuth app。期望 `repo`、`read:org` 和 `project` scopes。参见 [Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)。
 - Linear API token。
 - Jira — Cloud（email + API token）或自托管 Server/Data Center（PAT 或 username/password）。参见 [Jira items drawer](/docs/review/jira)。
-- Bitbucket Cloud — **Connect** 使用 **Email & API token**（默认）或 **Access token**。Orca 在保存前验证凭据。`ORCA_BITBUCKET_*` 环境变量优先并隐藏 Connect / Disconnect。已保存的凭据留在此机器上——[Remote Orca Server](/docs/remote-servers) 上改为在服务器设置 env vars。参见 [Hosted reviews](/docs/review/github)。
+- Bitbucket Cloud — **Connect** 使用 **Email & API token**（默认）或 **Access token**。Orca 在保存前验证凭据。`ORCA_BITBUCKET_*` 环境变量优先并隐藏 Connect / Disconnect。已保存的凭据留在此机器上——[Remote Orca Server](/docs/remote/servers) 上改为在服务器设置 env vars。参见 [Hosted reviews](/docs/review/github)。
 - MiniMax — 粘贴 MiniMax session cookie（来自 `platform.minimax.io/console/usage`）以启用 MiniMax CLI 的本地 usage 和 rate-limit tracking。可选的 group ID 和 usage models 字段覆盖从 cookie 选取的默认值。
 
 ## Notifications
@@ -168,7 +168,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 - SSH worktrees、targets、passphrases、默认 identity file 和批量主机管理。选择多个主机一起 **Test** 或 **Remove**；从 OpenSSH-config 列表移除的主机保持移除直到你选择 **Restore removed hosts…**。
 - Advanced：proxy / jump host；**Reuse SSH connection for faster setup**（系统 OpenSSH multiplexing；默认开启）；**Reconnect on launch**；每主机 **Allow this host's orca CLI to control Orca**。
 - **Orca on your SSH hosts** — Orca 在每个 SSH 主机上安装并运行自己的托管服务器并保持更新；查看其版本和终端、**Update**、**Roll back**、**Recover**，或 **Stop…** / **Forget…** 每个。每个 SSH 主机在此托管服务器上运行——旧的 Runtime 选择器已移除，无法在其上运行的主机显示原因并不连接。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
-- Kerberos hosts：OpenSSH config 中的 `GSSAPIAuthentication` 驱动系统 OpenSSH auth（参见 [SSH worktrees](/docs/ssh)）。
+- Kerberos hosts：OpenSSH config 中的 `GSSAPIAuthentication` 驱动系统 OpenSSH auth（参见 [SSH worktrees](/docs/remote/ssh)）。
 
 ## Remote Orca Servers
 

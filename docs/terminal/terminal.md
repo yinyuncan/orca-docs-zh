@@ -32,7 +32,7 @@ macOS 和 Linux 上的长或多行代理启动命令完整到达代理而非被�
 
 许多终端 UI（Zellij、tmux、Neovim、fzf、Grok）通过 **OSC 52** 而非 OS 剪贴板 API 复制。Orca **默认**允许这些写入，所以 copy-from-remote/TUI 在 SSH 上以与本地相同的方式工作。
 
-切换：[Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/settings)。
+切换：[Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/settings/reference)。
 
 ## Search
 
@@ -42,11 +42,11 @@ macOS 和 Linux 上的长或多行代理启动命令完整到达代理而非被�
 
 终端链接上的普通点击（HTTP/OSC 8 URL、文件路径、工作区、终端或任务句柄）打开一个紧凑的操作弹出窗口而非立即导航。本地 web 链接和能力验证的已配对运行时拥有的链接提供 **Orca Browser** 和 **System Browser**；来自较旧运行时的链接仅系统浏览器。主机路由的 SSH 链接遵循[链接路由](/docs/browser/overview#link-routing)。当主机的 SSH 浏览设为 **This device** 时，它们在 Orca 标签页中打开（仅在链接在 Orca 中打开时从此设备浏览）；否则保持仅系统浏览器。Web 链接还获得 **Copy link**，复制解析后的 URL（包括隐藏的 OSC 8 目标）而不关闭弹出窗口——文件和工作区目标保持不变。`Cmd`-click（macOS）/ `Ctrl`-click（Windows / Linux）仍直接打开，`Shift+Cmd` / `Shift+Ctrl`-click 仍使用[链接路由](/docs/browser/overview#link-routing)的替代方式。
 
-在 [Settings → Browser → Terminal URL clicks](/docs/settings) 下，选择普通 URL 点击是打开操作菜单、直接打开还是等待修饰键。单独设置中键 URL 行为。修饰键点击仍可用于一次性替代路由。
+在 [Settings → Browser → Terminal URL clicks](/docs/settings/reference) 下，选择普通 URL 点击是打开操作菜单、直接打开还是等待修饰键。单独设置中键 URL 行为。修饰键点击仍可用于一次性替代路由。
 
 可预览的 HTML 文件链接可以从本地、SSH 和已配对运行时工作区在 Orca 中打开；远程文件行还提供 **Download & open with default app**。如果链接的文件已在同级工作区标签页中打开，Orca 激活该标签页而非打开重复项。参见 [HTML viewers](/docs/editing/viewers#html)。
 
-在 [Settings → Browser → Show terminal link actions](/docs/settings) 下关闭弹出窗口。关闭后，打开链接需要修饰键点击。
+在 [Settings → Browser → Show terminal link actions](/docs/settings/reference) 下关闭弹出窗口。关闭后，打开链接需要修饰键点击。
 
 ## Copy terminal context
 
@@ -70,7 +70,7 @@ Orca 不再仅因为合理猜测程序已死就切换这些模式，所以活跃
 
 ## Themes
 
-终端颜色主题在 [Settings → Terminal](/docs/settings) 下可配置。Orca 自带流行主题库并允许你自定义其中任何一个。
+终端颜色主题在 [Settings → Terminal](/docs/settings/reference) 下可配置。Orca 自带流行主题库并允许你自定义其中任何一个。
 
 如果你导入了 Ghostty 颜色，在 Orca 中选择终端主题会应用该主题的颜色。你不需要移除 Ghostty 配置来切换主题。
 
@@ -80,11 +80,11 @@ Orca 不再仅因为合理猜测程序已死就切换这些模式，所以活跃
 
 ## Ghostty import
 
-如果你使用 Ghostty，Orca 可以在首次启动时导入其主题、字体和光标配置。之后可以从 [Settings → Terminal → Import from Ghostty](/docs/settings) 重新运行导入。
+如果你使用 Ghostty，Orca 可以在首次启动时导入其主题、字体和光标配置。之后可以从 [Settings → Terminal → Import from Ghostty](/docs/settings/reference) 重新运行导入。
 
 ## Warp theme import
 
-如果你在 Warp 中收集了主题，在 [Settings → Terminal](/docs/settings) 下的终端主题选择器中点击 **Import themes from Warp** 将它们作为 Orca 终端主题带入。Orca 扫描当前 OS 的 Warp 主题目录（macOS 上 `~/.warp/themes`，Linux 上 `$XDG_DATA_HOME/warp-terminal/themes`，Windows 上 `%APPDATA%\warp\Warp\data\themes`）并让你选择要导入哪些 YAML 主题。旁边的按钮 **Import from YAML** 使用相同的选择器指向任何 Warp 格式 `.yaml`/`.yml` 文件的文件夹——当你在默认位置之外存储主题时很有用。
+如果你在 Warp 中收集了主题，在 [Settings → Terminal](/docs/settings/reference) 下的终端主题选择器中点击 **Import themes from Warp** 将它们作为 Orca 终端主题带入。Orca 扫描当前 OS 的 Warp 主题目录（macOS 上 `~/.warp/themes`，Linux 上 `$XDG_DATA_HOME/warp-terminal/themes`，Windows 上 `%APPDATA%\warp\Warp\data\themes`）并让你选择要导入哪些 YAML 主题。旁边的按钮 **Import from YAML** 使用相同的选择器指向任何 Warp 格式 `.yaml`/`.yml` 文件的文件夹——当你在默认位置之外存储主题时很有用。
 
 导入的主题与 Orca 的内置主题一起出现在主题下拉菜单中。
 
@@ -120,11 +120,11 @@ Orca 桌面终端渲染 24-bit 颜色、OSC 8 超链接和内联栅格图片。�
 
 当 Orca 使用其 bash 集成包装器时，它用 `--rcfile` 而非 `-l` 启动 bash。包装器 source 相同的登录文件而不单独 source `~/.bashrc`；bash 本身不在 login 模式中。
 
-要打开不同的 shell，在 [Settings → Terminal → Default shell](/docs/settings) 下选择 **Custom shell**。在 **Advanced → Shell arguments / Custom args** 下，保持 **-l (default)** 作为登录 shell 或每行输入一个替代参数（例如 `--rcfile` 和其路径各占一行）用于普通本地面板。空列表不请求参数：未包装的交互式 bash 然后读取 `~/.bashrc` 而非登录文件。当终端守护进程不可用时，Orca 的 bash 或 zsh 集成可以覆盖自定义参数并保留 login 启动。代理启动、启动命令和一次性 shell 选择不使用此参数设置。
+要打开不同的 shell，在 [Settings → Terminal → Default shell](/docs/settings/reference) 下选择 **Custom shell**。在 **Advanced → Shell arguments / Custom args** 下，保持 **-l (default)** 作为登录 shell 或每行输入一个替代参数（例如 `--rcfile` 和其路径各占一行）用于普通本地面板。空列表不请求参数：未包装的交互式 bash 然后读取 `~/.bashrc` 而非登录文件。当终端守护进程不可用时，Orca 的 bash 或 zsh 集成可以覆盖自定义参数并保留 login 启动。代理启动、启动命令和一次性 shell 选择不使用此参数设置。
 
 ## Windows shell
 
-Windows 上的默认 shell 在 [Settings → Terminal](/docs/settings) 下可在 PowerShell、Command Prompt 和 WSL 之间配置。当 `wsl.exe --status` 成功时自动提供 WSL。该设置影响新的本地面板；现有面板和 SSH shell 保持当前行为。标签栏上的 **+** 下拉菜单也显示子菜单，让你可以在不更改默认的情况下在任何 shell 中打开一次性标签页。
+Windows 上的默认 shell 在 [Settings → Terminal](/docs/settings/reference) 下可在 PowerShell、Command Prompt 和 WSL 之间配置。当 `wsl.exe --status` 成功时自动提供 WSL。该设置影响新的本地面板；现有面板和 SSH shell 保持当前行为。标签栏上的 **+** 下拉菜单也显示子菜单，让你可以在不更改默认的情况下在任何 shell 中打开一次性标签页。
 
 对于 WSL 文件系统上的仓库（`\\wsl.localhost\...`），Orca 通过 `wsl.exe -d <distro>` 启动。对于在 WSL 中打开的 Windows 路径仓库，Orca 将 cwd 转换为 `/mnt/<drive>/...` 并放入 login bash。
 
@@ -155,7 +155,7 @@ Orca 在托管的 WSL 终端中自动提供 [Orca CLI](/docs/cli/overview)。
 ## Shortcuts
 
 - `Cmd-T` — 当前 worktree 中的新终端标签页。
-- `Cmd-Alt-T`（macOS）— 使用你的默认代理的新代理标签页。在 Linux 和 Windows 上此组合键未绑定；在 [Settings → Shortcuts](/docs/settings) 下分配一个（搜索 "New agent tab"）。每个支持的代理也有自己的每代理 "New agent tab" 操作——绑定组合键直接启动特定 CLI 而不经过默认。
+- `Cmd-Alt-T`（macOS）— 使用你的默认代理的新代理标签页。在 Linux 和 Windows 上此组合键未绑定；在 [Settings → Shortcuts](/docs/settings/reference) 下分配一个（搜索 "New agent tab"）。每个支持的代理也有自己的每代理 "New agent tab" 操作——绑定组合键直接启动特定 CLI 而不经过默认。
 - `Cmd-W` — 关闭当前标签页。
 - `Cmd-D`（macOS）/ `Ctrl-Shift-D`（Windows / Linux）— 向右分割。
 - `Cmd-Shift-D`（macOS）/ `Alt-Shift-D`（Windows / Linux）— 向下分割。
@@ -173,7 +173,7 @@ Orca 广告 kitty keyboard protocol，所以终端应用看到真正的 `Shift+E
 浮动终端是一个全局 shell 界面，始终一个组合键之隔，无论你在哪个 worktree 或标签页上。新安装默认开启。
 
 - 用 `Cmd+Option+A`（macOS）/ `Ctrl+Alt+A`（Linux/Windows）切换。相同组合键在面板已打开时聚焦它，已聚焦时关闭它。
-- 点击窗口边缘的浮动按钮，或在 [Settings → Terminal → Floating terminal](/docs/settings) 下将触发器移到状态栏。
+- 点击窗口边缘的浮动按钮，或在 [Settings → Terminal → Floating terminal](/docs/settings/reference) 下将触发器移到状态栏。
 - 在同一设置下设置起始工作目录（默认 `~`）以便新浮动标签页落在你期望的位置。
 - 浮动面板托管自己的标签页并支持编排设置——在不占用 worktree 面板的情况下启动后台运行。
 
@@ -183,4 +183,4 @@ Quick Commands 保存你经常运行的终端命令，如 `npm run dev`、`pnpm 
 
 每个命令有标签、命令文本和范围。使用 **Global** 用于处处适用的命令，或使用 **Project** 仅在特定仓库的 worktrees 中显示命令。标签栏按钮打开新终端标签页并运行命令；终端上下文菜单可以将命令插入当前终端。使用命令行的复制控件（Settings 列表、标签栏菜单或[移动端 Quick Commands](/docs/mobile#quick-commands)）将命令体放到剪贴板上。
 
-当你与已配对的 [Remote Orca Server](/docs/remote-servers)（或其他执行主机）一起工作时，选择器可以并排显示 **local and remote** 集合，按主机标注（例如 _Local Mac_ 和 _Orca Server_）。**Saved on** 是命令存储的位置；运行命令仍在调用它的终端或工作区中执行——所以客户端拥有的命令可以在远程 worktree 内运行。不广告多主机 Quick Commands 的较旧服务器回退到仅本地列表。
+当你与已配对的 [Remote Orca Server](/docs/remote/servers)（或其他执行主机）一起工作时，选择器可以并排显示 **local and remote** 集合，按主机标注（例如 _Local Mac_ 和 _Orca Server_）。**Saved on** 是命令存储的位置；运行命令仍在调用它的终端或工作区中执行——所以客户端拥有的命令可以在远程 worktree 内运行。不广告多主机 Quick Commands 的较旧服务器回退到仅本地列表。

@@ -35,7 +35,7 @@ Orca 移动端伴侣是一个 iOS/Android 应用，与你的桌面 Orca（或 Re
 - 编辑已保存主机的显示名称或连接地址而无需重新配对（例如桌面在家庭 LAN 和 Tailscale 之间移动时）。
 - 通过滑动过渡在主机列表和打开的会话之间移动；**Back** 将页面的主机堆栈滑回你所在的位置。
 - 在 iPad 上，主机从单一侧边栏保持可达，聊天草稿在主机列表和会话之间移动时保留。
-- 当代理完成时获取推送通知（镜像[桌面通知](/docs/notifications)）。应用还告诉你何时可以安装更新的移动端二进制文件并链接到该版本。
+- 当代理完成时获取推送通知（镜像[桌面通知](/docs/notifications/inbox)）。应用还告诉你何时可以安装更新的移动端二进制文件并链接到该版本。
 
 移动端应用是拥有你会话的桌面或服务器的伴侣。某些操作需要匹配的移动端构建和更新的主机。
 
@@ -56,7 +56,7 @@ Orca 移动端伴侣是一个 iOS/Android 应用，与你的桌面 Orca（或 Re
 
 关闭桌面应用丢弃直接/LAN 会话直到你重新打开它。Relay 支持的配对跟随桌面 Relay 连接——主机离线时重新打开桌面。
 
-配对后，手机从桌面的机器名命名主机并显示其操作系统。你可以在桌面 [Settings → Remote Orca Servers](/docs/settings) 中更改机器名；手机在重连时获取更改。
+配对后，手机从桌面的机器名命名主机并显示其操作系统。你可以在桌面 [Settings → Remote Orca Servers](/docs/settings/reference) 中更改机器名；手机在重连时获取更改。
 
 当前桌面 UI 配对的移动端过期时间为 10 分钟，运行时客户端为一小时。已配对设备的授权持续到撤销为止（超过 offer 的过期时间）。无头 offers 和较旧版本可能有不同的生命周期；不要假设每个代码都是单次使用或自动过期。如果未使用的代码可能暴露了就重新生成它。
 
@@ -187,7 +187,7 @@ Quick Commands 使用与桌面相同的保存列表并双向同步。
 - **Quick Commands unavailable** — 更新已配对桌面使其广告 quick-commands capability。
 - **Can't reach desktop** — 手机和桌面必须共享网络路径（LAN、Tailscale 或你使用的配对新路径）。关闭桌面应用丢弃连接；重新打开桌面手机自动重连。
 
-> **Next steps：** 将移动端通知与[桌面通知](/docs/notifications)配对以便代理完成
+> **Next steps：** 将移动端通知与[桌面通知](/docs/notifications/inbox)配对以便代理完成
 >   提醒到达正确的设备。对于无头机器，使用 [Remote Orca
->   Server](/docs/remote-servers) 移动配对。在桌面和移动端跟踪 provider usage：
+>   Server](/docs/remote/servers) 移动配对。在桌面和移动端跟踪 provider usage：
 >   [Usage & rate-limit tracking](/docs/agents/usage-tracking)。

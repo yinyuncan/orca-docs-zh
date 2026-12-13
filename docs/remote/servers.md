@@ -298,13 +298,13 @@ ORCA_SERVE_RUNTIME=orcad orca serve --pairing-address 100.64.1.20
 
 ## Remote Orca Server or SSH?
 
-当笔记本上的 Orca 应该拥有运行时并仅使用另一台机器运行选定的 worktrees 和终端时，使用 [SSH worktrees](/docs/ssh)。
+当笔记本上的 Orca 应该拥有运行时并仅使用另一台机器运行选定的 worktrees 和终端时，使用 [SSH worktrees](/docs/remote/ssh)。
 
 当另一台机器应该拥有完整的 Orca 运行时并为桌面、浏览器、移动端或自动化客户端保留共享会话时，使用 Remote Orca Server。
 
 如果另一台机器是你已用 Orca 桌面应用使用的电脑（如 Windows PC 或 Mac mini），Remote Orca Server 通常是更简单的选择。它以已登录的用户身份运行，所以不需要 SSH 服务器或额外用户账户。两种选项仍需要两台电脑之间的网络路径（如 Tailscale 或相同网络）。
 
-参见 [Ways to run Orca](/docs/ways-to-run) 获取完整比较。
+参见 [Ways to run Orca](/docs/remote/ways-to-run) 获取完整比较。
 
 ## Troubleshooting
 
@@ -357,6 +357,6 @@ orca serve --pairing-address <reachable-tailscale-ip-or-hostname>
 
 ## Next steps
 
-- 在 [Ways to run Orca](/docs/ways-to-run) 中比较每种运行模式。
-- 当笔记本应该拥有 Orca 运行时时使用 [SSH worktrees](/docs/ssh)。
+- 在 [Ways to run Orca](/docs/remote/ways-to-run) 中比较每种运行模式。
+- 当笔记本应该拥有 Orca 运行时时使用 [SSH worktrees](/docs/remote/ssh)。
 - 参见 [Orca CLI reference](/docs/cli/reference) 获取 `orca serve` 标志和自动化命令。

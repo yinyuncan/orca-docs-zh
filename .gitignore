@@ -1,0 +1,6 @@
+build/node_modules/
+build/package.json
+build/package-lock.json
+.DS_Store
+*.sh.bak
+_site/

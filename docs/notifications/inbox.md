@@ -22,7 +22,7 @@ Orca 运行代理（不仅是终端），所以它知道代理实际完成与只
 
 ## Tuning
 
-在 [Settings → Notifications](/docs/settings) 下关闭特定类别（system、sound、chip-only）。
+在 [Settings → Notifications](/docs/settings/reference) 下关闭特定类别（system、sound、chip-only）。
 
 ## Per-workspace mute
 
@@ -36,7 +36,7 @@ Orca 运行代理（不仅是终端），所以它知道代理实际完成与只
 
 ## Custom sounds
 
-在 [Settings → Notifications](/docs/settings) 下按类别选择自定义桌面通知声音——指向磁盘上的任何音频文件，或从 Orca 的内置集中选择。当你想让代理完成提醒从系统邮件和 Slack 中脱颖而出时有用。
+在 [Settings → Notifications](/docs/settings/reference) 下按类别选择自定义桌面通知声音——指向磁盘上的任何音频文件，或从 Orca 的内置集中选择。当你想让代理完成提醒从系统邮件和 Slack 中脱颖而出时有用。
 
 支持的格式：MP3、WAV、OGG、M4A、AAC、FLAC。一个文件应用于所有投递的桌面通知。
 

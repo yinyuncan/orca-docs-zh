@@ -23,7 +23,7 @@ Orca **不**出售托管 VPS。远程模式始终使用你控制的机器和云�
 
 *[图：Local Mac 上的侧边栏 worktrees——每个卡片是一个带自己的代理和分支的 worktree。]*
 
-这是大多数人的默认路径。参见 [你的第一个 3-agent 会话](/docs/first-session) 和 [Worktrees](/docs/model/worktrees)。
+这是大多数人的默认路径。参见 [你的第一个 3-agent 会话](/docs/start/first-session) 和 [Worktrees](/docs/model/worktrees)。
 
 ## 2. SSH targets
 
@@ -35,11 +35,11 @@ Orca **不**出售托管 VPS。远程模式始终使用你控制的机器和云�
 
 **设置概要：**
 
-1. 在 [Settings → SSH](/docs/settings) 下添加主机。
+1. 在 [Settings → SSH](/docs/settings/reference) 下添加主机。
 1. 测试连接（git 必须在主机上可用于仓库 worktrees）。
 1. 创建 worktree 并在 **Run on** 下选择 SSH 目标。类型-ahead 列出就绪的主机，以及已连接但尚未为此项目设置好的不可选择的 **setup-needed** 行。
 
-SSH worktrees 可以在 VS Code、Cursor 或 Zed 中通过 Remote SSH 打开，在 SFTP 允许时下载远程文件夹，即使远程无法编译终端原生模块也可用于文件/git。Orca 在首次连接时在主机上设置自己的托管服务器，所以错误的 Node 版本或缺失的构建工具不再阻止连接。详情：[SSH worktrees](/docs/ssh) 和教程 [Work on a remote machine over SSH](/docs/recipes/remote-worktrees)。
+SSH worktrees 可以在 VS Code、Cursor 或 Zed 中通过 Remote SSH 打开，在 SFTP 允许时下载远程文件夹，即使远程无法编译终端原生模块也可用于文件/git。Orca 在首次连接时在主机上设置自己的托管服务器，所以错误的 Node 版本或缺失的构建工具不再阻止连接。详情：[SSH worktrees](/docs/remote/ssh) 和教程 [Work on a remote machine over SSH](/docs/recipes/remote-worktrees)。
 
 ## 3. Remote Orca Servers
 
@@ -60,7 +60,7 @@ SSH worktrees 可以在 VS Code、Cursor 或 Zed 中通过 Remote SSH 打开，�
 orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-ip>
 ```
 
-完整详情：[Remote Orca Servers](/docs/remote-servers)。
+完整详情：[Remote Orca Servers](/docs/remote/servers)。
 
 ### SSH vs Remote Orca Server
 
@@ -76,7 +76,7 @@ orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-
 
 每个 worktree 可以从仓库中检入的 **recipe**（`orca.yaml` + 生命周期脚本）启动自己的按需环境——云沙箱、VM 或本地 Docker 容器。Create 启动它；recipe 还定义 suspend、resume 和 destroy 生命周期操作。Orca 是薄包装器：你的提供商账户、镜像和计费保持是你的。
 
-在产品 UI 中此界面在 [Settings → Experimental](/docs/settings) 下标注为 **Cloud VM**。Recipes 仍创建 per-workspace environments。
+在产品 UI 中此界面在 [Settings → Experimental](/docs/settings/reference) 下标注为 **Cloud VM**。Recipes 仍创建 per-workspace environments。
 
 人们今天接入的提供商包括 Vercel Sandbox、Fly、Modal、普通 SSH 主机和本地 Docker。连接要么是 **Orca server**（recipe 启动 `orca serve` 并返回配对 URL）要么是 **SSH**（recipe 返回 Orca 拨号的连接详情）。
 
@@ -86,7 +86,7 @@ orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-
 
 **设置概要：**
 
-1. 在 [Settings → Experimental](/docs/settings) 下启用 **Cloud VM**。面板包含简短的 **Create a Cloud VM** 指南和 recipe/runtime 控件。
+1. 在 [Settings → Experimental](/docs/settings/reference) 下启用 **Cloud VM**。面板包含简短的 **Create a Cloud VM** 指南和 recipe/runtime 控件。
 1. 如果需要，安装/更新 Cloud VM / per-workspace environment skill。
 1. 在任何工作区中，问你的代理：
 
@@ -115,8 +115,8 @@ Recipes 仅在 `environmentRecipes` 条目在项目 `orca.yaml` 的**主** check
 
 ## 相关
 
-- [SSH worktrees](/docs/ssh)
-- [Remote Orca Servers](/docs/remote-servers)
+- [SSH worktrees](/docs/remote/ssh)
+- [Remote Orca Servers](/docs/remote/servers)
 - [Worktrees](/docs/model/worktrees)
-- [Mobile](/docs/mobile)
-- [Settings reference](/docs/settings)
+- [Mobile](/docs/mobile/companion)
+- [Settings reference](/docs/settings/reference)

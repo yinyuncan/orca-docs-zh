@@ -5,11 +5,13 @@
 ## 项目结构
 
 ```
-docs/           # 中文文档（按分类组织，与 orca.dev/docs 一一对应）
-en-raw/         # 英文原文备份（同样按分类组织）
-site/           # 网站页面翻译
-fetch_docs.sh   # 顶层文档抓取脚本
-fetch_nested.sh # 子目录文档抓取脚本
+docs/              # 中文文档（按分类组织，与 orca.dev/docs 一一对应）
+en-raw/             # 英文原文备份（同样按分类组织）
+site/              # 网站页面中文翻译
+en-raw/site/       # 网站页面英文原文备份
+build/             # 静态站点构建脚本（Node.js + marked）
+_site/             # 构建输出（GitHub Pages 部署）
+LICENSE            # MIT License
 ```
 
 ## 文档目录
@@ -165,7 +167,7 @@ fetch_nested.sh # 子目录文档抓取脚本
 - [x] 安装 (`docs/start/install.md`)
 - [x] 你的第一个 3 代理会话 (`docs/start/first-session.md`)
 - [x] 从 Conductor 迁移 (`docs/start/migrate-from-conductor.md`)
-- [x] Orca 模型（7 页）
+- [x] Orca 模型（8 页）
 - [x] 代理与会话（15 页）
 - [x] 审查与发布代码（7 页）
 - [x] 编辑（4 页）
@@ -175,7 +177,7 @@ fetch_nested.sh # 子目录文档抓取脚本
 - [x] 远程与 SSH（4 页）
 - [x] CLI 与自动化（7 页）
 - [x] 移动端（2 页）
-- [x] 通知与收件箱（1 页）
+- [x] 通知与收件箱（2 页）
 - [x] 教程（5 页）
 - [x] 设置参考（2 页）
 - [x] 隐私与遥测（1 页）
