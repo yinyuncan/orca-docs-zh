@@ -1,19 +1,19 @@
-# Attribution
+# 归因
 
 Source: https://orca.dev/docs/review/attribution
 
-Orca tracks provenance on every line it sees an agent touch, so when you read a diff you can tell at a glance which lines were written by a human and which came from an AI.
+Orca 跟踪它看到的代理触及的每一行的来源，所以当你在阅读 diff 时可以一眼看出哪些行是人类写的、哪些来自 AI。
 
-## How it works
+## 工作原理
 
-When an agent writes to a file through its tooling, Orca records the ranges. The diff viewer renders AI-originated lines with a subtle marker in the gutter. Human edits on top of AI code flip the attribution back to human.
+当代理通过其工具写入文件时，Orca 记录范围。Diff 查看器用 gutter 中的微妙标记渲染 AI 起源的行。在 AI 代码上的人类编辑将归因翻回人类。
 
-## Why it matters
+## 为什么重要
 
-- You know which parts of a PR deserve extra scrutiny.
-- Security and compliance audits can separate AI-written from human-written code.
-- Reviews get faster — you don't re-read code you just wrote by hand.
+- 你知道 PR 的哪些部分值得额外审查。
+- 安全和合规审计可以分离 AI 编写和人类编写的代码。
+- 审查更快——你不必重新阅读刚手写过的代码。
 
-## Scope
+## 范围
 
-Attribution is local to Orca — it doesn't get committed to git. If you want persistent attribution, export the diff metadata from the diff toolbar.
+归因是 Orca 本地的——不会提交到 git。如果你想要持久化归因，从 diff 工具栏导出 diff 元数据。

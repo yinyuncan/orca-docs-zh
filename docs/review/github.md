@@ -1,72 +1,72 @@
-# Hosted reviews, issues & Actions
+# 托管审查、Issue 与 Actions
 
 Source: https://orca.dev/docs/review/github
 
-Hosted code review is a first-class part of the worktree. Orca links worktrees to their pull requests or merge requests, surfaces review state inline, and lets you triage issues without leaving the app.
+托管代码审查是 worktree 的一等组成部分。Orca 将 worktrees 链接到它们的 pull requests 或 merge requests，内联显示审查状态，让你在不离开应用的情况下分类 issues。
 
-*[Figure: GitHub integration — open PRs, watch checks, and triage issues without leaving the worktree.]*
+*[图：GitHub 集成——打开的 PRs、watch checks 和分类 issues，无需离开 worktree。]*
 
-## Connecting a provider
+## 连接提供商
 
-Connect the provider your repository uses from [Settings → Integrations](/docs/settings/reference). GitHub has the deepest Actions and issue support; GitLab merge requests and issues use the same worktree review flow.
+从 [Settings → Integrations](/docs/settings/reference) 连接你的仓库使用的提供商。GitHub 有最深的 Actions 和 issue 支持；GitLab merge requests 和 issues 使用相同的 worktree 审查流程。
 
-Bitbucket Cloud connects in-app from the same pane — **Connect** with **Email & API token** or an **Access token**. Orca verifies the credential before saving and can create pull requests from Source Control. Bitbucket Cloud has no draft PRs, so the composer hides the Draft toggle. `ORCA_BITBUCKET_*` environment variables still win over a saved credential. Azure DevOps and Gitea pull requests appear in the worktree sidebar and the Checks panel alongside GitHub, GitLab, and Bitbucket — the worktree creation flow checks them for remote conflicts before pushing.
+Bitbucket Cloud 从同一面板在应用内连接——**Connect** 使用 **Email & API token** 或 **Access token**。Orca 在保存前验证凭据并可以从 Source Control 创建 pull requests。Bitbucket Cloud 没有 draft PRs，所以组合器隐藏 Draft 切换。`ORCA_BITBUCKET_*` 环境变量仍优先于保存的凭据。Azure DevOps 和 Gitea pull requests 与 GitHub、GitLab 和 Bitbucket 一起出现在 worktree 侧边栏和 Checks 面板中——worktree 创建流程在推送前检查它们的远程冲突。
 
 ## Reviews
 
-- Open a hosted review from the Source Control panel once a worktree has been pushed — confirm the base branch, title, description, and draft state before creating it.
-- Source Control keeps the current branch visible in the branch context row while you create or open a hosted review, so the Create PR action never replaces the branch label.
-- Linked reviews show up in the sidebar with status so you can tell whether the branch is still open, merged, or closed.
-- The branch context row shows a compact **Open review page in browser** link when Orca has a URL for the linked PR / MR — one click jumps to the review on GitHub, GitLab, Bitbucket, Azure DevOps, or Gitea without opening the internal PR view.
-- From a linked review or issue's overflow menu, choose **Open in Orca browser** to open its URL in the current worktree's browser tab without leaving your terminal or task view.
-- For GitHub pull requests, use the PR actions menu in the sidebar to copy the review link, close the review, or reopen it after confirming the state change.
-- For draft GitHub pull requests and GitLab merge requests, use the sidebar actions to **Mark ready for review** or **Close**. GitLab's action removes its Draft/WIP state; merge and auto-merge remain unavailable while the review is still a draft.
-- For a linked GitLab merge request, open the review-link menu in the Checks sidebar to **Unlink MR** or **Link another MR**.
-- In SSH workspaces, GitLab merge request and issue actions route through the workspace host's `GITLAB_HOST`, so writes reach the right server.
-- GitHub checks, reviews, and comments open inline in a PR tab; GitLab merge requests and issues open in the same review surface.
-- On the GitHub PR page, the status strip under the tabs shows the review's state and available next action. The Files toolbar controls the file tree, unified or split layout, whitespace, line wrapping, and collapsing files. Marking a file **Viewed** folds it after GitHub confirms the change. **Review** opens the PR's Files page on GitHub to submit a review.
-- For GitLab pipelines, the **Checks** side panel includes bridge and child pipeline jobs (not only top-level jobs). Expanding a job loads that job's trace (log) when available — same place GitHub check details open — so failed jobs are not a dead-end "no inline details" stub.
-- In the Checks panel, you can reply to any comment in a review thread, not only the root comment.
-- GitHub PR conversation comments and inline review-thread comments have a reaction picker matching GitHub's eight reactions (👍 👎 😄 😕 ❤️ 🎉 🚀 👀). Existing chips are toggles. GitLab comments stay unchanged.
-- Grouped PR comment sections sort newest-first so a fresh reply bubbles its thread to the top. The Timeline tab stays oldest-first.
-- When a GitHub pull request has failing checks, use **Fix broken checks** from the PR view to hand the failed check names and links to an agent.
+- Worktree 推送后从 Source Control 面板打开托管审查——创建前确认 base 分支、标题、描述和 draft 状态。
+- Source Control 在你创建或打开托管审查时在分支上下文行中保持当前分支可见，使 Create PR 操作永远不会替换分支标签。
+- 链接的审查带状态出现在侧边栏中，让你判断分支是仍打开、已合并还是已关闭。
+- 分支上下文行在 Orca 有链接 PR / MR 的 URL 时显示紧凑的 **Open review page in browser** 链接——一键跳转到 GitHub、GitLab、Bitbucket、Azure DevOps 或 Gitea 上的审查，无需打开内部 PR 视图。
+- 从链接的审查或 issue 的溢出菜单中选择 **Open in Orca browser**，在当前 worktree 的浏览器标签页中打开其 URL，无需离开你的终端或任务视图。
+- 对于 GitHub pull requests，使用侧边栏中的 PR 操作菜单复制审查链接、关闭审查或在确认状态更改后重新打开。
+- 对于 draft GitHub pull requests 和 GitLab merge requests，使用侧边栏操作 **Mark ready for review** 或 **Close**。GitLab 的操作移除其 Draft/WIP 状态；merge 和 auto-merge 在审查仍为 draft 时不可用。
+- 对于链接的 GitLab merge request，打开 Checks 侧边栏中的审查链接菜单以 **Unlink MR** 或 **Link another MR**。
+- 在 SSH 工作区中，GitLab merge request 和 issue 操作通过工作区主机的 `GITLAB_HOST` 路由，使写入到达正确的服务器。
+- GitHub checks、reviews 和评论在 PR 标签页中内联打开；GitLab merge requests 和 issues 在同一审查界面中打开。
+- 在 GitHub PR 页面上，标签下的状态条显示审查的状态和可用的下一个操作。Files 工具栏控制文件树、统一或分屏布局、空白字符、行换行和折叠文件。标记文件为 **Viewed** 在 GitHub 确认后折叠它。**Review** 打开 GitHub 上 PR 的 Files 页以提交审查。
+- 对于 GitLab pipelines，**Checks** 侧面板包括 bridge 和子 pipeline jobs（不仅是顶层 jobs）。展开 job 加载该 job 的 trace（日志）（可用时）——与 GitHub check 详情打开的位置相同——使失败的 jobs 不是"无内联详情"的死胡同存根。
+- 在 Checks 面板中，你可以回复审查线程中的任何评论，不仅是根评论。
+- GitHub PR 对话评论和内联审查线程评论有匹配 GitHub 八种 reactions 的 reaction 选择器（👍 👎 😄 😕 ❤️ 🎉 🚀 👀）。已有的 chips 是切换。GitLab 评论保持不变。
+- 分组的 PR 评论部分按最新优先排序，使新回复将其线程冒泡到顶部。Timeline 标签保持最旧优先。
+- 当 GitHub pull request 有失败的 checks 时，从 PR 视图使用 **Fix broken checks** 将失败的 check 名称和链接交给代理。
 
 ### Auto-merge
 
-For open GitHub PRs, the PR view's merge button offers **Enable auto-merge** so GitHub merges the branch automatically once its requirements (checks, required reviews) pass. The merge method follows the repository's default and is one of **Squash and merge**, **Create merge commit**, or **Rebase and merge** — methods the repo disallows aren't shown. Use **Disable auto-merge** from the same control to cancel a pending auto-merge. When the base branch uses GitHub's merge queue, the same control reads **Merge when ready** and adds the PR to the queue instead. The auto-merge control is hidden for PRs GitHub reports as draft, closed, conflicting, or unstable, and for repos that don't allow auto-merge — in those cases you'll only see the manual merge action.
+对于打开的 GitHub PRs，PR 视图的 merge 按钮提供 **Enable auto-merge**，使 GitHub 在其要求（checks、必需审查）通过后自动合并分支。Merge 方法遵循仓库默认值，为 **Squash and merge**、**Create merge commit** 或 **Rebase and merge** 之一——仓库不允许的方法不显示。使用同一控件的 **Disable auto-merge** 取消待处理的 auto-merge。当 base 分支使用 GitHub 的 merge queue 时，同一控件读取 **Merge when ready** 并将 PR 添加到队列。Auto-merge 控件对 GitHub 报告为 draft、closed、conflicting 或 unstable 的 PRs，以及不允许 auto-merge 的仓库隐藏——这些情况下你只看到手动 merge 操作。
 
 ### Stacked pull requests
 
-When you create a GitHub pull request whose selected base already has an open PR, the composer offers **Stack this PR above #N**. Checking it creates a GitHub Stack (or extends the parent's existing stack) and changes the submit label to **Create PR in stack** (or **Create draft PR in stack** / **Push & Create PR in stack**). A small preview shows the parent PR and the new branch. The option is GitHub-only and appears only when the executing host supports stacked creation. GitLab merge requests and Bitbucket pull requests stay single-PR create.
+当你创建的 GitHub pull request 的选定 base 已有打开的 PR 时，组合器提供 **Stack this PR above #N**。勾选它创建一个 GitHub Stack（或扩展父级的已有 stack）并将提交标签更改为 **Create PR in stack**（或 **Create draft PR in stack** / **Push & Create PR in stack**）。小预览显示父 PR 和新分支。该选项仅限 GitHub，仅在支持堆叠创建的执行主机上出现。GitLab merge requests 和 Bitbucket pull requests 保持单 PR 创建。
 
-When GitHub registers a pull request as part of a **stack**, the PR sidebar shows a collapsible **Stack #N** map: your position in the stack, stack size, and the stack base branch. Expand it to see the ordered layers with status (open, draft, checks pending/failed, review needed, conflicts, merged, closed). Click a layer to open that PR in Orca.
+当 GitHub 将 pull request 注册为 **stack** 的一部分时，PR 侧边栏显示可折叠的 **Stack #N** 地图：你在 stack 中的位置、stack 大小和 stack base 分支。展开它查看带状态的有序层（open、draft、checks pending/failed、review needed、conflicts、merged、closed）。点击层在 Orca 中打开该 PR。
 
-Stack-aware merge replaces the single-PR merge label with **Merge through #N · M PRs** (or **Queue through #N · M PRs** when the repo uses a merge queue). That action covers the current PR and every PR below it in the stack. Confirmation lists the included numbers when stack metadata is complete. Atomic stack merge fails closed — if any layer cannot merge, none merge. Ordinary dependent PR chains without GitHub-registered stack metadata keep the normal single-PR merge flow. GitLab merge requests are unchanged.
+Stack-aware merge 将单 PR merge 标签替换为 **Merge through #N · M PRs**（或仓库使用 merge queue 时的 **Queue through #N · M PRs**）。该操作覆盖当前 PR 和 stack 中其下的每个 PR。确认在 stack 元数据完整时列出包含的编号。原子 stack merge 失败关闭——如果任何层不能合并，都不合并。没有 GitHub 注册 stack 元数据的普通依赖 PR 链保持正常的单 PR merge 流程。GitLab merge requests 不变。
 
 ## Issues
 
-The issue drawer lets you browse, filter, and edit GitHub and GitLab issues from within Orca. Creating a worktree from a GitHub issue or PR opens the interactive workspace composer (not a silent background create) so issue-command automation, SSH targets, and folder workspaces work the same as other create paths. The composer pre-fills the task name and links the issue so the review stays attached to the task.
+Issue 抽屉让你从 Orca 内浏览、过滤和编辑 GitHub 和 GitLab issues。从 GitHub issue 或 PR 创建 worktree 打开交互式工作区组合器（不是静默的后台创建），使 issue-command 自动化、SSH 目标和文件夹工作区与其他创建路径一样工作。组合器预填任务名并链接 issue，使审查保持附加到任务。
 
-For GitHub issues, the details dialog has an **Activity** section that interleaves comments with timeline events — assignments, mentions, cross-references, state changes, and project column moves — so you can see the full history without leaving Orca.
+对于 GitHub issues，详情对话框有 **Activity** 部分，将评论与时间线事件交错——assignments、mentions、cross-references、state changes 和 project column moves——让你在不离开 Orca 的情况下看到完整历史。
 
-Use the linked issue menu in the workspace sidebar to copy an issue link without opening the drawer.
+使用工作区侧边栏中的链接 issue 菜单复制 issue 链接而无需打开抽屉。
 
-For GitLab repositories, the drawer lists open issues from the selected project and can narrow the list to issues assigned to you.
+对于 GitLab 仓库，抽屉列出选定项目的打开 issues，可以将列表缩小到分配给你的 issues。
 
 ## Actions
 
-Failed GitHub Actions checks show up as a red chip on the worktree. Click through to see the failing job logs inline.
+失败的 GitHub Actions checks 作为 worktree 上的红色 chip 出现。点击穿透查看失败 job 日志的内联显示。
 
 ## Tasks
 
-Orca surfaces a full GitHub Projects view under the **Tasks** sidebar entry — browse project cards across repos, filter by source repo, see draft pull request status, and create a worktree from any card. Board project views render as a kanban you can drag cards across, and the drop writes the card's status field back to the project; table and other project views keep their list layout.
+Orca 在 **Tasks** 侧边栏条目下展示完整的 GitHub Projects 视图——跨仓库浏览项目卡片、按源仓库过滤、查看 draft pull request 状态，并从任何卡片创建 worktree。Board 项目视图渲染为可拖拽卡片的看板，drop 将卡片的状态字段写回项目；table 和其他项目视图保持其列表布局。
 
-## Troubleshooting
+## 故障排除
 
-If PR status, checks, or Tasks fail to refresh — rate limits, `gh` auth, permissions, or network — see **[Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)**.
+如果 PR 状态、checks 或 Tasks 刷新失败——速率限制、`gh` 认证、权限或网络——参见 **[Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)**。
 
-## Next steps
+## 下一步
 
-- [Commit & push from Orca](/docs/review/commit-push) — stage changes, push the branch, then create the hosted review.
-- [Linear items drawer](/docs/review/linear) — use Linear when the task source is outside your git provider.
-- [Troubleshooting GitHub errors](/docs/troubleshooting/github-errors) — rate limits, auth, and `gh` failures.
+- [Commit & push from Orca](/docs/review/commit-push) — stage 更改、推送分支，然后创建托管审查。
+- [Linear items drawer](/docs/review/linear) — 任务源在 git 提供商之外时使用 Linear。
+- [Troubleshooting GitHub errors](/docs/troubleshooting/github-errors) — 速率限制、认证和 `gh` 失败。

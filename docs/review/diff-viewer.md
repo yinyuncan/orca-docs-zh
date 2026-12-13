@@ -1,34 +1,34 @@
-# Diff viewer
+# Diff 查看器
 
 Source: https://orca.dev/docs/review/diff-viewer
 
-Orca's diff viewer is designed for serious review of AI-generated code — not a quick glance. Every worktree has a built-in diff against its start-from ref.
+Orca 的 diff 查看器专为认真审查 AI 生成的代码而设计——不是匆匆一瞥。每个 worktree 都有与其 start-from ref 对比的内置 diff。
 
-## Features
+## 功能
 
-- **Combined diff** across all staged, unstaged, and untracked files.
-- **Line numbers** for both sides, toggleable.
-- **Image diffs** — side-by-side, swipe, and onion-skin modes for binary images.
-- **HTML preview** — in **View all** / combined diffs, HTML sections that still exist in the working tree show **Open Preview to the Side** (eye) next to the always-visible open-file control. Preview opens the working-tree HTML in a side browser split. Deleted HTML and commit-only combined surfaces skip the eye.
-- **Merge-conflict UI** with three-way view and inline resolution.
-- **File staging** from the Source Control panel.
-- **Show Whitespace** — reveal spaces, tabs, and other whitespace characters when reviewing a diff. Toggle it from the diff viewer actions menu.
-- **Collapse unchanged regions** — optionally fold long runs of context in a file diff so the changed lines stay in view. Turn it on from the diff editor actions menu; it is off by default.
+- **合并 diff** — 跨所有 staged、unstaged 和 untracked 文件。
+- **行号** — 两侧都有，可切换。
+- **图片 diff** — 二进制图片的并排、滑动和洋葱皮模式。
+- **HTML 预览** — 在 **View all** / 合并 diff 中，工作树中仍存在的 HTML 部分在始终可见的打开文件控件旁显示 **Open Preview to the Side**（眼睛图标）。预览在侧边浏览器分屏中打开工作树 HTML。已删除的 HTML 和仅 commit 的合并界面跳过眼睛图标。
+- **合并冲突 UI** — 三方视图和内联解决。
+- **文件 staging** — 从 Source Control 面板操作。
+- **Show Whitespace** — 审查 diff 时显示空格、tab 和其他空白字符。从 diff 查看器操作菜单切换。
+- **折叠未更改区域** — 可选地折叠文件 diff 中长的上下文运行，使更改的行保持在视野中。从 diff 编辑器操作菜单开启；默认关闭。
 
-## Scoping
+## 范围
 
-The diff shows changes against the worktree's start-from ref by default. You can switch to comparing against any commit, branch, or the base ref from the diff toolbar.
+Diff 默认显示对比 worktree 的 start-from ref 的更改。你可以从 diff 工具栏切换到对比任何 commit、分支或 base ref。
 
-## Word wrap
+## 自动换行
 
-Long lines wrap in place when diff word wrap is on, so wide diffs read top-to-bottom without horizontal scrolling. It's off by default. Toggle **Word Wrap** from the **⋯** actions menu in the diff editor header, or set the global default under **Settings → General → Diff Word Wrap**. Both controls share the same setting — toggling from the editor flips it everywhere.
+Diff 自动换行开启时长行就地换行，使宽 diff 从上到下阅读而无需水平滚动。默认关闭。从 diff 编辑器标题栏的 **⋯** 操作菜单切换 **Word Wrap**，或在 **Settings → General → Diff Word Wrap** 下设置全局默认值。两个控件共享同一设置——从编辑器切换会在所有地方翻转它。
 
-Collapsed unchanged regions and word wrap apply to file diffs; combined diffs keep their own file-tree and hunk controls.
+折叠未更改区域和自动换行应用于文件 diff；合并 diff 保留自己的文件树和 hunk 控件。
 
-## File tree
+## 文件树
 
-Combined diffs can show a collapsible file tree beside the hunks. Drag the tree's resize handle (or use arrow keys on the handle; Shift multiplies the step) to set width — the size is remembered across sessions. Collapse or show the tree from the combined-diff toolbar.
+合并 diff 可以在 hunks 旁显示可折叠的文件树。拖动树的调整大小手柄（或在手柄上使用方向键；Shift 倍增步长）设置宽度——大小跨会话记住。从合并 diff 工具栏折叠或显示树。
 
-## Keyboard shortcuts
+## 键盘快捷键
 
-- `F7` / `Shift+F7` — next / previous change in the active editor.
+- `F7` / `Shift+F7` — 活跃编辑器中的下一个 / 上一个更改。

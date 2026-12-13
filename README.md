@@ -167,7 +167,7 @@ fetch_nested.sh # 子目录文档抓取脚本
 - [x] 从 Conductor 迁移 (`docs/start/migrate-from-conductor.md`)
 - [ ] Orca 模型（7 页）
 - [x] 代理与会话（15 页）
-- [ ] 审查与发布代码（7 页）
+- [x] 审查与发布代码（7 页）
 - [ ] 编辑（4 页）
 - [ ] 浏览器与设计模式（3 页）
 - [ ] Bots（5 页）
