@@ -1,40 +1,40 @@
-# Quick Open & Jump Palette
+# 快速打开与跳转面板
 
 Source: https://orca.dev/docs/model/quick-open
 
-Once you have more than a handful of worktrees, navigation becomes the bottleneck. Orca ships two keyboard-first navigation tools.
+当你拥有的 worktrees 超过几个后，导航成为瓶颈。Orca 提供两个键盘优先的导航工具。
 
-## Quick Open (Cmd-P)
+## Quick Open（Cmd-P）
 
-File search scoped to the current worktree. Type a fragment; Orca ranks by recency plus match score and opens the file in a new editor tab. A multi-part query matches across path segments, and a result that names a location opens the file there. An abandoned search is canceled so stale results do not land in the list. Result rows lead with the **filename** and truncate the parent directory when space is tight (hover for the full path). Gitignored files are included in results — they're surfaced as a second pass after tracked matches, so the files you frequently quick-open (build outputs, env files) stay reachable without polluting the top of the list.
+限定在当前 worktree 的文件搜索。输入片段；Orca 按最近程度加匹配分数排序，在新编辑器标签页中打开文件。多部分查询跨路径段匹配，命名位置的结果在该处打开文件。被放弃的搜索会被取消，使过时结果不会落入列表。结果行以**文件名**开头，空间紧张时截断父目录（悬停查看完整路径）。Gitignored 文件包含在结果中——它们在已跟踪匹配之后作为第二轮出现，所以你经常快速打开的文件（构建输出、env 文件）保持可达而不会污染列表顶部。
 
 ## New-tab omnibox
 
-The tab strip **+** omnibox searches **open tabs**, files, URLs, and agents in one field (placeholder: _Search open tabs, files, URLs, agents…_). File rows use the same filename-first layout as Quick Open. Matching an already-open editor tab prefers that tab over a duplicate file result, so you jump to the open buffer instead of opening a second copy.
+标签栏 **+** omnibox 在一个字段中搜索**打开的标签页**、文件、URL 和代理（占位符：_Search open tabs, files, URLs, agents…_）。文件行使用与 Quick Open 相同的文件名优先布局。匹配已打开的编辑器标签页时优先该标签页而非重复的文件结果，所以你跳到打开的缓冲区而非打开第二个副本。
 
-Use the gear beside the icon row to reorder new-tab actions, hide choices, or assign shortcuts. Hidden actions remain available through search and their shortcuts.
+使用图标行旁的齿轮重新排序新标签页操作、隐藏选项或分配快捷键。隐藏的操作仍通过搜索和其快捷键可用。
 
-The **+** omnibox also searches this worktree's browser history. Matching visits appear as URL and page-title suggestions, ranked by how closely they match and how recently you visited them.
+**+** omnibox 还搜索此 worktree 的浏览器历史。匹配的访问以 URL 和页面标题建议出现，按匹配紧密度和最近访问程度排序。
 
-Type a web search instead of a path or URL to open it in the worktree browser with your [Default Search Engine](/docs/settings/reference). A single token still ranks file matches first; a multi-word phrase promotes the search row. Prefix the query with `?` to skip file and tab matching and search immediately.
+输入 web 搜索而非路径或 URL 可在 worktree 浏览器中用你的[默认搜索引擎](/docs/settings/reference)打开。单个 token 仍优先文件匹配；多词短语提升搜索行。在查询前加 `?` 跳过文件和标签页匹配立即搜索。
 
-## Worktree Jump Palette (Cmd-J)
+## Worktree Jump Palette（Cmd-J）
 
-Jump across worktrees and tabs in one search. The palette opens with the sidebar's current host and project scope, including individual repository selections. The placeholder in the empty input reads _repo/worktree_ — type either half and Orca filters accordingly. Typing can still find non-archived worktrees hidden by the sidebar's other visibility toggles, but it keeps that host and repository scope. Slack-style emoji shortcodes (`:rocket:`) use the same suggestion popover as workspace naming.
+在一个搜索中跨 worktrees 和标签页跳转。面板以侧边栏的当前主机和项目范围打开，包括单个仓库选择。空输入中的占位符读取 _repo/worktree_ — 输入任一半，Orca 相应过滤。输入仍可找到被侧边栏其他可见性切换隐藏的未归档 worktrees，但保留该主机和仓库范围。Slack 风格的 emoji shortcodes（`:rocket:`）使用与工作区命名相同的建议弹出框。
 
-Press **Tab** in the palette for a host and project filter menu. Project choices are repository-granular. Selected hosts and repositories narrow the result set and show as chips you can remove one at a time. Changes are temporary: closing the palette discards them, and the next open reseeds the filter from the sidebar.
+在面板中按 **Tab** 打开主机和项目过滤菜单。项目选择是仓库粒度的。选中的主机和仓库缩小结果集并显示为可逐个移除的 chips。更改是临时的：关闭面板丢弃它们，下次打开从侧边栏重新种子过滤器。
 
-Results include:
+结果包括：
 
-- **Recent Chats & Terminals** — with an empty query, up to six recent agent/terminal sessions ranked by activity (needs-you first, then done, then idle). The idle tab you're already viewing is omitted so the list stays actionable; a current tab still appears when it is working, waiting on you, or has unread activity. Rows use the same live attention badges as the tab bar (spinner, question mark, bell, check). If more recent sessions are available, click **See more** to expand the full list; digit shortcuts (`Cmd-1`–`Cmd-6` on macOS, `Ctrl-1`–`Ctrl-6` on Windows / Linux) jump straight to the first rows. Membership and order freeze when the palette opens so rows don't shuffle under the cursor.
-- **Recent Worktrees** — the next empty-query section, ordered by last focus, capped so the list stays scannable.
-- Projects and repo groups, so you can jump to a sidebar section by name.
-- Every worktree grouped by repo once you start typing.
-- Worktrees matched by cached GitHub PR title or number (`#123`) and cached GitLab merge request title or number (`!123`) when that review metadata is already available.
-- Every open tab, scoped first by current worktree, then globally. A match in the tab's title or content ranks ahead of a match only in its worktree, branch, or repo; equally strong matches prefer the tab you used more recently. Terminal, browser, and simulator rows combine the repo and worktree into a compact location chip, while long secondary paths elide from the beginning so filenames and matched endings stay visible. Rows show the last-active age when Orca has one. Type aliases such as `terminal` or `simulator` still match those tab types without cluttering the row label.
+- **Recent Chats & Terminals** — 空查询时，最多六个按活动排序的最近代理/终端会话（needs-you 优先，然后 done，然后 idle）。你已在查看的 idle 标签页被省略以保持列表可操作；当前标签页在其正在工作、等你或有未读活动时仍出现。行使用与标签栏相同的活跃注意力徽标（spinner、问号、铃铛、勾号）。如果有更多最近的会话可用，点击 **See more** 展开完整列表；数字快捷键（macOS 上 `Cmd-1`–`Cmd-6`，Windows / Linux 上 `Ctrl-1`–`Ctrl-6`）直接跳到前几行。成员和顺序在面板打开时冻结，所以行不会在光标下滑动。
+- **Recent Worktrees** — 下一个空查询部分，按最后聚焦排序，有上限以保持列表可扫描。
+- 项目和仓库组，让你可以按名称跳到侧边栏部分。
+- 开始输入后按仓库分组的每个 worktree。
+- 当审查元数据已可用时，通过缓存的 GitHub PR 标题或编号（`#123`）和缓存的 GitLab merge request 标题或编号（`!123`）匹配的 worktrees。
+- 每个打开的标签页，先按当前 worktree 范围，然后全局。标签页标题或内容中的匹配排在仅 worktree、分支或仓库中匹配的之前；同等强度的匹配优先你更近期使用的标签页。终端、浏览器和模拟器行将仓库和 worktree 组合为紧凑的位置 chip，而长的次要路径从开头省略以保持文件名和匹配结尾可见。行显示 Orca 有记录时的最后活跃时长。`terminal` 或 `simulator` 等类型别名仍匹配那些标签页类型而不 clutter 行标签。
 
-When a typed query hits **both** open tabs and worktrees, the palette interleaves a short preview of each section so neither primary list is buried. If a section has more matches, click **See more** in its _N more_ row to reveal 20 additional entries at a time. Changing the query resets the expanded sections. Single-section results keep a full hard-capped list.
+当输入的查询**同时**命中打开的标签页和 worktrees 时，面板交错每个部分的短预览，使两个主要列表都不被埋没。如果某部分有更多匹配，点击其 _N more_ 行的 **See more** 一次显示 20 个额外条目。更改查询重置展开的部分。单部分结果保持完整的硬上限列表。
 
-When the query does not match an existing worktree, the palette offers a **Create worktree** row using the typed text as the name. Existing matches stay selected first, so pressing Enter still jumps when a real result is available.
+当查询不匹配已有 worktree 时，面板提供一个 **Create worktree** 行，使用输入的文本作为名称。已有匹配保持首先选中，所以有真实结果可用时按 Enter 仍然跳转。
 
-> Shortcut bindings are remappable under [Settings → Shortcuts](/docs/settings/reference).
+> 快捷键绑定可在 [Settings → Shortcuts](/docs/settings/reference) 下重新映射。

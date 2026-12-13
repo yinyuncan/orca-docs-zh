@@ -1,40 +1,40 @@
-# Environment variables & secrets
+# 环境变量与密钥
 
 Source: https://orca.dev/docs/model/secrets-and-environment
 
-Configure non-secret environment variables and per-host secrets for a project in **Project Settings → Secrets & environment**.
+在 **Project Settings → Secrets & environment** 中为项目配置非秘密环境变量和按主机的密钥。
 
-Every time a worktree terminal, agent, hook, or bot starts, Orca resolves the project's environment variables and secrets on the executing host and injects them directly into the child process environment — never writing secret values to `.env` files on disk.
+每当 worktree 终端、代理、钩子或 bot 启动时，Orca 在执行主机上解析项目的环境变量和密钥，直接注入到子进程环境中——永远不会将密钥值写入磁盘上的 `.env` 文件。
 
-## Environment variables
+## 环境变量
 
-Plain, non-secret `KEY=VALUE` pairs (such as `APP_ENV`, `LOG_LEVEL`, or staging URLs) stored in your project configuration and injected into terminals, agents, and hooks as defaults. Explicit per-command overrides take precedence.
+普通的非秘密 `KEY=VALUE` 对（如 `APP_ENV`、`LOG_LEVEL` 或 staging URL）存储在项目配置中，作为默认值注入到终端、代理和钩子中。显式的按命令覆盖优先。
 
-- Click **+ Add variable** to add pairs inline (press `Enter` in the key field to jump to the value, and `Enter` again to save and start the next pair).
-- Click any value to edit it in place.
-- Paste a `.env` block directly into the empty state or key input, or click **Import .env** to bulk-import from a file.
+- 点击 **+ Add variable** 内联添加对（在键字段中按 `Enter` 跳到值，再按 `Enter` 保存并开始下一个对）。
+- 点击任何值就地编辑。
+- 将 `.env` 块直接粘贴到空状态或键输入中，或点击 **Import .env** 从文件批量导入。
 
-## Secrets
+## 密钥
 
-Secret names can be declared in **Project Settings → Secrets & environment** or in [`orca.yaml`](/docs/model/orca-yaml) under `secrets:`. Secret values are bound per host (for example **This device** or a paired remote host) and resolved locally when a terminal or agent starts.
+密钥名称可以在 **Project Settings → Secrets & environment** 或 [`orca.yaml`](/docs/model/orca-yaml) 的 `secrets:` 下声明。密钥值按主机绑定（例如 **This device** 或配对的远程主机），在终端或代理启动时本地解析。
 
-### Secret sources
+### 密钥源
 
-| Source                  | How it resolves locally                                                                                                                                                                                         | Where values live                                                                                                              |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Value (This device)** | Decrypted in memory from the local host vault right before process spawn.                                                                                                                                       | Encrypted on your machine via the OS keychain / Electron `safeStorage`. Never written to `orca.yaml` or synced to other hosts. |
-| **AWS Secrets Manager** | Runs `aws secretsmanager get-secret-value` using your signed-in local `aws` CLI (with the project's region and optional `--profile`). If you specify a JSON key, Orca extracts that field from the secret JSON. | AWS Secrets Manager (no long-lived AWS keys are stored in Orca).                                                               |
-| **1Password**           | Runs `op read --no-newline op://vault/item/field` using your signed-in local 1Password CLI (`op`) and optional `--account`.                                                                                     | 1Password (no static tokens or secret values are stored in Orca).                                                              |
+| 源                      | 本地解析方式                                                                                                                                                                                                            | 值存储位置                                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Value (This device)** | 在进程生成前从本地主机保险库在内存中解密。                                                                                                                                                                                  | 通过 OS keychain / Electron `safeStorage` 加密在你的机器上。永远不会写入 `orca.yaml` 或同步到其他主机。                                  |
+| **AWS Secrets Manager** | 使用你已登录的本地 `aws` CLI（带项目区域和可选 `--profile`）运行 `aws secretsmanager get-secret-value`。如果指定了 JSON key，Orca 从 secret JSON 中提取该字段。                                                              | AWS Secrets Manager（Orca 中不存储长期 AWS 密钥）。                                                                                     |
+| **1Password**           | 使用你已登录的本地 1Password CLI（`op`）和可选 `--account` 运行 `op read --no-newline op://vault/item/field`。                                                                                                             | 1Password（Orca 中不存储静态 token 或密钥值）。                                                                                         |
 
-### Caching, timeouts, and readiness checks
+### 缓存、超时和就绪检查
 
-- External secret lookups (AWS Secrets Manager and 1Password) are cached briefly in memory and capped by a 3.5-second spawn timeout so an offline or slow CLI does not block terminal startup.
-- Click **Check** in the **Secrets** header to run a fresh end-to-end resolution on the selected host. Each secret shows **Ready** or **Failed** with the exact CLI error underneath the row.
-- If a project is configured on multiple hosts (for example **This device** and a paired remote host), use the host selector next to **Check** to view and bind values for each host independently.
+- 外部密钥查找（AWS Secrets Manager 和 1Password）在内存中短暂缓存，并受 3.5 秒生成超时限制，使离线或缓慢的 CLI 不会阻塞终端启动。
+- 点击 **Secrets** 标题中的 **Check** 在选定主机上运行全新的端到端解析。每个密钥显示 **Ready** 或 **Failed**，行下方显示确切的 CLI 错误。
+- 如果项目在多个主机上配置（例如 **This device** 和配对的远程主机），使用 **Check** 旁边的主机选择器独立查看和绑定每个主机的值。
 
-## Secret providers
+## 密钥提供商
 
-Set up external managers once per project under **Secret providers**:
+在 **Secret providers** 下按项目一次性设置外部管理器：
 
-- **AWS Secrets Manager** — set the default region and optional local `aws` CLI profile.
-- **1Password** — set an optional default vault (used to pre-fill `op://<vault>/` references) and optional local CLI account. Use **Verify CLI connection** inside either provider dialog to copy the local CLI verification command (`aws sts get-caller-identity` or `op whoami`).
+- **AWS Secrets Manager** — 设置默认区域和可选的本地 `aws` CLI profile。
+- **1Password** — 设置可选的默认 vault（用于预填 `op://<vault>/` 引用）和可选的本地 CLI 账户。在任一提供商对话框中使用 **Verify CLI connection** 复制本地 CLI 验证命令（`aws sts get-caller-identity` 或 `op whoami`）。

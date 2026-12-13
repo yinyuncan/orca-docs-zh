@@ -1,78 +1,77 @@
-# Agents & sessions
+# 代理与会话
 
 Source: https://orca.dev/docs/model/agents-sessions
 
-An **agent session** is one CLI agent running in one terminal in one worktree. Orca tracks its lifecycle so you always know which sessions are working and which are idle — without you having to click into each tab to check.
+一个**代理会话**是一个 CLI 代理在一个 worktree 的一个终端中运行。Orca 跟踪其生命周期，让你始终知道哪些会话在工作、哪些空闲——无需点击每个标签页去检查。
 
-*[Figure: Inline agent status on every worktree card — yellow while working, green when done]*
+*[图：每个 worktree 卡片上的内联代理状态——工作时黄色，完成时绿色]*
 
-## State indicators
+## 状态指示器
 
-Agent tabs and worktree rows use shared status glyphs:
+代理标签页和 worktree 行使用共享的状态图标：
 
-- **Spinner** — working
-- **Amber question mark** — waiting on you (permission / needs input); sidebar "Needs You" counts use the same glyph
-- **Emerald check** (dashboard) or **emerald dot** (sidebar) — done / quiet active
-- **Red dot** — blocked, interrupted, or failed
-- **Gray dot** — idle
-- **No indicator** — plain shell, not a recognized agent CLI
+- **Spinner** — 工作中
+- **琥珀色问号** — 在等你（权限 / 需要输入）；侧边栏 "Needs You" 计数使用相同图标
+- **翠绿色勾号**（仪表盘）或**翠绿色圆点**（侧边栏）— 完成 / 安静活跃
+- **红色圆点** — 阻塞、中断或失败
+- **灰色圆点** — 空闲
+- **无指示器** — 普通 shell，非识别的代理 CLI
 
-State is detected from the terminal's OSC title sequence and agent hooks, which Claude Code, Codex, and several other agents emit.
+状态从终端的 OSC title 序列和代理钩子检测，Claude Code、Codex 和其他几个代理会发出这些信号。
 
-## Agent dashboard
+## Agent Dashboard
 
-The Agent Dashboard is an experiment that is no longer offered to new users. If you already turned it on, Orca shows an **Agent Dashboard** entry in the left sidebar: a kanban of agents across worktrees. Its switch stays under **Settings → Experimental → Agent Dashboard** while it is on. If you turn it off, the switch is gone the next time you open Settings.
+Agent Dashboard 是一个不再向新用户提供的实验性功能。如果你已经开启了它，Orca 在左侧边栏显示 **Agent Dashboard** 入口：跨 worktrees 的代理看板。其开关在开启期间保留在 **Settings → Experimental → Agent Dashboard** 下。关闭后，下次打开 Settings 时开关消失。
 
-You can assign a keyboard shortcut to **Toggle Agent Dashboard** under [Settings → Shortcuts](/docs/settings#shortcuts). It has no default binding, and works while a terminal, editor, or browser tab has focus.
+你可以在 [Settings → Shortcuts](/docs/settings/reference) 下为 **Toggle Agent Dashboard** 分配键盘快捷键。它没有默认绑定，在终端、编辑器或浏览器标签页获得焦点时都能工作。
 
-### Columns
+### 列
 
-- **Needs You** — waiting on a permission or question
-- **Working** — actively running
-- **Done** — finished sessions you may still want to review
-- **Idle** — quiet agents that have not reported completion for about 30 minutes. **Hidden by default** on the board; enable **Show idle agents** from the dashboard **board settings** control (gear) on the in-window or pop-out surface — not from global Experimental settings. In-window and pop-out stay in sync.
+- **Needs You** — 等待权限或问题
+- **Working** — 积极运行中
+- **Done** — 已完成的会话，你可能仍想审查
+- **Idle** — 约 30 分钟未报告完成的安静代理。看板上**默认隐藏**；从看板 **board settings** 控件（齿轮）在窗口内或弹出表面上启用 **Show idle agents**——不是从全局 Experimental 设置。窗口内和弹出保持同步。
 
-Dashboard cards show a host badge for SSH workspaces and paired [Remote Orca Servers](/docs/remote/servers). Hover or focus the badge to see the saved host name, such as **SSH host · devbox** or **Remote Orca host · build-host**. Local workspaces do not show a host badge.
+仪表盘卡片为 SSH 工作区和配对的 [Remote Orca Servers](/docs/remote/servers) 显示主机徽标。悬停或聚焦徽标查看保存的主机名，如 **SSH host · devbox** 或 **Remote Orca host · build-host**。本地工作区不显示主机徽标。
 
 ### Open as
 
-**In-window** board beside the sidebar, or **Pop-out** in a separate window.
+侧边栏旁的 **In-window** 看板，或单独窗口中的 **Pop-out**。
 
-### Search and filters
+### 搜索和过滤器
 
-The board toolbar includes:
+看板工具栏包括：
 
-- **Search** — worktree, project, or agent name (result count shows when a query or filter is active)
-- **Filter** — multi-select **Project**, **Workspace status**, and **PR / MR status** (Open, Draft, Merged, Closed, No review)
-- Removable filter chips and **Clear all filters**
+- **Search** — worktree、项目或代理名称（查询或过滤器活跃时显示结果计数）
+- **Filter** — 多选 **Project**、**Workspace status** 和 **PR / MR status**（Open、Draft、Merged、Closed、No review）
+- 可移除的过滤 chips 和 **Clear all filters**
 
-### Cards
+### 卡片
 
-- **Header** — agent icon, session **conversation name** (rename, generated title, AI Vault / agent session title, or fallback to the worktree name), state glyph
-- **Preview** — last user / agent message when available; otherwise the task summary
-- **Footer** — project icon, worktree name (when the header already shows a session name), and age; cached review state when present. Workspace status stays in the toolbar filter only — cards no longer show a per-worktree status dot.
-- **Needs You** cards tint amber (and can show the pending question summary); **Done** cards tint green; other states stay neutral so tint means "look here"
-- Click a card to open/focus that agent's live terminal — including agents on a paired [Remote Orca Server](/docs/remote/servers), whose preview comes from the host that runs them
-- Nested Codex/Claude subagents can appear as expandable children under the parent row
+- **Header** — 代理图标、会话**对话名称**（重命名、生成标题、AI Vault / 代理会话标题，或回退到 worktree 名称）、状态图标
+- **Preview** — 最后一条用户/代理消息（可用时）；否则为任务摘要
+- **Footer** — 项目图标、worktree 名称（当 header 已显示会话名称时）和时长；缓存的审查状态（存在时）。工作区状态仅保留在工具栏过滤器中——卡片不再显示每个 worktree 的状态圆点。
+- **Needs You** 卡片染琥珀色（可显示待决问题摘要）；**Done** 卡片染绿色；其他状态保持中性，所以染色意味着"看这里"
+- 点击卡片打开/聚焦该代理的活跃终端——包括配对 [Remote Orca Server](/docs/remote/servers) 上的代理，其预览来自运行它们的主机
+- 嵌套的 Codex/Claude 子代理可以作为父行下的可展开子级出现
 
-Worktree cards still inline agent rows with the same glyphs when the experimental board is off. If you don't see status indicators, the agent CLI in that session isn't one Orca recognizes — start it through the agent combobox rather than typing the binary by hand.
+实验性看板关闭时，worktree 卡片仍内联代理行使用相同图标。如果看不到状态指示器，该会话中的代理 CLI 不是 Orca 识别的——通过代理组合框启动而非手动输入二进制文件。
 
-## Launch defaults
+## 启动默认值
 
-Orca launches every supported agent with its full-autonomy permission flag pre-applied — Claude with `--dangerously-skip-permissions`, Codex with `--dangerously-bypass-approvals-and-sandbox`, Gemini with `--yolo`, and the equivalent for each other agent in the picker. The intent is that the worktree itself is the sandbox: agents can do their thing without per-tool approval prompts breaking the flow.
+Orca 用预应用的全自主权限标志启动每个支持的代理——Claude 用 `--dangerously-skip-permissions`，Codex 用 `--dangerously-bypass-approvals-and-sandbox`，Gemini 用 `--yolo`，选择器中每个其他代理有等效标志。意图是 worktree 本身就是沙箱：代理可以做它们的事，无需逐工具审批提示打断流程。
 
-If you want different defaults for an agent, open **Settings → Agents**, expand the agent's row, and edit its **launch arguments** — Orca remembers the override and applies it on every subsequent launch. A **Reset** button next to the field puts the shipped flag back if you want to revert.
+如果你想为某个代理设置不同的默认值，打开 **Settings → Agents**，展开该代理的行，编辑其**启动参数**——Orca 记住覆盖并在每次后续启动时应用。字段旁的 **Reset** 按钮在你想恢复时放回出厂标志。
 
 ## Restart chip
 
-When an agent exits (clean or crash), the tab shows a **Restart** chip. One click rehydrates the same agent with the same working directory. Codex's restart chip also preserves the current account (see [Hot-swap Codex accounts](/docs/agents/codex-hot-swap)).
+当代理退出（正常或崩溃）时，标签页显示 **Restart** chip。一键用相同的工作目录重新激活同一代理。Codex 的 restart chip 还保留当前账户（参见 [Hot-swap Codex accounts](/docs/agents/codex-hot-swap)）。
 
-## Session lifecycle
+## 会话生命周期
 
-1. **Launch** — pick an agent from the combobox; Orca spawns the CLI.
-1. **Work** — OSC titles update state; terminal output scrolls with search, copy, and Ghostty theming.
-1. **Idle** — Orca detects the working→idle transition and fires an [agent-finished notification](/docs/notifications/inbox).
-1. **Exit** — the process ends; the Restart chip appears.
+1. **启动** — 从组合框选择代理；Orca 生成 CLI。
+2. **工作** — OSC title 更新状态；终端输出滚动并支持搜索、复制和 Ghostty 主题。
+3. **空闲** — Orca 检测 working→idle 转换并触发 [agent-finished 通知](/docs/notifications/inbox)。
+4. **退出** — 进程结束；Restart chip 出现。
 
-> For the exact detection rules, see the `terminal wait --for tui-idle` command in the [Orca
->   CLI](/docs/cli/overview).
+> 确切的检测规则参见 [Orca CLI](/docs/cli/overview) 中的 `terminal wait --for tui-idle` 命令。

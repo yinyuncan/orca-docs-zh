@@ -1,53 +1,53 @@
-# Tabs, panes & split layouts
+# 标签页、面板与分屏布局
 
 Source: https://orca.dev/docs/model/tabs-panes-splits
 
-Orca's pane system is designed for watching multiple agents work without losing context. Tabs group into panes; panes split into layouts.
+Orca 的面板系统专为在不丢失上下文的情况下观察多个代理工作而设计。标签页归入面板；面板分裂为布局。
 
-*[Figure: Drag a tab to a pane edge to split — terminals, diffs, and browser tabs side by side]*
+*[图：将标签页拖到面板边缘即可分屏——终端、diff 和浏览器标签页并排显示]*
 
-## Tabs
+## 标签页
 
-Each tab holds one thing: a terminal, an editor buffer, a browser, a diff, a PR. Tabs live inside a **tab group**.
+每个标签页承载一个内容：终端、编辑器缓冲区、浏览器、diff、PR。标签页存在于**标签组**内。
 
-- Drag a tab up-down within a group to reorder.
-- Drag a tab onto another group to move it.
-- Right-click a terminal, editor, or browser tab and choose **Copy Tab ID** to copy a stable reference (such as `orcaTabId: abc123`) for that exact tab — handy when you want to point an agent at the precise tab. It works on inactive and pinned tabs and does not rename, activate, or close the tab.
-- Close every editor file tab in the active worktree with `Cmd+Option+W` on macOS or `Ctrl+Alt+W` on Windows / Linux.
-- An active-tab color bar marks which pane is focused.
-- Hover anywhere on a tab to see its full title, with the tab's icon and program on a row below. Moving to the next tab shows its card right away with a short slide, so truncated titles are easy to identify without aiming at their text.
+- 在组内上下拖动标签页重新排序。
+- 将标签页拖到另一个组上移动它。
+- 右键点击终端、编辑器或浏览器标签页并选择 **Copy Tab ID** 复制该标签页的稳定引用（如 `orcaTabId: abc123`）——当你想让代理指向精确的标签页时很有用。对非活跃和固定的标签页都有效，不会重命名、激活或关闭标签页。
+- 用 `Cmd+Option+W`（macOS）或 `Ctrl+Alt+W`（Windows / Linux）关闭活跃 worktree 中的所有编辑器文件标签页。
+- 活跃标签页的颜色条标记哪个面板获得焦点。
+- 悬停在标签页任意位置查看其完整标题，下方一行显示标签页的图标和程序。移到下一个标签页时立即用短滑动显示其卡片，所以截断的标题容易识别而无需瞄准文字。
 
-### Switching tabs
+### 切换标签页
 
-Default chords on **new installs**:
+**新安装**的默认快捷键：
 
-| Action                          | macOS                           | Linux / Windows                 |
-| ------------------------------- | ------------------------------- | ------------------------------- |
-| Next / previous tab (all types) | `Cmd+Shift+]` / `Cmd+Shift+[`   | `Ctrl+Shift+]` / `Ctrl+Shift+[` |
-| Next / previous tab (same type) | `Cmd+Option+]` / `Cmd+Option+[` | `Ctrl+Alt+]` / `Ctrl+Alt+[`     |
-| Previous recent tab             | `Ctrl+Tab`                      | `Ctrl+Tab`                      |
+| 操作                              | macOS                           | Linux / Windows                 |
+| --------------------------------- | ------------------------------- | ------------------------------- |
+| 下一个 / 上一个标签页（所有类型） | `Cmd+Shift+]` / `Cmd+Shift+[`   | `Ctrl+Shift+]` / `Ctrl+Shift+[` |
+| 下一个 / 上一个标签页（同类型）   | `Cmd+Option+]` / `Cmd+Option+[` | `Ctrl+Alt+]` / `Ctrl+Alt+[`     |
+| 上一个最近标签页                  | `Ctrl+Tab`                      | `Ctrl+Tab`                      |
 
-Remap under [Settings → Shortcuts](/docs/settings/reference). Existing installs keep customized overrides in `~/.orca/keybindings.json`.
+在 [Settings → Shortcuts](/docs/settings/reference) 下重新映射。已有安装在 `~/.orca/keybindings.json` 中保留自定义覆盖。
 
-## Split panes
+## 分屏面板
 
-Drag a tab to the edge of a pane to create a split:
+将标签页拖到面板边缘创建分屏：
 
-- **Right edge** — splits left/right (horizontal split).
-- **Bottom edge** — splits top/bottom (vertical split).
+- **右边缘** — 左右分屏（水平分割）。
+- **底部边缘** — 上下分屏（垂直分割）。
 
-In an empty split pane, press `/` to search for an agent or file, then use the arrow keys and Enter to open it.
+在空的分屏面板中，按 `/` 搜索代理或文件，然后用方向键和 Enter 打开。
 
-Splits nest. You can have an agent terminal on the left, a diff view on the top-right, and a browser tab on the bottom-right — all at once.
+分屏可以嵌套。你可以同时在左边放一个代理终端、右上角放 diff 视图、右下角放浏览器标签页。
 
-*[Figure: Any tab type can split with any other — agent terminal, diff, browser, editor, PR view all coexist in one pane tree.]*
+*[图：任何标签页类型都可以与任何其他类型分屏——代理终端、diff、浏览器、编辑器、PR 视图共存于一个面板树中。]*
 
-Terminal tabs can also split inside the tab. Use the terminal tab menu for **Split terminal right** or **Split terminal down**, or use the split button in the active terminal pane header for a right split.
+终端标签页也可以在标签内部分屏。使用终端标签页菜单的 **Split terminal right** 或 **Split terminal down**，或使用活跃终端面板标题栏中的分屏按钮进行右分屏。
 
-## Pinned boundaries
+## 固定边界
 
-Pane boundaries stay where you put them. Resizing the window doesn't shuffle your layout; boundary positions are saved per worktree.
+面板边界停留在你放置的位置。调整窗口大小不会打乱布局；边界位置按 worktree 保存。
 
-## Tab groups across worktrees
+## 跨 worktree 的标签组
 
-Each worktree owns its own tab layout. Switching worktrees swaps the entire pane tree — your browser tab, terminal, and diff reappear exactly as you left them.
+每个 worktree 拥有自己的标签页布局。切换 worktree 交换整个面板树——你的浏览器标签页、终端和 diff 精确地以你离开时的样子重新出现。
