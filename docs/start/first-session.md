@@ -18,7 +18,7 @@ Source: https://orca.dev/docs/first-session
 
 *[图：一键工作区启动器——选择代理或打开空终端。在 Settings 中自定义默认值。]*
 
-启动器打开时预选了你的**默认代理**（可在 [Settings → Agents](/docs/settings) 中配置），或者如果你更喜欢从零开始则为空终端。固定的 worktree 在侧边栏中突出显示，让你实际使用的 worktree 保持可见。
+启动器打开时预选了你的**默认代理**（可在 [Settings → Agents](/docs/settings/reference) 中配置），或者如果你更喜欢从零开始则为空终端。固定的 worktree 在侧边栏中突出显示，让你实际使用的 worktree 保持可见。
 
 选择一个 **start-from** ref。大多数情况下这是你的 base ref（`origin/main`），但你可以从任何分支或 commit 开始。
 

@@ -23,12 +23,12 @@ Conductor 和 Orca 共享相同的模型：每个任务都有自己的 git workt
 | Archive workspace                         | 删除 worktree                                                                                                                                      |
 | Diff、PR 和 checks                        | [Diff viewer](/docs/review/diff-viewer)、[Commit & push](/docs/review/commit-push)、[GitHub](/docs/review/github)                                  |
 | Chat                                      | [Chat UI](/docs/agents/native-chat)——在 **Settings → Agents → Open agents as → Chat** 中开启                                                      |
-| Conductor Cloud                           | [Remote Orca Server](/docs/remote-servers) 或 [Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)，在你控制的机器上              |
-| iOS 应用                                  | [Orca mobile](/docs/mobile)，支持 iOS 和 Android                                                                                                   |
+| Conductor Cloud                           | [Remote Orca Server](/docs/remote/servers) 或 [Cloud VMs](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments)，在你控制的机器上              |
+| iOS 应用                                  | [Orca mobile](/docs/mobile/companion)，支持 iOS 和 Android                                                                                                   |
 
 ## 1. 添加你的仓库
 
-[安装 Orca](/docs/install)，然后点击侧边栏顶部的 **Add project**，选择 **Conductor 使用的同一个 checkout**——不是新克隆。Conductor 的工作区是该 checkout 的 worktree，Orca 通过它找到它们。
+[安装 Orca](/docs/start/install)，然后点击侧边栏顶部的 **Add project**，选择 **Conductor 使用的同一个 checkout**——不是新克隆。Conductor 的工作区是该 checkout 的 worktree，Orca 通过它找到它们。
 
 不确定是哪个 checkout？在任何 Conductor 工作区内运行：
 
@@ -93,7 +93,7 @@ scripts:
 
 Conductor 的 Run 按钮和命名 actions 变为 [Quick Commands](/docs/terminal#quick-commands)。每个保存一次——一个标签和命令，如 `bun dev` 或 `bun test`——在 **Settings → Quick Commands** 中用 **Add Command**，或在 worktree 标签栏的 Quick Commands 菜单中用 **+ Command**。选择 **Project** 范围仅在此仓库的 worktrees 中显示，或 **Global** 在所有仓库中显示。
 
-从任何 worktree 标签栏的 Quick Commands 按钮运行：Orca 在该 worktree 中打开一个新的终端标签页并运行它。右键点击终端可改为将命令插入其中。同一个列表也在 [Orca mobile](/docs/mobile#quick-commands) 上，并且在 [Remote Orca Server](/docs/remote-servers) 上的 worktrees 中也能工作。
+从任何 worktree 标签栏的 Quick Commands 按钮运行：Orca 在该 worktree 中打开一个新的终端标签页并运行它。右键点击终端可改为将命令插入其中。同一个列表也在 [Orca mobile](/docs/mobile#quick-commands) 上，并且在 [Remote Orca Server](/docs/remote/servers) 上的 worktrees 中也能工作。
 
 ### 变量和端口
 
@@ -148,11 +148,11 @@ Orca 不托管机器。Cloud 工作移到你的 Mac，或移到你控制的常�
 
 ### 合上笔记本保持代理运行
 
-Cloud 工作区在你离开时继续工作。在 Orca 中，在你拥有的机器上运行代理——参见 [Ways to run Orca](/docs/ways-to-run)：
+Cloud 工作区在你离开时继续工作。在 Orca 中，在你拥有的机器上运行代理——参见 [Ways to run Orca](/docs/remote/ways-to-run)：
 
-- **[Remote Orca Server](/docs/remote-servers)**——在 Mac mini、家庭服务器或云 VM 上保持 Orca 运行，从笔记本或[手机](/docs/mobile)连接。笔记本睡眠时代理继续工作。
-- **[SSH](/docs/ssh)**——在任何 SSH 主机上运行 worktrees，UI 留在你的笔记本上。
-- **[Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)**——给每个 worktree 一个来自你已使用的提供商（如 Fly、Modal 或 Vercel Sandbox）的沙箱或 VM。
+- **[Remote Orca Server](/docs/remote/servers)**——在 Mac mini、家庭服务器或云 VM 上保持 Orca 运行，从笔记本或[手机](/docs/mobile/companion)连接。笔记本睡眠时代理继续工作。
+- **[SSH](/docs/remote/ssh)**——在任何 SSH 主机上运行 worktrees，UI 留在你的笔记本上。
+- **[Cloud VMs](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments)**——给每个 worktree 一个来自你已使用的提供商（如 Fly、Modal 或 Vercel Sandbox）的沙箱或 VM。
 
 在那台机器上安装并登录 `git` 和你的代理 CLI；你笔记本的登录不会带过去。然后从推送的分支创建 worktree，告诉代理从哪里继续——例如，_"Continue the work on this branch. Read the last commits and the open PR first."_
 
@@ -162,8 +162,8 @@ Cloud 工作区在你离开时继续工作。在 Orca 中，在你拥有的机�
 
 ## 相关
 
-- [Your first 3-agent session](/docs/first-session)
+- [Your first 3-agent session](/docs/start/first-session)
 - [Worktrees](/docs/model/worktrees)
 - [Agent session history](/docs/agents/session-history)
-- [Ways to run Orca](/docs/ways-to-run)
-- [Troubleshooting](/docs/troubleshooting)
+- [Ways to run Orca](/docs/remote/ways-to-run)
+- [Troubleshooting](/docs/troubleshooting/faq)

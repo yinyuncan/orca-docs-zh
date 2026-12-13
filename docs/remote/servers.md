@@ -306,13 +306,13 @@ ORCA_SERVE_RUNTIME=orcad orca serve --pairing-address 100.64.1.20
 
 ## Remote Orca Server or SSH?
 
-Use [SSH worktrees](/docs/ssh) when Orca on your laptop should own the runtime and use another machine only to run selected worktrees and terminals.
+Use [SSH worktrees](/docs/remote/ssh) when Orca on your laptop should own the runtime and use another machine only to run selected worktrees and terminals.
 
 Use a Remote Orca Server when the other machine should own the full Orca runtime and preserve shared sessions for desktop, browser, mobile, or automation clients.
 
 If the other machine is a computer you already use with the Orca desktop app, such as a Windows PC or a Mac mini, a Remote Orca Server is usually the simpler choice. It runs as the user already signed in there, so it needs no SSH server and no extra user account. Both options still need a network path between the two computers, such as Tailscale or the same network.
 
-See [Ways to run Orca](/docs/ways-to-run) for the full comparison.
+See [Ways to run Orca](/docs/remote/ways-to-run) for the full comparison.
 
 ## Troubleshooting
 
@@ -365,6 +365,6 @@ Do not use a wildcard address or `127.0.0.1` for a remote client.
 
 ## Next steps
 
-- Compare every run mode in [Ways to run Orca](/docs/ways-to-run).
-- Use [SSH worktrees](/docs/ssh) when the laptop should own the Orca runtime.
+- Compare every run mode in [Ways to run Orca](/docs/remote/ways-to-run).
+- Use [SSH worktrees](/docs/remote/ssh) when the laptop should own the Orca runtime.
 - See the [Orca CLI reference](/docs/cli/reference) for `orca serve` flags and automation commands.

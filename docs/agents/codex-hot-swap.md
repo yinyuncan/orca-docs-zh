@@ -38,7 +38,7 @@ For managed Codex accounts, Orca mirrors settings from your real `~/.codex/confi
 - Manual account changes leave existing Codex terminal processes on their current account until restart. Chats switch on their next message; automatic limit switching can restart eligible terminals and workers for you.
 - Usage readouts in the status bar follow the currently-active account.
 - The restart chip preserves the active account at the time of restart.
-- Accounts belong to the machine that runs the agent. On a [Remote Orca Server](/docs/remote-servers), add them on that server.
+- Accounts belong to the machine that runs the agent. On a [Remote Orca Server](/docs/remote/servers), add them on that server.
 
 ## Other providers
 

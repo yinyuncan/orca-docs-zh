@@ -5,7 +5,7 @@ Source: https://orca.dev/docs/troubleshooting
 ## Agent won't start
 
 - Run the agent's CLI in a regular terminal outside Orca. If it fails there too, check the CLI installation and login. If it fails only in Orca, check the guidance below.
-- Make sure the CLI is on the `PATH` Orca sees (check [Settings → Agents](/docs/settings)).
+- Make sure the CLI is on the `PATH` Orca sees (check [Settings → Agents](/docs/settings/reference)).
 - Try the **Restart** chip on the tab.
 
 ## Codex reports `path must be shorter than SUN_LEN`
@@ -28,7 +28,7 @@ If both the JSON and SQLite copies of your profile are readable but disagree, Or
 
 ## Orca CLI says "command not found"
 
-Register the CLI under [Settings → General → Orca CLI](/docs/settings). On macOS it installs a shim into `~/.local/bin`; make sure that's on your shell's `PATH`. On Windows, `orca` is a native program the installer adds to your `PATH`.
+Register the CLI under [Settings → General → Orca CLI](/docs/settings/reference). On macOS it installs a shim into `~/.local/bin`; make sure that's on your shell's `PATH`. On Windows, `orca` is a native program the installer adds to your `PATH`.
 
 ## SSH connects but remote terminals fail
 
@@ -36,7 +36,7 @@ Register the CLI under [Settings → General → Orca CLI](/docs/settings). On m
 - **Settings → SSH Hosts** says which server a host runs, and **Settings → Orca on your SSH hosts** can update, roll back, or recover it. See [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server).
 - A host the managed server cannot run on no longer falls back to the old SSH runtime: **Settings → SSH Hosts** explains why, and the connect fails with that reason. Use an older Orca version to keep connecting to that host.
 - Terminals carried over from v1.4.224 keep accepting input and output, but they do not have the `orca` CLI. Open a new terminal on the same host for `orca` commands.
-- On Linux hosts without a matching prebuilt `node-pty` binary, install a C/C++ toolchain (`make`, `g++`/`clang++`, `python3`) and reconnect so Orca can build native modules (see [SSH worktrees](/docs/ssh)).
+- On Linux hosts without a matching prebuilt `node-pty` binary, install a C/C++ toolchain (`make`, `g++`/`clang++`, `python3`) and reconnect so Orca can build native modules (see [SSH worktrees](/docs/remote/ssh)).
 
 ## SSH works for files but not “Download Folder”
 
@@ -73,7 +73,7 @@ Orca workloads start many short-lived processes (hooks, `git status` polling, ag
 
 ## GitHub PR panel / checks / Tasks errors
 
-Rate limits, bad `gh` auth, missing scopes, and repo access issues all show up in Source Control and the PR Checks panel. See **[Troubleshooting GitHub errors](/docs/github-errors)** for the full matrix (including why **GitHub API Budget** in Settings can look fine while REST is still blocked).
+Rate limits, bad `gh` auth, missing scopes, and repo access issues all show up in Source Control and the PR Checks panel. See **[Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)** for the full matrix (including why **GitHub API Budget** in Settings can look fine while REST is still blocked).
 
 If Orca says the GitHub CLI is not installed even though `gh` works in your terminal, a `gh` launcher on your `PATH` is likely hanging. Orca keeps looking past a stuck launcher and uses the copy that passes its version check, instead of reporting the CLI as missing.
 

@@ -16,7 +16,7 @@ During first-run onboarding you can choose Chat UI or Terminal, select an agent,
 
 ## Structured chat
 
-Structured chat is available for eligible sessions on local macOS, Linux, and native Windows, and for workspaces on a paired [Remote Orca Server](/docs/remote-servers) that owns them. WSL and SSH sessions continue to use terminal-backed Chat UI, and agents without a structured implementation stay on the terminal. Existing terminal sessions remain terminal sessions.
+Structured chat is available for eligible sessions on local macOS, Linux, and native Windows, and for workspaces on a paired [Remote Orca Server](/docs/remote/servers) that owns them. WSL and SSH sessions continue to use terminal-backed Chat UI, and agents without a structured implementation stay on the terminal. Existing terminal sessions remain terminal sessions.
 
 ### Agent-specific requirements & behavior
 
@@ -138,17 +138,17 @@ Structured chat keeps delegated and background work visible while the main turn 
 - When a turn settles, its header can summarize the unique files changed and their additions/deletions. Expand it to reveal the existing diff cards. Answered approval and question cards remain as receipts showing your selected answer.
 - A finished turn collapses to its answer. If the agent reports a failed turn, the turn ends instead of continuing to show as running.
 
-When a structured chat finishes successfully in the background, Orca marks its tab and workspace unread. This does not send a desktop notification or sound. See [Notifications & Inbox](/docs/notifications) for the other attention controls.
+When a structured chat finishes successfully in the background, Orca marks its tab and workspace unread. This does not send a desktop notification or sound. See [Notifications & Inbox](/docs/notifications/inbox) for the other attention controls.
 
 When you select a skill from the slash-command picker, it stays visible as a pill in the draft. A skill name you type or paste manually remains ordinary text. See [Orca skills](/docs/cli/skills) for installation and updates.
 
 ## Questions from the agent
 
-When Claude shows an **AskUserQuestion** (or similar structured permission/question card), Chat UI renders the question card in the transcript so you can answer from the composer path instead of treating it as a collapsed tool call. Confirm with **Submit** on the card. That includes agents running on a paired [Remote Orca Server](/docs/remote-servers) / headless host — not only local panes.
+When Claude shows an **AskUserQuestion** (or similar structured permission/question card), Chat UI renders the question card in the transcript so you can answer from the composer path instead of treating it as a collapsed tool call. Confirm with **Submit** on the card. That includes agents running on a paired [Remote Orca Server](/docs/remote/servers) / headless host — not only local panes.
 
 ## Availability
 
-Chat UI ships on desktop for supported local and remote (paired server) agent sessions. The available agents and actions depend on the execution host and client capabilities; an older paired host or an unsupported launch can still open in the terminal. The [mobile companion](/docs/mobile) reuses chat-style transcript patterns for paired sessions; the desktop menu steps above describe the desktop app.
+Chat UI ships on desktop for supported local and remote (paired server) agent sessions. The available agents and actions depend on the execution host and client capabilities; an older paired host or an unsupported launch can still open in the terminal. The [mobile companion](/docs/mobile/companion) reuses chat-style transcript patterns for paired sessions; the desktop menu steps above describe the desktop app.
 
 > **Chat or terminal:** Chat shows the conversation: messages, tool activity, visuals and file links. The terminal shows
 >   everything the agent prints, including every status line. Both are fully supported, and you can

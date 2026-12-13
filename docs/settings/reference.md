@@ -40,7 +40,7 @@ Settings are grouped into panes. Everything here is searchable with `Cmd-,` then
 
 ## Chat
 
-Choose whether agents open as chats under **Settings → Chat** or **Settings → Agents** for this computer (a [Remote Orca Server](/docs/remote-servers)'s settings page doesn't offer it). **Open agents as** sets the default to **Chat** or **Terminal**, and each supported agent's row in the **Installed** list has its own **Chat | CLI** override. Existing users keep their previous launch choices, and existing conversations keep their form. See [Chat UI](/docs/agents/native-chat).
+Choose whether agents open as chats under **Settings → Chat** or **Settings → Agents** for this computer (a [Remote Orca Server](/docs/remote/servers)'s settings page doesn't offer it). **Open agents as** sets the default to **Chat** or **Terminal**, and each supported agent's row in the **Installed** list has its own **Chat | CLI** override. Existing users keep their previous launch choices, and existing conversations keep their form. See [Chat UI](/docs/agents/native-chat).
 
 - **Behavior** — choose whether follow-ups queue, whether sending moves the scroll position, when idle chat agents stop, whether working chats resume after a restart, and whether a usage-limited chat continues automatically after its limit resets. Set permission defaults for new sessions under **Agents**; an existing chat keeps its own mode.
 - **Agents** — choose Chat or CLI for each supported agent. Choices apply to starts from this desktop, including CLI, orchestration, and relayed phone launches. If Antigravity's chat runtime is not installed, its row offers **Install**; **Remove** stops its running chats and removes the runtime while keeping chat history.
@@ -54,7 +54,7 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - Commit signing options.
 - Editor for external git tools.
 - Auto-Rename Branch From Work — rename Orca-generated creature branches after an agent starts work.
-- **GitHub API Budget** — remaining REST (core), Search, and GraphQL quota from the local `gh` CLI. Useful when PR checks or Tasks stop refreshing; see [Troubleshooting GitHub errors](/docs/github-errors) if the numbers look fine but GitHub still rate-limits live calls.
+- **GitHub API Budget** — remaining REST (core), Search, and GraphQL quota from the local `gh` CLI. Useful when PR checks or Tasks stop refreshing; see [Troubleshooting GitHub errors](/docs/troubleshooting/github-errors) if the numbers look fine but GitHub still rate-limits live calls.
 
 ## Terminal
 
@@ -70,7 +70,7 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 ## Quick Commands
 
 - Saved terminal commands and agent-prompt presets, scoped globally or to a project. Each row has a copy control for the command body.
-- Scope filters for reviewing and editing the command list. The same list syncs to the [mobile companion](/docs/mobile).
+- Scope filters for reviewing and editing the command list. The same list syncs to the [mobile companion](/docs/mobile/companion).
 - With remote or multi-host setups, commands are grouped by the Orca host that owns them (**Saved on**). Host ownership is separate from Global/Project scope and from where the command runs — see [Terminal → Quick Commands](/docs/terminal#quick-commands).
 
 ## Agents
@@ -124,10 +124,10 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 
 ## Integrations
 
-- GitHub — uses the `gh` CLI login on the machine running Orca (on a [Remote Orca Server](/docs/remote-servers), run `gh auth login` on the server); there is no Orca OAuth app to approve or revoke. Expects the `repo`, `read:org`, and `project` scopes. See [Troubleshooting GitHub errors](/docs/github-errors).
+- GitHub — uses the `gh` CLI login on the machine running Orca (on a [Remote Orca Server](/docs/remote/servers), run `gh auth login` on the server); there is no Orca OAuth app to approve or revoke. Expects the `repo`, `read:org`, and `project` scopes. See [Troubleshooting GitHub errors](/docs/troubleshooting/github-errors).
 - Linear API token.
 - Jira — Cloud (email + API token) or self-hosted Server/Data Center (PAT or username/password). See [Jira items drawer](/docs/review/jira).
-- Bitbucket Cloud — **Connect** with **Email & API token** (default) or an **Access token**. Orca verifies the credential before saving. `ORCA_BITBUCKET_*` environment variables take precedence and hide Connect / Disconnect. Saved credentials stay on this machine — on a [Remote Orca Server](/docs/remote-servers), set the env vars on the server instead. See [Hosted reviews](/docs/review/github).
+- Bitbucket Cloud — **Connect** with **Email & API token** (default) or an **Access token**. Orca verifies the credential before saving. `ORCA_BITBUCKET_*` environment variables take precedence and hide Connect / Disconnect. Saved credentials stay on this machine — on a [Remote Orca Server](/docs/remote/servers), set the env vars on the server instead. See [Hosted reviews](/docs/review/github).
 - MiniMax — paste a MiniMax session cookie (from `platform.minimax.io/console/usage`) to enable local usage and rate-limit tracking for the MiniMax CLI. Optional group ID and usage models fields override the defaults picked from the cookie.
 
 ## Notifications
@@ -168,7 +168,7 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - SSH worktrees, targets, passphrases, default identity file, and bulk host management. Select several hosts to **Test** or **Remove** them together; hosts removed from the OpenSSH-config list stay removed until you choose **Restore removed hosts…**.
 - Advanced: proxy / jump host; **Reuse SSH connection for faster setup** (system OpenSSH multiplexing; default on); **Reconnect on launch**; per-host **Allow this host's orca CLI to control Orca**.
 - **Orca on your SSH hosts** — Orca installs and runs its own managed server on each SSH host and keeps it up to date; view its version and terminals, **Update**, **Roll back**, **Recover**, or **Stop…** / **Forget…** each one. Every SSH host runs on this managed server — the old Runtime selector is gone, and a host it cannot run on shows the reason and does not connect. See [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server).
-- Kerberos hosts: `GSSAPIAuthentication` from OpenSSH config drives system OpenSSH auth (see [SSH worktrees](/docs/ssh)).
+- Kerberos hosts: `GSSAPIAuthentication` from OpenSSH config drives system OpenSSH auth (see [SSH worktrees](/docs/remote/ssh)).
 
 ## Remote Orca Servers
 
@@ -219,5 +219,5 @@ Choose whether agents open as chats under **Settings → Chat** or **Settings �
 - [Agent hibernation](/docs/agents/hibernation) — pause idle background agents and auto-resume them on reopen.
 - **Agent Dashboard** — no longer offered to new users; the switch appears here only if you already turned it on. Kanban of Needs You / Working / Done agents (optional Idle), with search and project/workspace/PR filters; open in-window or as a pop-out. **Show idle agents** lives on the dashboard board settings control, not here. See [Agents & sessions](/docs/model/agents-sessions#agent-dashboard).
 - **Browser extensions** — enable Chrome Web Store extensions in local browser profiles after a restart. See [Per-worktree browser → Chrome extensions](/docs/browser/overview#chrome-extensions).
-- **Cloud VM** — show setup controls and workspace **Run on** targets for repo-owned, on-demand environments (cloud sandboxes, VMs, or local Docker). Setup guide and recipe install live under this experimental toggle. See [Ways to run Orca](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
+- **Cloud VM** — show setup controls and workspace **Run on** targets for repo-owned, on-demand environments (cloud sandboxes, VMs, or local Docker). Setup guide and recipe install live under this experimental toggle. See [Ways to run Orca](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments).
 - Features not yet stable — behavior may change.

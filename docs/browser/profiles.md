@@ -6,7 +6,7 @@ Browser-use profiles let you run the Orca browser with a specific identity — a
 
 ## Create a profile
 
-1. Open [Settings → Browser → Profiles](/docs/settings).
+1. Open [Settings → Browser → Profiles](/docs/settings/reference).
 1. Click **Add profile**, give it a name.
 1. Optionally seed it with cookies and a viewport size.
 

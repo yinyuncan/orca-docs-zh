@@ -8,7 +8,7 @@ Every Orca worktree has its own browser. It's a real Chromium window — address
 
 ## Controls
 
-- Address bar with history and fuzzy URL completion. Non-URL text searches with your [Default Search Engine](/docs/settings) — the same engine the [new-tab omnibox](/docs/model/quick-open#new-tab-omnibox) uses. Prefix a query with `?` in the **+** field to force search. Double-click a word to select it, like other browsers.
+- Address bar with history and fuzzy URL completion. Non-URL text searches with your [Default Search Engine](/docs/settings/reference) — the same engine the [new-tab omnibox](/docs/model/quick-open#new-tab-omnibox) uses. Prefix a query with `?` in the **+** field to force search. Double-click a word to select it, like other browsers.
 - Back / forward / reload / stop. Hover the reload control for the normal-reload shortcut; right-click (or long-press) for **Reload** and **Hard Reload** with their shortcuts — hard reload bypasses the cache when you're iterating on local frontend assets.
 - `Cmd-F` — find in page.
 - Open **⋯ → Open browser devtools** to inspect the current page. You can dock the tools to a side of the pane, resize them, or pop them out when you need more room for the page.
@@ -34,15 +34,15 @@ Memory Saver frees eligible browser pages after four hours out of view by defaul
 
 ## Remote workspaces
 
-For a workspace on a paired [Remote Orca Server](/docs/remote-servers), new browser pages render on this desktop by default while HTTP(S), WebSocket, DNS, and loopback traffic still go through the remote host. Input, selection, and popups stay native to this device without changing the page's network identity. The host indicator in the browser toolbar shows where traffic is going.
+For a workspace on a paired [Remote Orca Server](/docs/remote/servers), new browser pages render on this desktop by default while HTTP(S), WebSocket, DNS, and loopback traffic still go through the remote host. Input, selection, and popups stay native to this device without changing the page's network identity. The host indicator in the browser toolbar shows where traffic is going.
 
-Under [Settings → Browser → Remote server workspaces](/docs/settings), choose **This device** or **Server (streamed)**. The choice applies to new pages only; it does not move a page that is already open. If a locally rendered remote page cannot start, **Reopen on server** opens a new server-hosted page at its last address (signed-in or form state may differ).
+Under [Settings → Browser → Remote server workspaces](/docs/settings/reference), choose **This device** or **Server (streamed)**. The choice applies to new pages only; it does not move a page that is already open. If a locally rendered remote page cannot start, **Reopen on server** opens a new server-hosted page at its last address (signed-in or form state may differ).
 
 For SSH workspaces, **Browse through SSH workspace hosts** controls whether browser traffic and DNS go through the workspace's SSH host or this device. Downloads from a client-hosted remote page stay on the remote workspace host, and uploads are staged there before the page receives them.
 
 ## Link routing
 
-Under [Settings → Browser → Link Routing](/docs/settings), choose whether http(s) links from the terminal, markdown, and editor open in Orca's per-worktree browser or the system browser.
+Under [Settings → Browser → Link Routing](/docs/settings/reference), choose whether http(s) links from the terminal, markdown, and editor open in Orca's per-worktree browser or the system browser.
 
 Links opened in Orca first reuse an existing page for the exact destination in the same workspace, execution host, and browser profile. Otherwise, they open a new tab in a pane already showing a browser. When several browser panes are visible, the focused one wins, then the most recently used one. Browser tabs hidden behind other tabs do not attract new pages. With no browser visible, a new split opens beside the source pane, keeping its contents visible. Explicit **Open in new tab** actions use the requested pane instead.
 

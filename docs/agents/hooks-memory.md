@@ -10,7 +10,7 @@ Orca reads each repo's `.claude/` and `.codex/` configuration. Hooks you already
 
 ## Worktree setup hooks
 
-Configure commands to run automatically after a worktree is created — e.g. `pnpm install`, `direnv allow`, or a script that restores `.env` files. Set them under [Settings → Repository → Hooks](/docs/settings).
+Configure commands to run automatically after a worktree is created — e.g. `pnpm install`, `direnv allow`, or a script that restores `.env` files. Set them under [Settings → Repository → Hooks](/docs/settings/reference).
 
 ## Memory files
 

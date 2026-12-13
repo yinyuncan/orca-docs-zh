@@ -39,7 +39,7 @@ Orca 从 **stable** 通道检查更新。在 **Settings → General → Orca Upd
 
 在 Linux 上，Orca 能否自行应用更新取决于你安装了哪个包。选择前请参见 [Linux](#linux)。
 
-RC 通道没有永久性的应用内 opt-in。**检查更新** 上的修饰键点击（[Settings → General → Updates](/docs/settings)，或应用菜单 / 帮助菜单）：
+RC 通道没有永久性的应用内 opt-in。**检查更新** 上的修饰键点击（[Settings → General → Updates](/docs/settings/reference)，或应用菜单 / 帮助菜单）：
 
 | 修饰键                                                | 效果                                                                           |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -59,7 +59,7 @@ Orca 需要 macOS 13.4 或更高版本。较旧的 Mac 通过应用内更新器�
 
 ### Windows
 
-默认 shell 可以在 [Settings → Terminal](/docs/settings) 下设置为 PowerShell 或 CMD。大多数用户希望使用 PowerShell。内置的 `orca` 命令是原生程序，因此无需 Visual C++ Redistributable 即可运行。
+默认 shell 可以在 [Settings → Terminal](/docs/settings/reference) 下设置为 PowerShell 或 CMD。大多数用户希望使用 PowerShell。内置的 `orca` 命令是原生程序，因此无需 Visual C++ Redistributable 即可运行。
 
 在 Windows on Arm 上，使用 ARM64 安装程序获取原生构建版。其自动更新保持在 ARM64 更新通道上。
 
@@ -98,9 +98,9 @@ AppImage 每个架构有稳定的下载链接——x64 为 [`orca-linux.AppImage
 在 Linux 上，[Orca CLI](/docs/cli/reference) 安装为 **`orca-ide`**，而非 `orca`。GNOME Orca——Ubuntu 和其他 GNOME 桌面默认附带的屏幕阅读器——已经占用了 `/usr/bin/orca`，Orca 不会覆盖它。`.deb` 和 `.rpm` 包也命名为 `orca-ide`，原因相同。
 
 - `.deb` 和 `.rpm` 在安装时将 `orca-ide` 放入你的 `PATH`，路径为 `/usr/bin/orca-ide`。
-- 使用 AppImage 时，从 [Settings → General → Orca CLI](/docs/settings) 注册 CLI。这会安装 `~/.local/bin/orca-ide`。
+- 使用 AppImage 时，从 [Settings → General → Orca CLI](/docs/settings/reference) 注册 CLI。这会安装 `~/.local/bin/orca-ide`。
 - 在 Orca 自己的终端内，单独的 `orca` 即可使用。Orca 在其管理的终端的 `PATH` 上放置一个 shim，使其中运行的代理和脚本与 macOS 和 Windows 上使用相同的命令。
-- 在无头主机上，打包的 `orca serve` 启动时会在 `~/.local/bin` 写入一个单独的 `orca`，除非已有它不拥有的同名文件。它在启动*期间*写入，所以永远不会是启动服务器的东西——首次启动始终是 [`orca-ide serve`](/docs/remote-servers)。
+- 在无头主机上，打包的 `orca serve` 启动时会在 `~/.local/bin` 写入一个单独的 `orca`，除非已有它不拥有的同名文件。它在启动*期间*写入，所以永远不会是启动服务器的东西——首次启动始终是 [`orca-ide serve`](/docs/remote/servers)。
 
 不要用 `command -v orca` 来验证：在 GNOME 桌面上它会成功并解析到屏幕阅读器。在你自己的 shell 中使用 `orca-ide`，在 Orca 内部使用 `orca`。如果你想在任何地方都用短名称且不使用屏幕阅读器，自己创建链接：
 

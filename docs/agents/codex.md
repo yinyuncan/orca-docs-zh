@@ -38,7 +38,7 @@ Orca installs its status hooks in the home each launch uses: `~/.codex` for **Sy
 
 If an Orca-managed account home is too long for Codex's background daemon socket, Orca turns off that daemon for the home so Codex can start. This applies whether you launch Codex from the agent picker or type `codex` in an Orca terminal. Orca keeps the account data in place and does not change your system `~/.codex/config.toml`.
 
-In affected homes, `codex agents` and daemon-backed resume or continuation are unavailable. If Codex still reports `path must be shorter than SUN_LEN`, see [Troubleshooting](/docs/troubleshooting).
+In affected homes, `codex agents` and daemon-backed resume or continuation are unavailable. If Codex still reports `path must be shorter than SUN_LEN`, see [Troubleshooting](/docs/troubleshooting/faq).
 
 ## Each Codex terminal runs its own server
 

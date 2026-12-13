@@ -32,7 +32,7 @@ A confirmed **End** removes saved terminal history just like **Close**. If a new
 
 Many terminal UIs (Zellij, tmux, Neovim, fzf, Grok) copy via **OSC 52** instead of OS clipboard APIs. Orca allows those writes **by default** so copy-from-remote/TUI works over SSH the same way as locally.
 
-Toggle: [Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/settings).
+Toggle: [Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/settings/reference).
 
 ## Search
 
@@ -42,11 +42,11 @@ Toggle: [Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/se
 
 A plain click on a terminal link (HTTP/OSC 8 URL, file path, workspace, terminal, or task handle) opens a compact action popover instead of navigating immediately. Local web links and links owned by a capability-verified paired runtime offer **Orca Browser** and **System Browser**; links from older runtimes stay system-only. SSH links whose host is routed follow [link routing](/docs/browser/overview#link-routing). When the host's SSH browsing is set to **This device**, they open in an Orca tab that browses from this device only while links open in Orca; otherwise they stay system-browser only. Web links also get **Copy link**, which copies the resolved URL (including hidden OSC 8 destinations) without closing the popover — file and workspace destinations stay unchanged. `Cmd`-click (macOS) / `Ctrl`-click (Windows / Linux) still opens directly, and `Shift+Cmd` / `Shift+Ctrl`-click still uses the [link-routing](/docs/browser/overview#link-routing) alternate.
 
-Under [Settings → Browser → Terminal URL clicks](/docs/settings), choose whether a plain URL click opens the action menu, opens directly, or waits for a modifier. Set the middle-click URL behavior separately. Modifier-clicks remain available for one-off alternate routing.
+Under [Settings → Browser → Terminal URL clicks](/docs/settings/reference), choose whether a plain URL click opens the action menu, opens directly, or waits for a modifier. Set the middle-click URL behavior separately. Modifier-clicks remain available for one-off alternate routing.
 
 Previewable HTML file links can open in Orca from local, SSH, and paired-runtime workspaces; remote file rows also offer **Download & open with default app**. If a linked file is already open in a sibling workspace tab, Orca activates that tab instead of opening a duplicate. See [HTML viewers](/docs/editing/viewers#html).
 
-Turn the popover off under [Settings → Browser → Show terminal link actions](/docs/settings). With it off, opening a link requires the modifier-click.
+Turn the popover off under [Settings → Browser → Show terminal link actions](/docs/settings/reference). With it off, opening a link requires the modifier-click.
 
 ## Copy terminal context
 
@@ -70,7 +70,7 @@ When you paste or drop a local image into a terminal, Orca shows it in the pane 
 
 ## Themes
 
-Terminal color themes are configurable under [Settings → Terminal](/docs/settings). Orca ships a library of popular themes and lets you customize any of them.
+Terminal color themes are configurable under [Settings → Terminal](/docs/settings/reference). Orca ships a library of popular themes and lets you customize any of them.
 
 If you imported Ghostty colors, choosing a terminal theme in Orca applies that theme's colors. You do not need to remove your Ghostty config to switch themes.
 
@@ -80,11 +80,11 @@ Under **Settings → Terminal → Rendering → Color Contrast**, choose **Autom
 
 ## Ghostty import
 
-If you use Ghostty, Orca can import its theme, font, and cursor config on first launch. You can re-run the import later from [Settings → Terminal → Import from Ghostty](/docs/settings).
+If you use Ghostty, Orca can import its theme, font, and cursor config on first launch. You can re-run the import later from [Settings → Terminal → Import from Ghostty](/docs/settings/reference).
 
 ## Warp theme import
 
-If you've collected themes in Warp, click **Import themes from Warp** in the terminal-theme picker under [Settings → Terminal](/docs/settings) to bring them in as Orca terminal themes. Orca scans Warp's theme directory for the current OS (`~/.warp/themes` on macOS, `$XDG_DATA_HOME/warp-terminal/themes` on Linux, `%APPDATA%\warp\Warp\data\themes` on Windows) and lets you pick which YAML themes to import. The button next to it, **Import from YAML**, takes the same picker and points it at any folder of Warp-format `.yaml`/`.yml` files — useful when you store themes outside the default location.
+If you've collected themes in Warp, click **Import themes from Warp** in the terminal-theme picker under [Settings → Terminal](/docs/settings/reference) to bring them in as Orca terminal themes. Orca scans Warp's theme directory for the current OS (`~/.warp/themes` on macOS, `$XDG_DATA_HOME/warp-terminal/themes` on Linux, `%APPDATA%\warp\Warp\data\themes` on Windows) and lets you pick which YAML themes to import. The button next to it, **Import from YAML**, takes the same picker and points it at any folder of Warp-format `.yaml`/`.yml` files — useful when you store themes outside the default location.
 
 Imported themes appear alongside Orca's built-ins in the theme dropdown.
 
@@ -120,11 +120,11 @@ By default, local terminal panes on macOS and Linux open your system shell (`$SH
 
 When Orca uses its bash integration wrapper, it starts bash with `--rcfile` instead of `-l`. The wrapper sources the same login files without separately sourcing `~/.bashrc`; bash itself is not in login mode.
 
-To open a different shell, choose **Custom shell** under [Settings → Terminal → Default shell](/docs/settings). Under **Advanced → Shell arguments / Custom args**, keep **-l (default)** for a login shell or enter replacement arguments one per line (for example, `--rcfile` and its path on separate lines) for ordinary local panes. An empty list requests no arguments: unwrapped interactive bash then reads `~/.bashrc` instead of the login files. When the terminal daemon is unavailable, Orca's bash or zsh integration can override custom arguments and retain login startup. Agent launches, startup commands, and one-off shell choices do not use this argument setting.
+To open a different shell, choose **Custom shell** under [Settings → Terminal → Default shell](/docs/settings/reference). Under **Advanced → Shell arguments / Custom args**, keep **-l (default)** for a login shell or enter replacement arguments one per line (for example, `--rcfile` and its path on separate lines) for ordinary local panes. An empty list requests no arguments: unwrapped interactive bash then reads `~/.bashrc` instead of the login files. When the terminal daemon is unavailable, Orca's bash or zsh integration can override custom arguments and retain login startup. Agent launches, startup commands, and one-off shell choices do not use this argument setting.
 
 ## Windows shell
 
-The default shell on Windows is configurable between PowerShell, Command Prompt, and WSL under [Settings → Terminal](/docs/settings). WSL is offered automatically when `wsl.exe --status` succeeds. The setting affects new local panes; existing panes and SSH shells keep their current behavior. The **+** dropdown on the tab bar also shows a submenu so you can open a one-off tab in any shell without changing your default.
+The default shell on Windows is configurable between PowerShell, Command Prompt, and WSL under [Settings → Terminal](/docs/settings/reference). WSL is offered automatically when `wsl.exe --status` succeeds. The setting affects new local panes; existing panes and SSH shells keep their current behavior. The **+** dropdown on the tab bar also shows a submenu so you can open a one-off tab in any shell without changing your default.
 
 For repos on a WSL filesystem (`\\wsl.localhost\...`), Orca launches through `wsl.exe -d <distro>`. For Windows-path repos opened in WSL, Orca translates the cwd to `/mnt/<drive>/...` and drops you into a login bash.
 
@@ -175,7 +175,7 @@ an administrator host even after the app exits. The Administrator status offers
 ## Shortcuts
 
 - `Cmd-T` — new terminal tab in the current worktree.
-- `Cmd-Alt-T` (macOS) — new agent tab using your default agent. On Linux and Windows this chord ships unbound; assign one under [Settings → Shortcuts](/docs/settings) (search for "New agent tab"). Each supported agent also has its own per-agent "New agent tab" action — bind a chord to launch a specific CLI directly without going through the default.
+- `Cmd-Alt-T` (macOS) — new agent tab using your default agent. On Linux and Windows this chord ships unbound; assign one under [Settings → Shortcuts](/docs/settings/reference) (search for "New agent tab"). Each supported agent also has its own per-agent "New agent tab" action — bind a chord to launch a specific CLI directly without going through the default.
 - `Cmd-W` — close the current tab.
 - `Cmd-D` (macOS) / `Ctrl-Shift-D` (Windows / Linux) — split right.
 - `Cmd-Shift-D` (macOS) / `Alt-Shift-D` (Windows / Linux) — split down.
@@ -193,7 +193,7 @@ For Japanese JIS keyboards on macOS, enable **Settings → Terminal → JIS Yen 
 The floating terminal is a global shell surface that's always one chord away, regardless of which worktree or tab you're on. It's on by default for new installs.
 
 - Toggle it with `Cmd+Option+A` (macOS) / `Ctrl+Alt+A` (Linux/Windows). The same chord focuses the panel if it's already open and dismisses it if it's already focused.
-- Click the floating button on the edge of the window, or move the trigger to the status bar under [Settings → Terminal → Floating terminal](/docs/settings).
+- Click the floating button on the edge of the window, or move the trigger to the status bar under [Settings → Terminal → Floating terminal](/docs/settings/reference).
 - Set the starting working directory under the same setting (`~` by default) so new floating tabs land where you expect.
 - The floating panel hosts its own tabs and supports orchestration setup — kick off background runs without claiming a worktree pane.
 
@@ -203,4 +203,4 @@ Quick Commands save terminal commands you run often, such as `npm run dev`, `pnp
 
 Each command has a label, command text, and scope. Use **Global** for commands that apply everywhere, or **Project** to show the command only in worktrees for a specific repo. The tab-bar button opens a fresh terminal tab and runs the command; the terminal context menu can insert commands into the current terminal. Use the copy control on a command row (Settings list, tab-bar menu, or [mobile Quick Commands](/docs/mobile#quick-commands)) to put the command body on the clipboard.
 
-When you work with a paired [Remote Orca Server](/docs/remote-servers) (or another execution host), the picker can show **local and remote** collections side by side, labeled by host (for example _Local Mac_ and _Orca Server_). **Saved on** is where the command is stored; running a command still executes in the terminal or workspace where you invoke it — so a client-owned command can run inside a remote worktree. Older servers that do not advertise multi-host Quick Commands fall back to the local-only list.
+When you work with a paired [Remote Orca Server](/docs/remote/servers) (or another execution host), the picker can show **local and remote** collections side by side, labeled by host (for example _Local Mac_ and _Orca Server_). **Saved on** is where the command is stored; running a command still executes in the terminal or workspace where you invoke it — so a client-owned command can run inside a remote worktree. Older servers that do not advertise multi-host Quick Commands fall back to the local-only list.

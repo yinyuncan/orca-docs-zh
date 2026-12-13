@@ -22,6 +22,6 @@ Orca 专为那些已经以写代码为职业、想把 AI 当作杠杆（而非�
 
 - **不是一个模型。** Orca 运行你已经在使用的代理——带上你自己的 Claude、Codex 或 OpenCode 订阅即可。
 - **不是 git 的替代品。** 每个 worktree 都是真正的 git worktree。你可以随时 `cd` 进去使用原生 git。
-- **不是托管 VPS 产品。** Orca 默认在你的桌面上运行。远程计算使用你自己控制的机器和云账户——[SSH 目标](/docs/ssh)、[自托管 Orca 服务器](/docs/remote-servers) 或 [Cloud VM / 按工作区环境](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)。
+- **不是托管 VPS 产品。** Orca 默认在你的桌面上运行。远程计算使用你自己控制的机器和云账户——[SSH 目标](/docs/remote/ssh)、[自托管 Orca 服务器](/docs/remote/servers) 或 [Cloud VM / 按工作区环境](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments)。
 
-> **下一步：** 前往 [安装](/docs/install)，然后完成 [你的第一个 3 代理会话](/docs/first-session)——这是整个文档中最重要的页面。当你准备好将代理移到笔记本之外时，从 [运行 Orca 的方式](/docs/ways-to-run) 开始。
+> **下一步：** 前往 [安装](/docs/start/install)，然后完成 [你的第一个 3 代理会话](/docs/start/first-session)——这是整个文档中最重要的页面。当你准备好将代理移到笔记本之外时，从 [运行 Orca 的方式](/docs/remote/ways-to-run) 开始。

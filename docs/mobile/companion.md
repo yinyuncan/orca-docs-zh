@@ -36,7 +36,7 @@ If you have the legacy Android app, install the new `dev.orca.app` separately; i
 - Edit a saved host's display name or connection address without re-pairing (for example when the desktop moves between home LAN and Tailscale).
 - Move between the hosts list and an open session with a slide transition; **Back** slides the page's host stack back to where you were.
 - On iPad, hosts stay reachable from a single sidebar and chat drafts are kept when you move between the host list and a session.
-- Get push notifications when an agent finishes, mirroring [desktop notifications](/docs/notifications). The app also tells you when a newer mobile binary is available to install and links to that release.
+- Get push notifications when an agent finishes, mirroring [desktop notifications](/docs/notifications/inbox). The app also tells you when a newer mobile binary is available to install and links to that release.
 
 The mobile app is a companion to the desktop or server that owns your sessions. Some actions require a matching mobile build and an updated host.
 
@@ -57,7 +57,7 @@ To pair a phone with a **Remote Orca Server** from desktop Settings, select the 
 
 Closing the desktop app drops a direct/LAN session until you reopen it. Relay-backed pairing follows the desktop Relay connection — reopen desktop if the host goes offline.
 
-After pairing, the phone names the host from the desktop's machine name and shows its operating system. You can change the machine name in desktop [Settings → Remote Orca Servers](/docs/settings); the phone picks up the change when it reconnects.
+After pairing, the phone names the host from the desktop's machine name and shows its operating system. You can change the machine name in desktop [Settings → Remote Orca Servers](/docs/settings/reference); the phone picks up the change when it reconnects.
 
 Current desktop UI pairing offers expire after 10 minutes for mobile and one hour for runtime clients. A paired device's authorization persists beyond the offer's expiry until revoked. Headless offers and older versions can have different lifetimes; do not assume every code is single-use or expires automatically. Regenerate an unused code if it may have been exposed.
 
@@ -188,7 +188,7 @@ For a direct LAN or Tailscale connection, allow the paired desktop's listening p
 - **Quick Commands unavailable** — update the paired desktop so it advertises the quick-commands capability.
 - **Can't reach desktop** — phone and desktop must share a network path (LAN, Tailscale, or the pairing path you used). Closing the desktop app drops the connection; reopen desktop and the phone reconnects automatically.
 
-> **Next steps:** Pair mobile notifications with [desktop notifications](/docs/notifications) so agent-finished
+> **Next steps:** Pair mobile notifications with [desktop notifications](/docs/notifications/inbox) so agent-finished
 >   alerts reach the right device. For headless machines, use [Remote Orca
->   Server](/docs/remote-servers) mobile pairing. Track provider usage on desktop and mobile under
+>   Server](/docs/remote/servers) mobile pairing. Track provider usage on desktop and mobile under
 >   [Usage & rate-limit tracking](/docs/agents/usage-tracking).

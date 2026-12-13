@@ -64,7 +64,7 @@ Keep launch flags out of **Command**. The field saves when you press Enter or le
 
 ## WSL and remote hosts
 
-Install and sign in to `agy` on the machine that runs the workspace: the WSL distribution, the [SSH host](/docs/ssh), or the [Remote Orca Server](/docs/remote-servers). A working CLI on your laptop does not make it available there.
+Install and sign in to `agy` on the machine that runs the workspace: the WSL distribution, the [SSH host](/docs/remote/ssh), or the [Remote Orca Server](/docs/remote/servers). A working CLI on your laptop does not make it available there.
 
 On Windows, the **Command** value is shared by Windows and WSL workspaces. A Windows path does not name a Linux executable, so a WSL workspace does not find `agy` through it, and a WSL workspace that finds `agy` on its own `PATH` still launches the Windows path. If you run Antigravity in both, add the Windows install to `PATH` instead of setting **Command**. For an SSH host or Remote Orca Server, choose that host in the Settings host menu before editing **Command**; the value is stored and checked on that host.
 

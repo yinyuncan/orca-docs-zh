@@ -1,6 +1,6 @@
 # Ways to run Orca
 
-Source: https://orca.dev/docs/ways-to-run
+Source: https://orca.dev/docs/remote/ways-to-run
 
 Orca is not locked to your laptop. Every worktree runs somewhere — on the machine in front of you, on a box you already own, on a shared always-on server, or on a fresh cloud VM spun up for that one workspace.
 
@@ -23,7 +23,7 @@ Install Orca, open a project, create worktrees. Agents, terminals, and the brows
 
 *[Figure: Sidebar worktrees on Local Mac — each card is a worktree with its own agents and branch.]*
 
-This is the default path for most people. See [Your first 3-agent session](/docs/first-session) and [Worktrees](/docs/model/worktrees).
+This is the default path for most people. See [Your first 3-agent session](/docs/start/first-session) and [Worktrees](/docs/model/worktrees).
 
 ## 2. SSH targets
 
@@ -35,11 +35,11 @@ Point Orca at any SSH host — a beefier Mac mini, a Linux VPS, a GPU box, a clo
 
 **Setup sketch:**
 
-1. Add the host under [Settings → SSH](/docs/settings).
+1. Add the host under [Settings → SSH](/docs/settings/reference).
 1. Test the connection (git must be available on the host for repo worktrees).
 1. Create a worktree and select the SSH target under **Run on**. The type-ahead lists ready hosts and, for hosts that are connected but not yet set up for this project, non-selectable **setup-needed** rows.
 
-SSH worktrees can open in VS Code, Cursor, or Zed over Remote SSH, download remote folders when SFTP allows it, and stay usable for files/git even when the remote cannot compile terminal natives. Orca sets up its own managed server on the host on first connect, so a wrong Node version or missing build tools no longer blocks the connection. Details: [SSH worktrees](/docs/ssh) and the recipe [Work on a remote machine over SSH](/docs/recipes/remote-worktrees).
+SSH worktrees can open in VS Code, Cursor, or Zed over Remote SSH, download remote folders when SFTP allows it, and stay usable for files/git even when the remote cannot compile terminal natives. Orca sets up its own managed server on the host on first connect, so a wrong Node version or missing build tools no longer blocks the connection. Details: [SSH worktrees](/docs/remote/ssh) and the recipe [Work on a remote machine over SSH](/docs/recipes/remote-worktrees).
 
 ## 3. Remote Orca Servers
 
@@ -60,7 +60,7 @@ For a headless Linux server or service-managed VM, use `orca serve` as the alter
 orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-ip>
 ```
 
-Full detail: [Remote Orca Servers](/docs/remote-servers).
+Full detail: [Remote Orca Servers](/docs/remote/servers).
 
 ### SSH vs Remote Orca Server
 
@@ -76,7 +76,7 @@ Full detail: [Remote Orca Servers](/docs/remote-servers).
 
 Each worktree can boot its own on-demand environment — a cloud sandbox, VM, or local Docker container — from a **recipe** checked into the repo (`orca.yaml` + lifecycle scripts). Create spins it up; the recipe also defines suspend, resume, and destroy lifecycle actions. Orca is a thin wrapper: your provider account, images, and billing stay yours.
 
-In the product UI this surface is labeled **Cloud VM** under [Settings → Experimental](/docs/settings). Recipes still create per-workspace environments.
+In the product UI this surface is labeled **Cloud VM** under [Settings → Experimental](/docs/settings/reference). Recipes still create per-workspace environments.
 
 Providers people wire today include Vercel Sandbox, Fly, Modal, plain SSH hosts, and local Docker. Connection is either **Orca server** (recipe starts `orca serve` and returns a pairing URL) or **SSH** (recipe returns connection details Orca dials).
 
@@ -86,7 +86,7 @@ Providers people wire today include Vercel Sandbox, Fly, Modal, plain SSH hosts,
 
 **Setup sketch:**
 
-1. Enable **Cloud VM** under [Settings → Experimental](/docs/settings). The pane includes a short **Create a Cloud VM** guide and recipe/runtime controls.
+1. Enable **Cloud VM** under [Settings → Experimental](/docs/settings/reference). The pane includes a short **Create a Cloud VM** guide and recipe/runtime controls.
 1. Install/update the Cloud VM / per-workspace environment skill if needed.
 1. In any workspace, ask your agent:
 
@@ -116,8 +116,8 @@ You can mix modes in one install: local worktrees for quick edits, SSH for a GPU
 
 ## Related
 
-- [SSH worktrees](/docs/ssh)
-- [Remote Orca Servers](/docs/remote-servers)
+- [SSH worktrees](/docs/remote/ssh)
+- [Remote Orca Servers](/docs/remote/servers)
 - [Worktrees](/docs/model/worktrees)
-- [Mobile](/docs/mobile)
-- [Settings reference](/docs/settings)
+- [Mobile](/docs/mobile/companion)
+- [Settings reference](/docs/settings/reference)

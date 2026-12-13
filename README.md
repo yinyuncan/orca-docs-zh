@@ -5,8 +5,8 @@
 ## 项目结构
 
 ```
-docs/           # 中文文档（与 orca.dev/docs 一一对应）
-en-raw/         # 英文原文备份（从 orca.dev/docs/raw/* 抓取）
+docs/           # 中文文档（按分类组织，与 orca.dev/docs 一一对应）
+en-raw/         # 英文原文备份（同样按分类组织）
 site/           # 网站页面翻译
 fetch_docs.sh   # 顶层文档抓取脚本
 fetch_nested.sh # 子目录文档抓取脚本
@@ -14,15 +14,15 @@ fetch_nested.sh # 子目录文档抓取脚本
 
 ## 文档目录
 
-### 开始使用 (Start Here)
+### Start Here — 开始使用 (`docs/start/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [什么是 Orca？](docs/index.md) | [/docs](https://orca.dev/docs) |
-| [安装](docs/install.md) | [/docs/install](https://orca.dev/docs/install) |
-| [你的第一个 3 代理会话](docs/first-session.md) | [/docs/first-session](https://orca.dev/docs/first-session) |
-| [从 Conductor 迁移](docs/migrate-from-conductor.md) | [/docs/migrate-from-conductor](https://orca.dev/docs/migrate-from-conductor) |
+| [什么是 Orca？](docs/start/what-is-orca.md) | [/docs](https://orca.dev/docs) |
+| [安装](docs/start/install.md) | [/docs/install](https://orca.dev/docs/install) |
+| [你的第一个 3 代理会话](docs/start/first-session.md) | [/docs/first-session](https://orca.dev/docs/first-session) |
+| [从 Conductor 迁移](docs/start/migrate-from-conductor.md) | [/docs/migrate-from-conductor](https://orca.dev/docs/migrate-from-conductor) |
 
-### Orca 模型 (The Orca Model)
+### The Orca Model — Orca 模型 (`docs/model/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [Worktrees](docs/model/worktrees.md) | [/docs/model/worktrees](https://orca.dev/docs/model/worktrees) |
@@ -34,7 +34,7 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [会话恢复](docs/model/session-restore.md) | [/docs/model/session-restore](https://orca.dev/docs/model/session-restore) |
 | [快速打开与跳转面板](docs/model/quick-open.md) | [/docs/model/quick-open](https://orca.dev/docs/model/quick-open) |
 
-### 代理与会话 (Working with Agents)
+### Working with Agents — 代理与会话 (`docs/agents/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [支持的代理](docs/agents/supported.md) | [/docs/agents/supported](https://orca.dev/docs/agents/supported) |
@@ -53,7 +53,7 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [用量与速率限制跟踪](docs/agents/usage-tracking.md) | [/docs/agents/usage-tracking](https://orca.dev/docs/agents/usage-tracking) |
 | [代理钩子与记忆](docs/agents/hooks-memory.md) | [/docs/agents/hooks-memory](https://orca.dev/docs/agents/hooks-memory) |
 
-### 审查与发布代码 (Reviewing & Shipping Code)
+### Reviewing & Shipping Code — 审查与发布代码 (`docs/review/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [Diff 查看器](docs/review/diff-viewer.md) | [/docs/review/diff-viewer](https://orca.dev/docs/review/diff-viewer) |
@@ -64,7 +64,7 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [Linear 事项抽屉](docs/review/linear.md) | [/docs/review/linear](https://orca.dev/docs/review/linear) |
 | [Jira 事项抽屉](docs/review/jira.md) | [/docs/review/jira](https://orca.dev/docs/review/jira) |
 
-### 编辑 (Editing in Orca)
+### Editing in Orca — 编辑 (`docs/editing/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [Monaco 编辑器与自动保存](docs/editing/monaco.md) | [/docs/editing/monaco](https://orca.dev/docs/editing/monaco) |
@@ -72,14 +72,14 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [HTML、Mermaid、PDF 与图片查看器](docs/editing/viewers.md) | [/docs/editing/viewers](https://orca.dev/docs/editing/viewers) |
 | [文件浏览器与外部拖放](docs/editing/file-explorer.md) | [/docs/editing/file-explorer](https://orca.dev/docs/editing/file-explorer) |
 
-### 浏览器与设计模式 (Browser & Design Mode)
+### Browser & Design Mode — 浏览器与设计模式 (`docs/browser/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [按 Worktree 的浏览器](docs/browser/overview.md) | [/docs/browser/overview](https://orca.dev/docs/browser/overview) |
 | [设计模式](docs/browser/design-mode.md) | [/docs/browser/design-mode](https://orca.dev/docs/browser/design-mode) |
 | [浏览器配置文件](docs/browser/profiles.md) | [/docs/browser/profiles](https://orca.dev/docs/browser/profiles) |
 
-### Bots
+### Bots (`docs/bots/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [Bots 快速入门](docs/bots.md) | [/docs/bots](https://orca.dev/docs/bots) |
@@ -88,20 +88,20 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [导入 Bot](docs/bots/import.md) | [/docs/bots/import](https://orca.dev/docs/bots/import) |
 | [Bot 安全](docs/bots/security.md) | [/docs/bots/security](https://orca.dev/docs/bots/security) |
 
-### 终端 (Terminal)
+### Terminal — 终端 (`docs/terminal/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [终端](docs/terminal.md) | [/docs/terminal](https://orca.dev/docs/terminal) |
+| [终端](docs/terminal/terminal.md) | [/docs/terminal](https://orca.dev/docs/terminal) |
 
-### 远程与 SSH (Remote & SSH)
+### Remote & SSH — 远程与 SSH (`docs/remote/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [运行 Orca 的方式](docs/ways-to-run.md) | [/docs/ways-to-run](https://orca.dev/docs/ways-to-run) |
-| [SSH Worktrees](docs/ssh.md) | [/docs/ssh](https://orca.dev/docs/ssh) |
-| [远程 Orca 服务器](docs/remote-servers.md) | [/docs/remote-servers](https://orca.dev/docs/remote-servers) |
-| [WSL 主机](docs/wsl-hosts.md) | [/docs/wsl-hosts](https://orca.dev/docs/wsl-hosts) |
+| [运行 Orca 的方式](docs/remote/ways-to-run.md) | [/docs/ways-to-run](https://orca.dev/docs/ways-to-run) |
+| [SSH Worktrees](docs/remote/ssh.md) | [/docs/ssh](https://orca.dev/docs/ssh) |
+| [远程 Orca 服务器](docs/remote/servers.md) | [/docs/remote-servers](https://orca.dev/docs/remote-servers) |
+| [WSL 主机](docs/remote/wsl-hosts.md) | [/docs/wsl-hosts](https://orca.dev/docs/wsl-hosts) |
 
-### CLI 与自动化 (CLI & Automation)
+### CLI & Automation — CLI 与自动化 (`docs/cli/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [Orca CLI 概述](docs/cli/overview.md) | [/docs/cli/overview](https://orca.dev/docs/cli/overview) |
@@ -112,18 +112,18 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [Worktree 检查点](docs/cli/worktree-checkpoints.md) | [/docs/cli/worktree-checkpoints](https://orca.dev/docs/cli/worktree-checkpoints) |
 | [Orca 技能注册表与 MCP](docs/cli/skills.md) | [/docs/cli/skills](https://orca.dev/docs/cli/skills) |
 
-### 移动端 (Mobile)
+### Mobile — 移动端 (`docs/mobile/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [移动伴侣](docs/mobile.md) | [/docs/mobile](https://orca.dev/docs/mobile) |
-| [Android APK 安装](docs/android-apk.md) | [/docs/android-apk](https://orca.dev/docs/android-apk) |
+| [移动伴侣](docs/mobile/companion.md) | [/docs/mobile](https://orca.dev/docs/mobile) |
+| [Android APK 安装](docs/mobile/android-apk.md) | [/docs/android-apk](https://orca.dev/docs/android-apk) |
 
-### 通知与收件箱 (Notifications & Inbox)
+### Notifications & Inbox — 通知与收件箱 (`docs/notifications/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [通知与收件箱](docs/notifications.md) | [/docs/notifications](https://orca.dev/docs/notifications) |
+| [通知与收件箱](docs/notifications/inbox.md) | [/docs/notifications](https://orca.dev/docs/notifications) |
 
-### 教程 (Recipes)
+### Recipes — 教程 (`docs/recipes/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [三个代理竞赛同一任务](docs/recipes/parallel-agents.md) | [/docs/recipes/parallel-agents](https://orca.dev/docs/recipes/parallel-agents) |
@@ -132,24 +132,24 @@ fetch_nested.sh # 子目录文档抓取脚本
 | [用设计模式修复 UI Bug](docs/recipes/design-mode-fix.md) | [/docs/recipes/design-mode-fix](https://orca.dev/docs/recipes/design-mode-fix) |
 | [通过 SSH 在远程机器上工作](docs/recipes/remote-worktrees.md) | [/docs/recipes/remote-worktrees](https://orca.dev/docs/recipes/remote-worktrees) |
 
-### 设置参考 (Settings Reference)
+### Settings Reference — 设置参考 (`docs/settings/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [设置参考](docs/settings.md) | [/docs/settings](https://orca.dev/docs/settings) |
-| [托管配置（MDM）](docs/managed-configuration.md) | [/docs/managed-configuration](https://orca.dev/docs/managed-configuration) |
+| [设置参考](docs/settings/reference.md) | [/docs/settings](https://orca.dev/docs/settings) |
+| [托管配置（MDM）](docs/settings/managed-configuration.md) | [/docs/managed-configuration](https://orca.dev/docs/managed-configuration) |
 
-### 隐私与遥测 (Privacy & Telemetry)
+### Privacy & Telemetry — 隐私与遥测 (`docs/telemetry.md`)
 | 中文 | 英文原文 |
 |------|----------|
 | [隐私与遥测](docs/telemetry.md) | [/docs/telemetry](https://orca.dev/docs/telemetry) |
 
-### 故障排除 (Troubleshooting & FAQ)
+### Troubleshooting & FAQ — 故障排除 (`docs/troubleshooting/`)
 | 中文 | 英文原文 |
 |------|----------|
-| [故障排除与常见问题](docs/troubleshooting.md) | [/docs/troubleshooting](https://orca.dev/docs/troubleshooting) |
-| [GitHub 错误排查](docs/github-errors.md) | [/docs/github-errors](https://orca.dev/docs/github-errors) |
+| [故障排除与常见问题](docs/troubleshooting/faq.md) | [/docs/troubleshooting](https://orca.dev/docs/troubleshooting) |
+| [GitHub 错误排查](docs/troubleshooting/github-errors.md) | [/docs/github-errors](https://orca.dev/docs/github-errors) |
 
-### 网站页面 (Site Pages)
+### 网站页面 (Site Pages) (`site/`)
 | 中文 | 英文原文 |
 |------|----------|
 | [首页](site/index.md) | [orca.dev](https://orca.dev) |
@@ -161,10 +161,10 @@ fetch_nested.sh # 子目录文档抓取脚本
 
 ## 翻译进度
 
-- [x] 什么是 Orca？ (`docs/index.md`)
-- [x] 安装 (`docs/install.md`)
-- [ ] 你的第一个 3 代理会话
-- [ ] 从 Conductor 迁移
+- [x] 什么是 Orca？ (`docs/start/what-is-orca.md`)
+- [x] 安装 (`docs/start/install.md`)
+- [x] 你的第一个 3 代理会话 (`docs/start/first-session.md`)
+- [x] 从 Conductor 迁移 (`docs/start/migrate-from-conductor.md`)
 - [ ] Orca 模型（7 页）
 - [ ] 代理与会话（15 页）
 - [ ] 审查与发布代码（7 页）
