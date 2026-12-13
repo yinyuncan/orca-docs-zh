@@ -627,6 +627,36 @@ body {
   font-size: 13px; pointer-events: none;
 }
 
+/* Search results dropdown */
+.search-results {
+  display: none; position: absolute; left: 0; right: 0;
+  top: 100%; margin-top: 4px;
+  background: var(--background); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  max-height: 320px; overflow-y: auto; z-index: 50;
+}
+.search-result {
+  display: block; padding: 8px 12px; text-decoration: none;
+  border-bottom: 1px solid var(--border); transition: background .1s;
+}
+.search-result:last-child { border-bottom: none; }
+.search-result:hover { background: var(--muted); }
+.search-result-title {
+  font-size: 13px; font-weight: 500; color: var(--foreground);
+  margin-bottom: 2px;
+}
+.search-result-cat {
+  font-size: 11px; color: var(--muted-fg); margin-bottom: 2px;
+}
+.search-result-snippet {
+  font-size: 12px; color: var(--muted-fg); line-height: 1.4;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.search-result mark {
+  background: color-mix(in srgb, var(--foreground) 12%, transparent);
+  color: var(--foreground); border-radius: 2px; padding: 0 1px;
+}
+
 /* ── Responsive ───────────────────────────────── */
 @media (max-width: 1200px) {
   .toc { display: none; }
@@ -688,6 +718,7 @@ body {
   <div class="search-box">
     <span class="search-icon">🔍</span>
     <input type="text" class="search-input" placeholder="搜索文档…" id="searchInput" oninput="filterSidebar(this.value)">
+    <div class="search-results" id="searchResults"></div>
   </div>
   ${sidebarHtml}
 </aside>
@@ -750,9 +781,19 @@ document.querySelectorAll('.sidebar-group-title').forEach(el => {
   }
 })();
 
-// ── Search filter ───────────────────────────────
+
+// ── Search (title + content) ────────────────────
+let _searchData = null;
+async function loadSearchIndex() {
+  if (_searchData) return _searchData;
+  try {
+    const r = await fetch('./search-index.json');
+    _searchData = await r.json();
+  } catch(e) { _searchData = []; }
+  return _searchData;
+}
 function filterSidebar(q) {
-  q = q.toLowerCase();
+  q = q.toLowerCase().trim();
   document.querySelectorAll('.sidebar-group').forEach(g => {
     let any = false;
     g.querySelectorAll('.sidebar-link').forEach(a => {
@@ -763,7 +804,31 @@ function filterSidebar(q) {
     g.style.display = any ? '' : 'none';
     if (q && any) g.classList.add('open');
   });
+  const box = document.getElementById('searchResults');
+  if (!box) return;
+  if (!q || q.length < 2) { box.style.display = 'none'; return; }
+  loadSearchIndex().then(data => {
+    const hits = data.filter(e =>
+      e.t.toLowerCase().includes(q) || e.s.toLowerCase().includes(q)
+    ).slice(0, 8);
+    if (!hits.length) { box.style.display = 'none'; return; }
+    box.innerHTML = hits.map(h => {
+      const idx = h.s.toLowerCase().indexOf(q);
+      let snip = h.s;
+      if (idx >= 0) {
+        const start = Math.max(0, idx - 40);
+        const end = Math.min(h.s.length, idx + q.length + 80);
+        snip = (start > 0 ? '…' : '') + h.s.slice(start, end) + (end < h.s.length ? '…' : '');
+      }
+      return '<a class="search-result" href="' + h.u + '">' +
+        '<div class="search-result-title">' + h.t + '</div>' +
+        '<div class="search-result-cat">' + h.c + '</div>' +
+        '<div class="search-result-snippet">' + snip + '</div></a>';
+    }).join('');
+    box.style.display = 'block';
+  });
 }
+
 
 // ── TOC active tracking ─────────────────────────
 (function() {
@@ -972,6 +1037,23 @@ ${siteFiles.map(rel => {
 
   writeOut(path.join(OUT_DIR, 'index.html'), pageTemplate('首页', homeHtml, buildSidebar(''), { isHome: true }));
   count++;
+
+
+  // ── Search index ─────────────────────────────────────
+  const searchIndex = [];
+  for (const group of SIDEBAR) {
+    for (const item of group.items) {
+      const mdPath = path.join(DOCS_DIR, item.file + '.md');
+      if (!fs.existsSync(mdPath)) continue;
+      const md = readMd(mdPath);
+      const title = (md.match(/^#\s+(.+)/m) || [, item.text])[1];
+      const body = md.replace(/^#\s+.+\n/m, '').replace(/^Source:.*\n/m, '').replace(/```[\s\S]*?```/g, '').replace(/\n+/g, ' ').trim();
+      const snippet = body.slice(0, 200);
+      searchIndex.push({ t: title, u: './' + item.file + '.html', c: group.title, s: snippet });
+    }
+  }
+  writeOut(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchIndex));
+  console.log('  Search index: ' + searchIndex.length + ' entries');
 
   console.log(`✅ Built ${count} pages → _site/`);
 }
