@@ -193,10 +193,11 @@ const SIDEBAR = [
 // /docs/raw/xxx → strip
 
 function rewriteLinks(html) {
-  // /docs/some/path → #/some/path
-  html = html.replace(/\]\(\/docs\/([^)]+)\)/g, '](#/$1)');
+  // /docs/some/path#anchor → ./some/path.html#anchor
+  // Handles optional #fragment after the path
+  html = html.replace(/\]\(\/docs\/([^)#]+)(#[^)]*)?\)/g, '](./$1.html$2)');
   // Also handle href="/docs/..."
-  html = html.replace(/href="\/docs\/([^"]+)"/g, 'href="#/$1"');
+  html = html.replace(/href="\/docs\/([^"#]+)(#[^"]*)?"/g, 'href="./$1.html$2"');
   return html;
 }
 
@@ -604,7 +605,7 @@ body {
   </a>
   <nav class="header-nav">
     <a href="./index.html" class="always">首页</a>
-    <a href="#/start/what-is-orca">文档</a>
+    <a href="./start/what-is-orca.html">文档</a>
     <a href="https://orca.dev/changelog">更新日志</a>
     <a href="https://orca.dev/download">下载</a>
     <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
