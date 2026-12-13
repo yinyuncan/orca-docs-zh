@@ -1,15 +1,15 @@
-# Review an AI diff line-by-line
+# 逐行审查 AI diff
 
 Source: https://orca.dev/docs/recipes/review-ai-diff
 
-Reviewing an AI diff well is the difference between shipping fast and shipping bugs. Here's the loop.
+审查好一个 AI diff 是快速发布和发布 bug 之间的区别。这是循环。
 
 ## Steps
 
-1. Open the worktree's diff view.
-1. Review each changed file. For each hunk, ask: is the change necessary? is it minimal? does it match the rest of the file?
-1. Use **Annotate AI Diff** to leave comments on anything you want changed — full sentences work best.
-1. When you've been through the whole diff, click **Send to agent**. Orca batches all comments into one prompt.
-1. Watch the agent revise. The state dot will go yellow (waiting for more input) or green (working).
-1. When it's idle, re-open the diff. Your comments are pinned; resolve the ones that are fixed and leave follow-ups on the rest.
-1. Repeat until clean, then commit.
+1. 打开 worktree 的 diff 视图。
+1. 审查每个更改的文件。对每个 hunk 问：这个更改必要吗？是最小的吗？与文件其余部分匹配吗？
+1. 使用 **Annotate AI Diff** 在你想更改的任何内容上留注释——完整句子效果最好。
+1. 走完整个 diff 后，点击 **Send to agent**。Orca 将所有注释批量为一个提示。
+1. 观察代理修改。状态点变黄（等待更多输入）或绿（工作中）。
+1. 空闲时重新打开 diff。你的注释被固定；解决已修复的并在其余上留后续。
+1. 重复直到干净，然后 commit。

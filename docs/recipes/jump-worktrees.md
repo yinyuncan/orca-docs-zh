@@ -1,16 +1,16 @@
-# Jump between 10 worktrees
+# 在 10 个 worktrees 之间跳转
 
 Source: https://orca.dev/docs/recipes/jump-worktrees
 
-Ten worktrees is a lot to juggle. The Jump Palette + Restart chip + agent state dots are built for this exact scale.
+十个 worktrees 是很大的调度量。Jump Palette + Restart chip + agent state dots 正是为这个规模构建的。
 
 ## Steps
 
-1. `Cmd-J` opens the jump palette. Type a fragment of the task name. Enter jumps. Press **Tab** to filter by host or project when the list is large.
-1. Scan the sidebar — worktrees with active agents have a green dot. Go to the ones that need input (yellow) first.
-1. In each worktree, the **Restart** chip relaunches any agent that exited. Great for mass-resuming after a laptop sleep.
-1. Use the [persistent bell](/docs/notifications/inbox) to drain the "agent finished" queue — click a notification, it jumps you to the worktree.
+1. `Cmd-J` 打开 jump palette。输入任务名的片段。Enter 跳转。列表较大时按 **Tab** 按主机或项目过滤。
+1. 扫描侧边栏——有活跃代理的 worktrees 有绿点。先去需要输入的（黄色）。
+1. 在每个 worktree 中，**Restart** chip 重新启动任何退出的代理。笔记本休眠后批量恢复时很有用。
+1. 使用[持久铃铛](/docs/notifications)清空"agent finished"队列——点击通知，它跳转到 worktree。
 
 ## Hygiene
 
-Delete merged worktrees aggressively. Orca makes this cheap — one click, worktree and branch both gone. Leaving dozens of merged worktrees around just slows down the palette.
+积极删除已合并的 worktrees。Orca 使这很廉价——一键，worktree 和分支都消失。留下数十个已合并的 worktrees 只会减慢 palette。

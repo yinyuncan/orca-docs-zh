@@ -1,19 +1,19 @@
-# Fix a UI bug with Design Mode
+# 用 Design Mode 修复 UI bug
 
 Source: https://orca.dev/docs/recipes/design-mode-fix
 
-Design Mode collapses the "that button looks wrong" → "fixed commit" loop to under a minute.
+Design Mode 将"那个按钮看起来不对" → "fixed commit" 循环压缩到一分钟以内。
 
 ## Steps
 
-1. Open the worktree's browser pane. Navigate to the page with the bug.
-1. Toggle [Design Mode](/docs/browser/design-mode) on.
-1. Click the broken element. It lands in the agent chat as a rich attachment.
-1. Type what you want fixed: "this padding is too tight, increase to match the cards above."
-1. The agent edits the source. Hot reload refreshes the browser.
-1. Click the element again to verify — if still wrong, repeat.
-1. When it's right, commit.
+1. 打开 worktree 的浏览器面板。导航到有 bug 的页面。
+1. 开启 [Design Mode](/docs/browser/design-mode)。
+1. 点击损坏的元素。它作为富附件落入代理聊天。
+1. 输入你想修复的内容："this padding is too tight, increase to match the cards above."
+1. 代理编辑源文件。Hot reload 刷新浏览器。
+1. 再次点击元素验证——如果仍不对，重复。
+1. 对了之后 commit。
 
 ## Why it's fast
 
-No screenshot, no DOM hunting, no selector copying. The agent gets the HTML, computed CSS, and a cropped image of the exact element you pointed at — the same context a human reviewer would want.
+没有截图、没有 DOM 搜索、没有选择器复制。代理获得 HTML、computed CSS 和你指向的确切元素的裁剪图像——与人类审查者想要的相同上下文。

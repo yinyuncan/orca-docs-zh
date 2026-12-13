@@ -4,80 +4,80 @@ Source: https://orca.dev/docs/troubleshooting
 
 ## Agent won't start
 
-- Run the agent's CLI in a regular terminal outside Orca. If it fails there too, check the CLI installation and login. If it fails only in Orca, check the guidance below.
-- Make sure the CLI is on the `PATH` Orca sees (check [Settings → Agents](/docs/settings/reference)).
-- Try the **Restart** chip on the tab.
+- 在 Orca 外的常规终端中运行代理的 CLI。如果那里也失败，检查 CLI 安装和登录。如果仅在 Orca 中失败，检查以下指导。
+- 确保 CLI 在 Orca 看到的 `PATH` 上（检查 [Settings → Agents](/docs/settings)）。
+- 尝试标签页上的 **Restart** chip。
 
 ## Codex reports `path must be shorter than SUN_LEN`
 
-Update Orca to v1.4.212 or later. Codex 0.157 and later can hit this error when the background daemon's socket path is too long in an Orca-managed account home. Orca now adjusts affected homes automatically; you do not need to move the account or edit your system `~/.codex/config.toml`. See [Codex in Orca](/docs/agents/codex).
+更新 Orca 到 v1.4.212 或更新版本。Codex 0.157 及以后在 Orca 托管账户主目录中后台守护进程的 socket 路径过长时可能命中此错误。Orca 现在自动调整受影响的目录；你不需要移动账户或编辑系统 `~/.codex/config.toml`。参见 [Codex in Orca](/docs/agents/codex)。
 
 ## Orca asks which profile copy to use
 
-If both the JSON and SQLite copies of your profile are readable but disagree, Orca shows when each was last saved. Choose **Use SQLite (Recommended)** or **Use JSON** to keep that copy; Orca applies your choice and restarts. Choose **Quit** if you need to inspect the copies first. Other profile recovery errors can still show separate command guidance.
+如果 JSON 和 SQLite 副本都可读但不一致，Orca 显示每个最后保存的时间。选择 **Use SQLite (Recommended)** 或 **Use JSON** 保留该副本；Orca 应用你的选择并重启。需要先检查副本时选择 **Quit**。其他 profile 恢复错误可能仍显示单独的命令指导。
 
 ## Diff view looks wrong / stuck
 
-- Click the refresh icon on the diff toolbar — Orca re-reads the worktree.
-- External `git` operations (rebase, reset) can land between refreshes.
+- 点击 diff 工具栏上的刷新图标——Orca 重新读取 worktree。
+- 外部 `git` 操作（rebase、reset）可能在刷新之间到达。
 
 ## Worktree creation fails
 
-- The start-from ref may not be fetched. Open a terminal in the repo and run `git fetch origin`.
-- The target directory may already have a worktree for that branch — delete it or pick a new branch name.
+- start-from ref 可能未 fetch。在仓库中打开终端并运行 `git fetch origin`。
+- 目标目录可能已有该分支的 worktree——删除它或选择新分支名。
 
 ## Orca CLI says "command not found"
 
-Register the CLI under [Settings → General → Orca CLI](/docs/settings/reference). On macOS it installs a shim into `~/.local/bin`; make sure that's on your shell's `PATH`. On Windows, `orca` is a native program the installer adds to your `PATH`.
+在 [Settings → General → Orca CLI](/docs/settings) 下注册 CLI。macOS 上它在 `~/.local/bin` 中安装 shim；确保它在 shell 的 `PATH` 上。Windows 上 `orca` 是安装程序添加到 `PATH` 的原生程序。
 
 ## SSH connects but remote terminals fail
 
-- On first connect to an SSH host or a WSL distro, Orca installs its managed server and the Node.js version it needs there, downloading on this computer or on the host if that fails. If your network blocks nodejs.org, use **Use a Node.js mirror…** on the error (or set **Settings → Advanced → Network → Node.js Download Mirror** to a copy of `nodejs.org/dist`), or download the file named in the error on another machine and copy it to the path the error gives on this computer, then connect again.
-- **Settings → SSH Hosts** says which server a host runs, and **Settings → Orca on your SSH hosts** can update, roll back, or recover it. See [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server).
-- A host the managed server cannot run on no longer falls back to the old SSH runtime: **Settings → SSH Hosts** explains why, and the connect fails with that reason. Use an older Orca version to keep connecting to that host.
-- Terminals carried over from v1.4.224 keep accepting input and output, but they do not have the `orca` CLI. Open a new terminal on the same host for `orca` commands.
-- On Linux hosts without a matching prebuilt `node-pty` binary, install a C/C++ toolchain (`make`, `g++`/`clang++`, `python3`) and reconnect so Orca can build native modules (see [SSH worktrees](/docs/remote/ssh)).
+- 首次连接到 SSH 主机或 WSL distro 时，Orca 在其上安装托管服务器和所需的 Node.js 版本（在此电脑或主机失败时在主机上下载）。如果网络阻止 nodejs.org，使用错误上的 **Use a Node.js mirror…**（或设置 **Settings → Advanced → Network → Node.js Download Mirror** 为 `nodejs.org/dist` 的副本），或在另一台机器上下载错误中命名的文件并复制到错误给出的路径，然后重新连接。
+- **Settings → SSH Hosts** 说明主机运行哪个服务器，**Settings → Orca on your SSH hosts** 可以更新、回滚或恢复它。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
+- 托管服务器无法运行的主机不再回退到旧 SSH 运行时：**Settings → SSH Hosts** 解释原因，连接以该原因失败。使用较旧的 Orca 版本继续连接到该主机。
+- 从 v1.4.224 带过来的终端继续接受输入和输出但没有 `orca` CLI。在同一主机上打开新终端运行 `orca` 命令。
+- Linux 主机上没有匹配的预构建 `node-pty` 二进制文件时，安装 C/C++ 工具链（`make`、`g++`/`clang++`、`python3`）并重连以便 Orca 构建原生模块（参见 [SSH worktrees](/docs/ssh)）。
 
-## SSH works for files but not “Download Folder”
+## SSH works for files but not "Download Folder"
 
-Folder download needs recursive SFTP transfer. File download may still work on system-SSH-only connections. Use a terminal `tar`/`scp` as a fallback.
+文件夹下载需要递归 SFTP 传输。文件下载在系统 SSH-only 连接上可能仍工作。使用终端 `tar`/`scp` 作为回退。
 
-## “Open in VS Code, Cursor, or Zed” is disabled or Local only
+## "Open in VS Code, Cursor, or Zed" is disabled or Local only
 
-- Use an SSH worktree (not a Remote Orca Server active runtime).
-- Set the Open-in command to VS Code / Insiders, Cursor, or Zed, not a multi-arg shell command.
-- Refresh SSH targets if the host was removed.
+- 使用 SSH worktree（不是 Remote Orca Server active runtime）。
+- 将 Open-in command 设为 VS Code / Insiders、Cursor 或 Zed（非多参数 shell 命令）。
+- 主机被移除时刷新 SSH targets。
 
 ## Kerberos login fails
 
-- Ensure `klist` shows a valid ticket for the host realm.
-- Confirm `GSSAPIAuthentication yes` for that Host in OpenSSH config, then re-import or re-test the target in Settings → SSH.
+- 确保 `klist` 显示主机 realm 的有效 ticket。
+- 确认 OpenSSH config 中该 Host 的 `GSSAPIAuthentication yes`，然后在 Settings → SSH 中重新导入或重新测试目标。
 
 ## Browser says `browser_no_tab`
 
-No tab is open in the current worktree. Open one with `orca tab create --url ...` or open the browser pane manually and navigate.
+当前 worktree 中没有打开标签页。用 `orca tab create --url ...` 打开一个，或手动打开浏览器面板并导航。
 
 ## Performance & memory
 
-- Close worktrees you're not actively using. Each worktree keeps file watchers alive.
-- Split layouts with many browser tabs are the biggest RAM users — close browsers you don't need.
+- 关闭不活跃的 worktrees。每个 worktree 保持文件 watchers 活跃。
+- 带许多浏览器标签页的分割布局是最大的 RAM 用户——关闭不需要的浏览器。
 
 ## Windows: RAM disappears but no app is using it
 
-Orca workloads start many short-lived processes (hooks, `git status` polling, agent CLIs). If a buggy kernel driver keeps a reference to every process that exits, exited processes are never freed: RAM drains into kernel memory that Task Manager can't attribute to any app, and starting new processes gets slower, so Orca often gets blamed.
+Orca 工作负载启动许多短生命周期进程（hooks、`git status` 轮询、代理 CLI）。如果有 bug 的内核驱动保持每个退出进程的引用，退出的进程永不被释放：RAM 耗尽到内核内存中（Task Manager 无法归因于任何应用），且启动新进程变慢——所以 Orca 经常被告 blame。
 
-- **Quick check:** Task Manager → Details → **PID** column. Windows reuses the PIDs of freed processes, so they normally stay in the tens of thousands; PIDs in the hundreds of thousands or more while the process count is normal can indicate exited processes are piling up. A huge **Page Table** in [RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) (normally a few hundred MB) is another sign.
-- **One known cause:** the AMD integrated-GPU driver `amdkmdag.sys` (leaked in `31.0.24002.92`, Adrenalin 24.1.1). Check your actual `amdkmdag.sys` version, since OEM packages can be newer by date and still leak. See [#28293](https://github.com/stablyai/orca/issues/28293) for tested versions, check scripts, and workarounds.
-- **Fix:** install AMD's own driver (`32.0.21045.5002` tested clean). On a laptop with a MUX switch, Discrete GPU mode also stops the leak (higher power use, shorter battery life). AMD's Auto-Detect can't see the iGPU in that mode, so switch to Hybrid and restart before installing AMD's driver.
-- **Reclaim the memory** with **Restart**, not Shut down: with Fast Startup enabled, Shut down preserves kernel state, so the leaked memory survives it.
+- **Quick check：** Task Manager → Details → **PID** 列。Windows 复用已释放进程的 PID，所以它们通常在数万以内；进程数正常时数十万或以上的 PID 可能表示退出进程在堆积。[RAMMap](https://learn.microsoft.com/en-us/sysinternals/downloads/rammap) 中巨大的 **Page Table**（通常几百 MB）是另一个标志。
+- **One known cause：** AMD 集成 GPU 驱动 `amdkmdag.sys`（在 `31.0.24002.92`、Adrenalin 24.1.1 中泄漏）。检查你实际的 `amdkmdag.sys` 版本（OEM 包可能日期更新但仍泄漏）。参见 [#28293](https://github.com/stablyai/orca/issues/28293) 获取测试过的版本、检查脚本和变通方法。
+- **Fix：** 安装 AMD 自己的驱动（`32.0.21045.5002` 测试干净）。有 MUX 开关的笔记本上，Discrete GPU mode 也停止泄漏（更高功耗、更短电池寿命）。AMD 的 Auto-Detect 在该模式中看不到 iGPU，所以先切换到 Hybrid 并重启再安装 AMD 的驱动。
+- **Reclaim the memory** 用 **Restart**（非 Shut down）：启用 Fast Startup 时，Shut down 保留内核状态（泄漏的内存在其中存活）。
 
 ## GitHub PR panel / checks / Tasks errors
 
-Rate limits, bad `gh` auth, missing scopes, and repo access issues all show up in Source Control and the PR Checks panel. See **[Troubleshooting GitHub errors](/docs/troubleshooting/github-errors)** for the full matrix (including why **GitHub API Budget** in Settings can look fine while REST is still blocked).
+Rate limits、坏的 `gh` auth、缺失 scopes 和 repo 访问问题都出现在 Source Control 和 PR Checks 面板中。参见 **[Troubleshooting GitHub errors](/docs/github-errors)** 获取完整矩阵（包括 Settings 中的 **GitHub API Budget** 看起来正常但 REST 仍被阻止的原因）。
 
-If Orca says the GitHub CLI is not installed even though `gh` works in your terminal, a `gh` launcher on your `PATH` is likely hanging. Orca keeps looking past a stuck launcher and uses the copy that passes its version check, instead of reporting the CLI as missing.
+如果 Orca 说 GitHub CLI 未安装即使 `gh` 在你的终端中工作，你 `PATH` 上的 `gh` launcher 可能卡住了。Orca 继续越过卡住的 launcher 查找通过其版本检查的副本（而非报告 CLI 缺失）。
 
-Quick checks:
+Quick checks：
 
 ```bash
 gh auth status -h github.com
@@ -87,7 +87,7 @@ gh api rate_limit --jq '.resources.core'
 
 ## Logs
 
-Orca writes its logs to the `logs` folder inside its user data folder. Attach these when filing a bug.
+Orca 将其日志写入用户数据文件夹内的 `logs` 文件夹。提交 bug 时附上这些。
 
 - macOS: `~/Library/Application Support/Orca/logs`
 - Windows: `%APPDATA%\Orca\logs`
@@ -95,7 +95,7 @@ Orca writes its logs to the `logs` folder inside its user data folder. Attach th
 
 ## Reporting issues
 
-- **Send Feedback** is in the in-app **Help** (**?**) menu at the bottom of the workspace sidebar, not in the desktop menu bar. If the experimental App rail is enabled, it is in the menu opened by the **Account** or **Settings** button at the bottom of the rail instead. You can paste, drag, or select screenshots before submitting. Attach [logs](#logs) when the bug is hard to reproduce.
-- **Report Crash...** is in the **Help** menu: in the menu bar on macOS, and in the application menu (the **···** button next to the Orca logo in the title bar) on Windows and Linux.
-- [GitHub Issues](https://github.com/stablyai/orca/issues) — bugs and feature requests.
-- [Discord](https://discord.gg/fzjDKHxv8Q) — real-time help.
+- **Send Feedback** 在工作区侧边栏底部的应用内 **Help**（**?**）菜单中（非桌面菜单栏）。如果实验性的 App rail 已启用，它在 rail 底部由 **Account** 或 **Settings** 按钮打开的菜单中。你可以在提交前粘贴、拖拽或选择截图。Bug 难以复现时附上[日志](#logs)。
+- **Report Crash...** 在 **Help** 菜单中：macOS 上在菜单栏，Windows 和 Linux 上在应用菜单（标题栏中 Orca logo 旁边的 **···** 按钮）。
+- [GitHub Issues](https://github.com/stablyai/orca/issues) — bugs 和 feature requests。
+- [Discord](https://discord.gg/fzjDKHxv8Q) — 实时帮助。

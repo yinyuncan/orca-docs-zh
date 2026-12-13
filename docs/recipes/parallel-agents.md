@@ -1,19 +1,19 @@
-# Race three agents on the same task
+# 让三个代理竞速同一任务
 
 Source: https://orca.dev/docs/recipes/parallel-agents
 
-Running the same task across multiple agents in parallel is Orca's killer move. Same prompt, three branches, pick the winner.
+在多个代理上并行运行同一任务是 Orca 的杀手锏。相同提示、三个分支，选赢家。
 
 ## Steps
 
-1. Create three worktrees from the same start-from ref. Name them `fix-bug`, `fix-bug-2`, `fix-bug-3`.
-1. Launch a different agent in each — Claude Code, Codex, Cursor CLI.
-1. Paste the same prompt into all three.
-1. Watch the sidebar [status indicators](/docs/model/agents-sessions#state-indicators) and jump between worktrees with `Cmd-J` (macOS) / `Ctrl-Shift-J` (Windows / Linux) — each worktree keeps its own pane layout.
-1. When they finish, review each diff. Use [Annotate AI Diff](/docs/review/annotate-ai-diff) on the winner.
-1. Commit, push, open PR from the winning worktree.
-1. Delete the two losers — one click removes the worktree and branch.
+1. 从相同的 start-from ref 创建三个 worktrees。命名为 `fix-bug`、`fix-bug-2`、`fix-bug-3`。
+1. 在每个中启动不同的代理——Claude Code、Codex、Cursor CLI。
+1. 将相同提示粘贴到全部三个中。
+1. 观察侧边栏的[状态指示器](/docs/model/agents-sessions#state-indicators)并用 `Cmd-J`（macOS）/ `Ctrl-Shift-J`（Windows / Linux）在 worktrees 之间跳转——每个 worktree 保持其自身的面板布局。
+1. 完成后审查每个 diff。对赢家使用 [Annotate AI Diff](/docs/review/annotate-ai-diff)。
+1. Commit、push、从赢家的 worktree 打开 PR。
+1. 删除两个输家——一键移除 worktree 和分支。
 
 ## Why it works
 
-Different agents make different mistakes. Running the same task in parallel is cheaper than sequential retries and surfaces disagreement as a signal. Where three agents agree, the answer is probably right. Where they split, you've found the hard part.
+不同代理犯不同的错误。并行运行同一任务比顺序重试更便宜并将分歧作为信号浮现。三个代理一致时答案可能正确。它们分裂时你找到了难点。

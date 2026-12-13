@@ -1,22 +1,22 @@
-# Install Orca Mobile on Android
+# 在 Android 上安装 Orca Mobile
 
 Source: https://orca.dev/docs/android-apk
 
-Orca Mobile is on [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app), which is the simplest way to install and update it. Use this guide to install the APK directly instead, for example where Google Play is not available.
+Orca Mobile 在 [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) 上（这是安装和更新它的最简单方式）。使用此指南直接安装 APK——例如在 Google Play 不可用的地方。
 
 ## Install Orca Mobile
 
-1. Open the [Android APK download](https://orca.dev/download/android) in Chrome or another full browser. You can also find it on the [Orca download page](https://orca.dev/download).
-1. When the download finishes, open your browser's **Downloads** or your device's **Files → Downloads**, then tap `app-release.apk`.
-1. Follow Android's installation prompt. If asked, allow only the browser or Files app to install unknown apps, then turn that permission off after Orca is installed.
+1. 在 Chrome 或其他完整浏览器中打开 [Android APK download](https://orca.dev/download/android)。你也可以在 [Orca download page](https://orca.dev/download) 上找到它。
+1. 下载完成后，打开浏览器的 **Downloads** 或设备的 **Files → Downloads**，然后点击 `app-release.apk`。
+1. 按照 Android 的安装提示操作。如果被询问，仅允许浏览器或 Files 应用安装未知应用，然后在 Orca 安装后关闭该权限。
 
 ## Troubleshooting
 
 ### The download never starts or never finishes
 
-1. If the link opened inside Discord, GitHub, or another app, choose **Open in browser** / **Open in Chrome**, or copy it into a full browser.
-1. Start the [Android download](https://orca.dev/download/started?platform=android) again and wait for it to finish.
+1. 如果链接在 Discord、GitHub 或其他应用中打开，选择 **Open in browser** / **Open in Chrome**，或将它复制到完整浏览器中。
+1. 重新开始 [Android download](https://orca.dev/download/started?platform=android) 并等待完成。
 
 ### Samsung Galaxy: Auto Blocker
 
-If your Samsung Galaxy says **Auto Blocker** prevented the install, open **Settings → Security and privacy → Auto Blocker**, temporarily turn it off, install Orca, then turn it back on. Do not disable Play Protect.
+如果你的 Samsung Galaxy 说 **Auto Blocker** 阻止了安装，打开 **Settings → Security and privacy → Auto Blocker**，临时关闭它，安装 Orca，然后重新开启。不要禁用 Play Protect。

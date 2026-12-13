@@ -1,22 +1,22 @@
-# Work on a remote machine over SSH
+# 通过 SSH 在远程机器上工作
 
 Source: https://orca.dev/docs/recipes/remote-worktrees
 
-Point Orca at any SSH target — a beefier dev box, a GPU host, a cloud sandbox — and it feels like a local worktree. Same editor, same diff view, same agents, different compute. You can open remote repos _or_ just arbitrary folders. For the full menu of local / SSH / server / ephemeral-VM modes, see [Ways to run Orca](/docs/remote/ways-to-run).
+将 Orca 指向任何 SSH 目标——更强的开发盒、GPU 主机、云沙箱——感觉就像本地 worktree。相同的编辑器、相同的 diff 视图、相同的代理，不同的计算。你可以打开远程仓库或仅任意文件夹。完整的 local / SSH / server / ephemeral-VM 模式菜单参见 [Ways to run Orca](/docs/ways-to-run)。
 
 ## Setup
 
-1. Add the host under [Settings → SSH](/docs/settings/reference).
-1. Test the connection. Make sure git is installed on the host if you're working with a repo.
-1. Add the repo to Orca, selecting the SSH target as its location — or open any remote folder directly from the file picker.
+1. 在 [Settings → SSH](/docs/settings) 下添加主机。
+1. 测试连接。使用仓库时确保 git 安装在主机上。
+1. 将 repo 添加到 Orca（选择 SSH 目标作为其位置）——或从文件选择器直接打开任何远程文件夹。
 
 ## Run
 
-1. Create a worktree. Orca runs `git worktree add` on the remote.
-1. Launch an agent — it runs on the remote host, not your laptop.
-1. Edit files inline — Orca streams saves to the remote filesystem.
-1. Review the diff, commit, and push from your laptop as usual.
+1. 创建 worktree。Orca 在远程运行 `git worktree add`。
+1. 启动代理——它在远程主机上运行而非你的笔记本。
+1. 内联编辑文件——Orca 将保存流式传输到远程文件系统。
+1. 审查 diff、commit 和 push（从你的笔记本像平常一样）。
 
 ## Disconnects
 
-Laptop sleeps, Wi-Fi drops — the agent keeps running remotely. Orca reconnects and re-attaches the terminal. Nothing lost.
+笔记本休眠、Wi-Fi 断开——代理在远程继续运行。Orca 重连并重新附加终端。什么都不丢。
