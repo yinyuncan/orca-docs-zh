@@ -1283,6 +1283,11 @@ ${siteFiles.map(rel => {
     '\n</urlset>\n');
   console.log('  Sitemap: ' + sitemapUrls.length + ' urls');
 
+  // ── robots.txt + .nojekyll ────────────────────────────
+  writeOut(path.join(OUT_DIR, 'robots.txt'),
+    'User-agent: *\nAllow: /\nSitemap: ' + SITE_BASE + '/sitemap.xml\n');
+  fs.writeFileSync(path.join(OUT_DIR, '.nojekyll'), '');
+
   // ── Copy static assets (images) into _site/assets ──────
   const ASSETS_DIR = path.join(ROOT, 'assets');
   let assetCount = 0;
