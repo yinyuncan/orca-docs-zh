@@ -627,6 +627,17 @@ body {
   font-size: 13px; pointer-events: none;
 }
 
+.search-kbd {
+  position: absolute; right: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px; font-family: var(--font-sans);
+  color: var(--muted-fg); background: var(--muted);
+  padding: 2px 6px; border-radius: 4px;
+  border: 1px solid var(--border);
+  pointer-events: none; line-height: 1.4;
+}
+.search-input:focus ~ .search-kbd { display: none; }
+
 /* Search results dropdown */
 .search-results {
   display: none; position: absolute; left: 0; right: 0;
@@ -717,7 +728,7 @@ body {
 <aside class="sidebar" id="sidebar">
   <div class="search-box">
     <span class="search-icon">🔍</span>
-    <input type="text" class="search-input" placeholder="搜索文档…" id="searchInput" oninput="filterSidebar(this.value)">
+    <input type="text" class="search-input" placeholder="搜索文档…" id="searchInput" oninput="filterSidebar(this.value)"><kbd class="search-kbd">⌘K</kbd>
     <div class="search-results" id="searchResults"></div>
   </div>
   ${sidebarHtml}
