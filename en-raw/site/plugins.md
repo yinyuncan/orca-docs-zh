@@ -19,6 +19,14 @@ Most installed, one per category
 - **Tiếng Việt cho Orca (dohaidang)** — Translation — Dùng Orca bằng tiếng Việt: trò chuyện AI, cài đặt, Git, SSH và các công cụ làm việc. Gói ngôn ngữ cộng đồng, không chạy mã và không yêu cầu quyền truy cập. 756 installs
 - **Orca Run** — Game — An offline endless runner game in Orca's sidebar, starring a little black-and-white orca. 638 installs
 
+![Orca Midnight plugin cover](/assets/plugins/midnight-theme.webp)
+
+*Orca Midnight — a quiet dark theme tuned for long coding sessions*
+
+![Excalidraw plugin cover](/assets/plugins/excalidraw.webp)
+
+*Excalidraw — draw and edit .excalidraw diagrams in Orca's editor*
+
 ## Newly added
 
 Listed in the last 30 days

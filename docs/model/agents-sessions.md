@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/model/agents-sessions
 
 一个**代理会话**是一个 CLI 代理在一个 worktree 的一个终端中运行。Orca 跟踪其生命周期，让你始终知道哪些会话在工作、哪些空闲——无需点击每个标签页去检查。
 
-*[图：每个 worktree 卡片上的内联代理状态——工作时黄色，完成时绿色]*
+
+![每个 worktree 卡片上的内联代理状态——工作时显示黄色，完成后显示绿色](/assets/posters/agent-statuses.jpg)
+
+*每个 worktree 卡片上的内联代理状态——工作时显示黄色，完成后显示绿色*
 
 ## 状态指示器
 

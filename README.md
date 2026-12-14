@@ -9,10 +9,24 @@ docs/              # 中文文档（按分类组织，与 orca.dev/docs 一一�
 en-raw/             # 英文原文备份（同样按分类组织）
 site/              # 网站页面中文翻译
 en-raw/site/       # 网站页面英文原文备份
+assets/            # 官网图片资源（posters、logo、插件封面等，构建时复制到 _site/assets/）
 build/             # 静态站点构建脚本（Node.js + marked）
 _site/             # 构建输出（GitHub Pages 部署）
 LICENSE            # MIT License
 ```
+
+## 构建与检查
+
+```bash
+cd build && npm install   # 首次
+
+node build/build.js       # 构建 → _site/（含 sitemap.xml、404.html）
+node build/check-links.js        # 内部链接 / 锚点 / 图片 / 复制 Markdown 检查
+node build/check-external.js     # 外部链接 HTTP 状态检查（需联网）
+node build/check-github-links.js # GitHub blob 链接结构性检查（本地，无需联网）
+```
+
+所有检查通过标准：0 broken internal links、0 missing anchors、0 missing images、所有外部链接 200/30x。
 
 ## 文档目录
 
@@ -187,4 +201,14 @@ LICENSE            # MIT License
 ## 来源
 
 - 英文原文：[https://orca.dev/docs](https://orca.dev/docs)（通过 `/docs/raw/*` 获取 Markdown）
+- 图片资源：https://media.orca.dev/docs/posters/ 与 orca.dev 站内资源（已本地化到 `assets/`）
 - 上游仓库：[https://github.com/stablyai/orca](https://github.com/stablyai/orca)
+
+## 站点特性
+
+- 与 orca.dev 设计系统一致的亮/暗主题
+- 侧边栏导航（分组可折叠）+ 右侧目录 + 上一页/下一页
+- 全文搜索（⌘K / Ctrl+K）
+- 文章配图（官网 poster 本地化）+ 图注
+- 面包屑导航、复制 Markdown、在 GitHub 编辑
+- 自定义 404 页面与 sitemap.xml

@@ -21,15 +21,17 @@ Orca **不**出售托管 VPS。远程模式始终使用你控制的机器和云�
 
 安装 Orca，打开项目，创建 worktrees。代理、终端和浏览器在与 UI 相同的机器上运行。
 
-*[图：Local Mac 上的侧边栏 worktrees——每个卡片是一个带自己的代理和分支的 worktree。]*
 
 这是大多数人的默认路径。参见 [你的第一个 3-agent 会话](/docs/start/first-session) 和 [Worktrees](/docs/model/worktrees)。
+
+![Local Mac 上的侧边栏 worktree——每张卡片都是一个带自己的代理和分支的 worktree](/assets/docs-images/ways-to-run-local-sidebar.png)
+
+*Local Mac 上的侧边栏 worktree——每张卡片都是一个带自己的代理和分支的 worktree*
 
 ## 2. SSH targets
 
 将 Orca 指向任何 SSH 主机——更强的 Mac mini、Linux VPS、GPU 盒子、有 SSH 的云沙箱。创建 worktree 时在 **Run on** 下选择该主机。代理和 `git worktree` 在远程运行；编辑器、diff 和 UI 留在你的笔记本上。
 
-*[图：Create worktree → Run on——选择 Local 或已配置的远程主机（此处：通过 SSH 的 openclaw）。]*
 
 **适合的情况：** 远程已有你的仓库、工具和凭据，你想用一个笔记本 Orca 驱动多台机器。
 
@@ -40,6 +42,10 @@ Orca **不**出售托管 VPS。远程模式始终使用你控制的机器和云�
 1. 创建 worktree 并在 **Run on** 下选择 SSH 目标。类型-ahead 列出就绪的主机，以及已连接但尚未为此项目设置好的不可选择的 **setup-needed** 行。
 
 SSH worktrees 可以在 VS Code、Cursor 或 Zed 中通过 Remote SSH 打开，在 SFTP 允许时下载远程文件夹，即使远程无法编译终端原生模块也可用于文件/git。Orca 在首次连接时在主机上设置自己的托管服务器，所以错误的 Node 版本或缺失的构建工具不再阻止连接。详情：[SSH worktrees](/docs/remote/ssh) 和教程 [Work on a remote machine over SSH](/docs/recipes/remote-worktrees)。
+
+![Create worktree → Run on——选择 Local 或已配置的远程主机（此处为通过 SSH 的 openclaw）](/assets/docs-images/ways-to-run-run-on.png)
+
+*Create worktree → Run on——选择 Local 或已配置的远程主机（此处为通过 SSH 的 openclaw）*
 
 ## 3. Remote Orca Servers
 
@@ -80,7 +86,6 @@ orca-ide serve --bind <server-tailscale-ip> --pairing-address <server-tailscale-
 
 人们今天接入的提供商包括 Vercel Sandbox、Fly、Modal、普通 SSH 主机和本地 Docker。连接要么是 **Orca server**（recipe 启动 `orca serve` 并返回配对 URL）要么是 **SSH**（recipe 返回 Orca 拨号的连接详情）。
 
-*[图：Settings → Experimental → Cloud VM——启用 skill，然后让代理为仓库设置 recipe。]*
 
 **适合的情况：** 你想要每个任务干净隔离、一次性计算，或每个代理启动到的标准环境。
 
@@ -103,6 +108,10 @@ Recipes 仅在 `environmentRecipes` 条目在项目 `orca.yaml` 的**主** check
 
 > **BYO cloud——不是 Orca VPS：** Cloud VMs 不给你 Orca 托管的 VPS。你自带提供商（并向该提供商付费）。Orca
 >   运行你的 create/suspend/resume/destroy 脚本并通过它们打印的配对 URL 或 SSH 详情连接。
+
+![Settings → Experimental → Cloud VM——启用 skill，然后让代理为仓库设置 recipe](/assets/docs-images/ways-to-run-per-workspace-env.png)
+
+*Settings → Experimental → Cloud VM——启用 skill，然后让代理为仓库设置 recipe*
 
 ## 如何选择
 

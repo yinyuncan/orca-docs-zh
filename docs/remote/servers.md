@@ -70,9 +70,12 @@ Tailscale 给服务器一个通常以 `100.` 开头的私有地址。Orca 将该
 
 如果 Tailscale 地址缺失，确认 Tailscale 已连接并点击 **Address** 旁边的刷新按钮。
 
-*[图：通过私有网络与另一个客户端分享 Orca 桌面运行时。]*
 
 > **保持访问链接私密：** 配对 URL 授予对此 Orca 运行时的访问。像密码一样对待它，只发送给你打算配对的客户端。
+
+![通过私有网络与另一个客户端分享 Orca 桌面运行时](/assets/docs-images/remote-server-share-desktop.png)
+
+*通过私有网络与另一个客户端分享 Orca 桌面运行时*
 
 ### 2. Add the server on your laptop
 
@@ -87,9 +90,12 @@ Tailscale 给服务器一个通常以 `100.` 开头的私有地址。Orca 将该
 
 你也可以从侧边栏添加：在 add-project 菜单中打开项目主机选择器并选择 **Add remote host… → Add remote server**。该对话框需要 **Name in Orca**。将相同链接粘贴到 **Access link** 并点击 **Save**。
 
-*[图：在客户端上：命名服务器，粘贴其访问链接，添加它。配对代码在此示例中被遮盖。]*
 
 添加服务器保存它而不强制每个新项目在其上。仅在你想让服务器路由的项目、终端、provider 检查和浏览器或移动端交接默认使用该服务器时更改 **Settings → Remote Orca Servers** 中的 **New projects open on**。
+
+![在客户端上：命名服务器、粘贴其访问链接、添加它。此示例中的配对码已遮盖](/assets/docs-images/remote-server-add-client.png)
+
+*在客户端上：命名服务器、粘贴其访问链接、添加它。此示例中的配对码已遮盖*
 
 ## Use the remote server
 

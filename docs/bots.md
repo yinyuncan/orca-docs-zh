@@ -50,7 +50,10 @@ Bot 查看该任务需要什么，立即做一小部分并展示结果。然后�
 
 当 bot 需要你——一个决策、一次登录或一次审批——它会说明，请求在 bot 的 **Home** 页面上 **Needs you** 下等待直到你回答。选择它建议的回复之一，或者用自己的话回答。在其他东西上等待的项目（如 CI、审查或部署）可以显示 **Waiting** 并附上原因。
 
-*[图：Bot 的 Home 页面简化版：首先是需要你处理的，然后是正在进行的，最后是自动化任务。演示数据。]*
+
+![bot 的聊天与它的 Home 面板并排：Home 在「需要你」中列出 1 项、进行中 3 项、计划中 2 项、已完成 2 项，以及 2 个自动化——新 Linear bug 时的「Triage new bugs」和工作日 9:00 的「Morning bug digest」](/assets/docs-images/needs-you.webp)
+
+*bot 的聊天与它的 Home 面板并排：Home 在「需要你」中列出 1 项、进行中 3 项、计划中 2 项、已完成 2 项，以及 2 个自动化——新 Linear bug 时的「Triage new bugs」和工作日 9:00 的「Morning bug digest」*
 
 ## 重新分配项目
 
@@ -68,11 +71,14 @@ Bot 分组可以包含来自此电脑和已配对电脑的 bots。至少一个 b
 
 计划可以是每小时、每天、工作日、每周、cron 或 RRULE。Bot 可以触发的事件取决于你添加的连接器。参见 [Connectors](/docs/bots/connectors) 和 [Scheduled automations](/docs/cli/automations)。
 
-*[图：一个任务可以从 Slack、Linear、GitHub 或计划任务开始。演示数据。]*
 
 > **电脑必须开机：** Bot 在其驻留的电脑醒着且在线时工作。**Keep computer awake**
 >   设置在代理工作时防止空闲休眠；在 Mac 上，合盖仍会休眠。来自 Slack、GitHub 和 Linear 的请求最多等待一天直到电脑回来。要保持
 >   bot 可达，在[已配对 Orca 的服务器](/docs/remote/servers)上运行它并保持该服务器醒着。
+
+![任务到达 bot 的四种方式：#eng 中的 Slack 提及、打了 bot:scout 标签的 Linear issue、GitHub 上失败的 CI 运行，以及工作日 9:00 的定时任务](/assets/docs-images/triggers.webp)
+
+*任务到达 bot 的四种方式：#eng 中的 Slack 提及、打了 bot:scout 标签的 Linear issue、GitHub 上失败的 CI 运行，以及工作日 9:00 的定时任务*
 
 ## 介入
 

@@ -16,7 +16,10 @@ orca skills install --skill orca-cli
 
 参见 [Skills registry & MCP](/docs/cli/skills) 获取每个可安装的 Orca skill（包括 `orca skills install` / `orca skills update`）。
 
-*[图：Orca CLI——从任何 shell 驱动 worktrees、终端和内置浏览器]*
+
+![Orca CLI——在任何 shell 中驱动 worktree、终端与内置浏览器](/assets/posters/orca-cli-demo.jpg)
+
+*Orca CLI——在任何 shell 中驱动 worktree、终端与内置浏览器*
 
 ## Install & verify
 

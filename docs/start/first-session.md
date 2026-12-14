@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/first-session
 
 这是整个文档中最重要的页面。完成后你将拥有三个代理并行运行，各自用不同的方法处理同一个任务，最终发布一个 PR。
 
-*[图：核心流程演示——分屏面板中三个代理，每个 worktree 一个]*
+
+![完整走一遍：三个代理分别在自己的 worktree 中并行推进同一任务，最终交付一个 PR](/assets/posters/orca-split-screen.jpg)
+
+*完整走一遍：三个代理分别在自己的 worktree 中并行推进同一任务，最终交付一个 PR*
 
 ## 1. 添加仓库
 
@@ -16,13 +19,16 @@ Source: https://orca.dev/docs/first-session
 
 点击仓库名称旁边的 **+**。输入任务名称（"fix-login-race" 就行——如果留空，Orca 会用一种海洋生物命名）。
 
-*[图：一键工作区启动器——选择代理或打开空终端。在 Settings 中自定义默认值。]*
 
 启动器打开时预选了你的**默认代理**（可在 [Settings → Agents](/docs/settings/reference) 中配置），或者如果你更喜欢从零开始则为空终端。固定的 worktree 在侧边栏中突出显示，让你实际使用的 worktree 保持可见。
 
 选择一个 **start-from** ref。大多数情况下这是你的 base ref（`origin/main`），但你可以从任何分支或 commit 开始。
 
 Orca 在其管理目录下创建一个真正的 git worktree，checkout 分支并打开它。
+
+![一键工作区启动器——选择一个代理或打开空终端，默认行为可在设置中自定义](/assets/posters/default-agent-opening.jpg)
+
+*一键工作区启动器——选择一个代理或打开空终端，默认行为可在设置中自定义*
 
 ## 3. 选择代理
 

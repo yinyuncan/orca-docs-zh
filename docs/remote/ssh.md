@@ -7,7 +7,10 @@ Orca 可以通过 SSH 在远程机器上驱动代理——适用于长时间运�
 > **四种运行模式之一：** SSH 是将代理放在远程计算上的一种方式。对于本地、自托管服务器和临时 VM，
 >   参见 [Ways to run Orca](/docs/remote/ways-to-run)。
 
-*[图：SSH 远程工作区——代理在远程主机上运行，编辑器和 diff 留在本地]*
+
+![SSH 远程工作区——代理在远程主机上运行，编辑器与 diff 保留在本地](/assets/posters/ssh-demo.jpg)
+
+*SSH 远程工作区——代理在远程主机上运行，编辑器与 diff 保留在本地*
 
 ## 添加 SSH 目标
 

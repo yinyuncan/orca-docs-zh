@@ -6,7 +6,7 @@ Source: https://orca.dev/enterprise
 
 Orca 是并行运行多个编码代理的最佳方式。使用 local-first worktrees、可审查的代理更改和适合你安全模型的部署选项来推广它。
 
-Get in touch Read the docs Used by engineers at
+[联系我们](mailto:jinjing@stably.ai?subject=Orca%20Enterprise) · [阅读文档](https://orca.dev/docs)
 
 ## 安全与合规就绪
 
@@ -44,6 +44,14 @@ Orca 将代理工作保留在你团队已经信任的工程系统中：本地工
 
 推广、数据处理、已批准的提供商和支持路径。部署和安全对话直接与我们的团队进行。
 
-Email us
+[Email us](mailto:jinjing@stably.ai?subject=Orca%20Enterprise)
 
-Orca The agent development environment. Free and open source for macOS, Windows, and Linux.
+---
+
+**产品**：[下载](https://orca.dev/download) · [更新日志](https://orca.dev/changelog) · [插件](https://orca.dev/plugins) · [企业版](https://orca.dev/enterprise) · [文档](https://orca.dev/docs)
+
+**社区**：[GitHub](https://github.com/stablyai/orca) · [Discord](https://discord.gg/fzjDKHxv8Q) · [X](https://x.com/orca_build)
+
+**公司**：[Stably](https://stably.ai) · [隐私政策](https://orca.dev/privacy) · [服务条款](https://orca.dev/terms)
+
+© 2026 Lovecast Inc. d/b/a Stably AI. All rights reserved. Backed by Y Combinator. Built in San Francisco.

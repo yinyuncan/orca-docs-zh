@@ -188,16 +188,96 @@ const SIDEBAR = [
   },
 ];
 
-// ── Link rewriting ──────────────────────────────────────
-// /docs/xxx → #/xxx  (for docsify hash routing)
-// /docs/raw/xxx → strip
+// ── English source headings (en-raw mirrors docs/ 1:1) ──
+// Used to generate heading IDs that match orca.dev anchor slugs, so
+// cross-page #fragment links copied from the English docs still resolve.
 
-function rewriteLinks(html) {
-  // /docs/some/path#anchor → ./some/path.html#anchor
-  // Handles optional #fragment after the path
-  html = html.replace(/\]\(\/docs\/([^)#]+)(#[^)]*)?\)/g, '](./$1.html$2)');
-  // Also handle href="/docs/..."
-  html = html.replace(/href="\/docs\/([^"#]+)(#[^"]*)?"/g, 'href="./$1.html$2"');
+function extractHeadings(enFile) {
+  if (!fs.existsSync(enFile)) return [];
+  const md = readMd(enFile);
+  const out = [];
+  let inFence = false;
+  let fenceMarker = '';
+  for (const line of md.split('\n')) {
+    const fence = line.match(/^\s*(```|~~~)/);
+    if (fence) {
+      if (!inFence) { inFence = true; fenceMarker = fence[1]; }
+      else if (line.trim().startsWith(fenceMarker)) { inFence = false; fenceMarker = ''; }
+      continue;
+    }
+    if (inFence) continue;
+    const m = line.match(/^(#{1,6})\s+(.+?)\s*$/);
+    if (m) out.push({ level: m[1].length, text: m[2].replace(/[*`]/g, '') });
+  }
+  return out;
+}
+
+// ── Link rewriting ──────────────────────────────────────
+// /docs/xxx → {prefix}xxx.html  (prefix = './' at site root, '../' per nesting level)
+// /assets/xxx, /logos/xxx … → {prefix}xxx (static assets copied to _site/)
+// Only paths that start with /docs or a known static root are rewritten;
+// http(s) links are left untouched.
+
+const STATIC_ROOTS = ['assets', 'logos', 'testimonials', 'bots'];
+
+// Official /docs/... URL → local page path. Our docs/ tree restructures some
+// URLs (e.g. /docs/ssh lives at remote/ssh.md), so links copied from the
+// English source must be mapped to the actual built page.
+const URL_TO_FILE = {
+  '': 'start/what-is-orca',
+  'install': 'start/install',
+  'first-session': 'start/first-session',
+  'migrate-from-conductor': 'start/migrate-from-conductor',
+  'terminal': 'terminal/terminal',
+  'ssh': 'remote/ssh',
+  'remote-servers': 'remote/servers',
+  'wsl-hosts': 'remote/wsl-hosts',
+  'ways-to-run': 'remote/ways-to-run',
+  'mobile': 'mobile/companion',
+  'android-apk': 'mobile/android-apk',
+  'notifications': 'notifications/inbox',
+  'activity': 'notifications/activity',
+  'settings': 'settings/reference',
+  'managed-configuration': 'settings/managed-configuration',
+  'telemetry': 'telemetry',
+  'troubleshooting': 'troubleshooting/faq',
+  'github-errors': 'troubleshooting/github-errors',
+  'bots': 'bots',
+};
+
+function urlToPage(urlPath) {
+  const key = urlPath.replace(/^\/docs\//, '').replace(/\/$/, '');
+  return URL_TO_FILE[key] !== undefined ? URL_TO_FILE[key] : key;
+}
+
+// Link target (relative to the current built page) for an official URL
+function officialUrlToHref(urlPath, frag, pageRel) {
+  const file = urlToPage(urlPath);
+  let rel = path.posix.relative(path.posix.dirname(pageRel), file + '.html');
+  if (!rel.startsWith('.')) rel = './' + rel;
+  return rel + (frag || '');
+}
+
+// Link target for a static asset (relative to the current built page)
+function assetToHref(urlPath, pageRel) {
+  let rel = path.posix.relative(path.posix.dirname(pageRel), urlPath.replace(/^\//, ''));
+  if (!rel.startsWith('.')) rel = './' + rel;
+  return rel;
+}
+
+function rewriteLinks(html, prefix = './', pageRel = 'index.html') {
+  // Markdown links: [text](/docs/path#frag)
+  html = html.replace(/\]\((\/docs\/[^)#]+)(#[^)]*)?\)/g,
+    (_, p, frag) => `](${officialUrlToHref(p, frag, pageRel)})`);
+  // Markdown images: ![alt](/assets/…)
+  html = html.replace(/!\[([^\]]*)\]\((\/(?:assets|logos|testimonials|bots)\/[^)\s]+)\)/g,
+    (_, alt, p) => `![${alt}](${assetToHref(p, pageRel)})`);
+  // HTML href/src="/docs/…" or "/assets/…" etc.
+  html = html.replace(/(href|src)="(\/(?:docs|assets|logos|testimonials|bots)\/[^"#]+)(#[^"]*)?"/g,
+    (m, attr, p, frag) => {
+      if (p.startsWith('/docs/')) return `${attr}="${officialUrlToHref(p, frag, pageRel)}"`;
+      return `${attr}="${assetToHref(p, pageRel)}"`;
+    });
   return html;
 }
 
@@ -213,7 +293,7 @@ renderer.code = function({ text, lang }) {
   return `<div class="code-block"><div class="code-lang">${label}</div><pre><code${cls}>${text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre></div>\n`;
 };
 
-function mdToHtml(md) {
+function mdToHtml(md, prefix = './', pageRel = 'index.html') {
   // Extract the "Source:" line from the top (keep it for footer link)
   let sourceUrl = '';
   const srcMatch = md.match(/^Source:\s*(https?:\/\/\S+)\n/m);
@@ -222,7 +302,12 @@ function mdToHtml(md) {
     md = md.replace(/^Source: https?:\/\/[^\n]+\n+/, '');
   }
   let html = marked.parse(md, { renderer });
-  html = rewriteLinks(html);
+  html = rewriteLinks(html, prefix, pageRel);
+  // <p><img …></p> followed by <p><em>caption</em></p> → <figure> with <figcaption>
+  html = html.replace(
+    /<p><img src="([^"]+)" alt="([^"]*)"\s*\/?><\/p>\s*<p><em>([\s\S]*?)<\/em><\/p>/g,
+    '<figure><img src="$1" alt="$2"><figcaption>$3</figcaption></figure>'
+  );
   return { html, sourceUrl };
 }
 
@@ -230,12 +315,19 @@ function mdToHtml(md) {
 
 function pageTemplate(title, content, sidebarHtml, opts = {}) {
   const { isHome = false, noSidebar = false } = opts;
+  const prefix = opts.prefix || './';
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${title} — Orca 中文文档</title>
+<link rel="icon" type="image/svg+xml" href="${prefix}assets/logos/logo.svg">
+<meta name="description" content="Orca 中文文档 — 开源桌面 IDE，并行运行多个 AI 编程代理。${title}">
+<meta property="og:title" content="${title} — Orca 中文文档">
+<meta property="og:description" content="Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理（Claude Code、Codex、Cursor CLI 等）。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -580,6 +672,31 @@ body {
   border: 1px dashed var(--border);
 }
 
+/* ── Figures (posters) ───────────────────────── */
+.content figure {
+  margin: 1.5em 0 1.8em;
+}
+.content figure img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+.content figcaption {
+  font-size: 12.5px; color: var(--muted-fg);
+  text-align: center; margin-top: 8px; line-height: 1.5;
+}
+
+/* ── Breadcrumb ──────────────────────────────── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--muted-fg);
+  padding: 20px 0 0;
+}
+.breadcrumb a { color: var(--muted-fg); text-decoration: none; }
+.breadcrumb a:hover { color: var(--foreground); }
+.breadcrumb .sep { opacity: .6; }
+
 /* ── TOC (right side) ─────────────────────────── */
 .toc {
   position: fixed; top: calc(var(--header-h) + 24px);
@@ -718,14 +835,14 @@ body {
 <header class="site-header">
 <div class="header-inner">
   <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
-  <a href="./index.html" class="logo">
+  <a href="${prefix}index.html" class="logo">
     <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
     Orca 中文文档
     <span class="badge">ZH</span>
   </a>
   <nav class="header-nav">
-    <a href="./index.html" class="always">首页</a>
-    <a href="./start/what-is-orca.html">文档</a>
+    <a href="${prefix}index.html" class="always">首页</a>
+    <a href="${prefix}start/what-is-orca.html">文档</a>
     <a href="https://orca.dev/changelog">更新日志</a>
     <a href="https://orca.dev/download">下载</a>
     <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
@@ -750,6 +867,7 @@ body {
 
 <!-- Content -->
 <main class="content-wrap">
+${opts.breadcrumb ? `<div class="breadcrumb">${opts.breadcrumb}</div>` : ""}
 <div class="content" id="content">
 ${content}
 ${opts.pageNav || ''}
@@ -761,6 +879,9 @@ ${opts.pageNav || ''}
 ${opts.toc ? `<nav class="toc" id="toc"><div class="toc-title">On this page</div>${opts.toc}</nav>` : ''}
 
 <script>
+// ── Site prefix (depth-aware) ──────────────────
+const SITE_PREFIX = "${prefix}";
+
 // ── Theme toggle ────────────────────────────────
 function toggleTheme() {
   const b = document.body;
@@ -812,7 +933,7 @@ let _searchData = null;
 async function loadSearchIndex() {
   if (_searchData) return _searchData;
   try {
-    const r = await fetch('./search-index.json');
+    const r = await fetch(SITE_PREFIX + 'search-index.json');
     _searchData = await r.json();
   } catch(e) { _searchData = []; }
   return _searchData;
@@ -845,7 +966,7 @@ function filterSidebar(q) {
         const end = Math.min(h.s.length, idx + q.length + 80);
         snip = (start > 0 ? '…' : '') + h.s.slice(start, end) + (end < h.s.length ? '…' : '');
       }
-      return '<a class="search-result" href="' + h.u + '">' +
+      return '<a class="search-result" href="' + SITE_PREFIX + h.u + '">' +
         '<div class="search-result-title">' + h.t + '</div>' +
         '<div class="search-result-cat">' + h.c + '</div>' +
         '<div class="search-result-snippet">' + snip + '</div></a>';
@@ -879,7 +1000,7 @@ function filterSidebar(q) {
 async function copyMarkdown(btn) {
   const file = btn.dataset.mdFile;
   try {
-    const r = await fetch("./" + file + ".md");
+    const r = await fetch(SITE_PREFIX + file + ".md");
     if (!r.ok) throw new Error("not found");
     const md = await r.text();
     await navigator.clipboard.writeText(md);
@@ -904,7 +1025,7 @@ document.addEventListener('keydown', e => {
 
 // ── Generate sidebar HTML ───────────────────────────────
 
-function buildSidebar(currentFile) {
+function buildSidebar(currentFile, prefix = './') {
   let html = '';
   for (const group of SIDEBAR) {
     const isOpen = group.items.some(i => i.file === currentFile);
@@ -913,45 +1034,51 @@ function buildSidebar(currentFile) {
     html += `<div class="sidebar-group-items">`;
     for (const item of group.items) {
       const active = item.file === currentFile ? ' active' : '';
-      html += `<a href="./${item.file}.html" class="sidebar-link${active}">${item.text}</a>`;
+      html += `<a href="${prefix}${item.file}.html" class="sidebar-link${active}">${item.text}</a>`;
     }
     html += `</div></div>`;
   }
   return html;
 }
 
+// ── GitHub-style slug (matches fumadocs anchor IDs) ─────
+
+function slugify(text) {
+  return text.toLowerCase()
+    .replace(/[^\w\u4e00-\u9fa5\s-]/g, '')
+    .replace(/\s/g, '-');
+}
+
 // ── Generate TOC from headings ──────────────────────────
 
-function buildToc(html) {
+function buildToc(html, enHeadings = []) {
   const ids = new Set();
+  const re = /<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi;
+  let hi = 0; // index into enHeadings (advances for every heading, any level)
   let toc = '';
-  const re = /<h([23])[^>]*>(.*?)<\/h\1>/gi;
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const level = m[1];
-    let text = m[2].replace(/<[^>]+>/g, '');
-    let id = text.toLowerCase()
-      .replace(/[^\w一-鿿\s-]/g, '')
-      .replace(/\s+/g, '-');
-    // Deduplicate
-    let baseId = id;
+  html = html.replace(re, (match, level, attrs, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    // ID: prefer the English heading slug (official site anchor), else Chinese slug
+    const enH = enHeadings[hi];
+    let id = (enH && String(enH.level) === level) ? slugify(enH.text) : slugify(text);
+    hi++;
+    // Deduplicate (github-slugger style: -1, -2 …)
+    const baseId = id;
     let n = 1;
     while (ids.has(id)) { id = `${baseId}-${++n}`; }
     ids.add(id);
-    // Inject id into the heading in the content HTML
-    html = html.replace(
-      new RegExp(`(<h${level}[^>]*)>(.*?)</h${level}>`, 'i'),
-      `$1 id="${id}">$2</h${level}>`
-    );
-    const cls = level === '3' ? ' class="toc-h3"' : '';
-    toc += `<a href="#${id}"${cls}>${text}</a>`;
-  }
+    if (level === '2' || level === '3') {
+      const cls = level === '3' ? ' class="toc-h3"' : '';
+      toc += `<a href="#${id}"${cls}>${text}</a>`;
+    }
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
   return { html, toc };
 }
 
 // ── Generate page nav (prev/next) ───────────────────────
 
-function buildPageNav(currentFile) {
+function buildPageNav(currentFile, prefix = './') {
   // Flatten sidebar items in order
   const flat = [];
   for (const group of SIDEBAR) {
@@ -963,11 +1090,11 @@ function buildPageNav(currentFile) {
   let nav = '<div class="page-nav">';
   if (idx > 0) {
     const prev = flat[idx - 1];
-    nav += `<a href="./${prev.file}.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">${prev.text}</span></a>`;
+    nav += `<a href="${prefix}${prev.file}.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">${prev.text}</span></a>`;
   }
   if (idx < flat.length - 1) {
     const next = flat[idx + 1];
-    nav += `<a href="./${next.file}.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">${next.text}</span></a>`;
+    nav += `<a href="${prefix}${next.file}.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">${next.text}</span></a>`;
   }
   nav += '</div>';
   return nav;
@@ -986,17 +1113,24 @@ function build() {
   const docFiles = walk(DOCS_DIR);
   for (const rel of docFiles) {
     const noExt = rel.replace(/\.md$/, '');
+    // depth prefix: 'telemetry' → './', 'agents/claude-code' → '../'
+    const depth = noExt.includes('/') ? noExt.split('/').length - 1 : 0;
+    const prefix = depth === 0 ? './' : '../'.repeat(depth);
+    const pageRel = noExt + '.html';
     const md = readMd(path.join(DOCS_DIR, rel));
-    const { html: rawHtml, sourceUrl } = mdToHtml(md);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md, prefix, pageRel);
+
+    // English source headings (en-raw mirrors docs/ 1:1) — used for anchor IDs
+    const enHeadings = extractHeadings(path.join(ROOT, 'en-raw', rel));
 
     // Build TOC + inject heading IDs
-    const result = buildToc(rawHtml);
+    const result = buildToc(rawHtml, enHeadings);
     let html = result.html;
     const tocHtml = result.toc;
 
     const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
-    const sidebarHtml = buildSidebar(noExt);
-    const pageNav = buildPageNav(noExt);
+    const sidebarHtml = buildSidebar(noExt, prefix);
+    const pageNav = buildPageNav(noExt, prefix);
 
     // Source link footer
     // Action bar: source link + copy markdown + edit on github
@@ -1011,7 +1145,14 @@ function build() {
       `</span></div>`;
 
     const outPath = path.join(OUT_DIR, `${noExt}.html`);
+    // Breadcrumb: 首页 › 分类 › 当前页
+    const group = SIDEBAR.find(g => g.items.some(i => i.file === noExt));
+    const breadcrumb = group
+      ? `<a href="${prefix}index.html">首页</a><span class="sep">›</span><a href="${prefix}${group.items[0].file}.html">${group.title}</a><span class="sep">›</span><span>${title}</span>`
+      : undefined;
     writeOut(outPath, pageTemplate(title, html + sourceLink, sidebarHtml, {
+      prefix,
+      breadcrumb,
       toc: tocHtml || undefined,
       pageNav,
     }));
@@ -1023,7 +1164,7 @@ function build() {
   for (const rel of siteFiles) {
     const noExt = rel.replace(/\.md$/, '');
     const md = readMd(path.join(SITE_DIR, rel));
-    const { html: rawHtml, sourceUrl } = mdToHtml(md);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md, './', 'site-' + noExt + '.html');
 
     const result = buildToc(rawHtml);
     let html = result.html;
@@ -1039,7 +1180,8 @@ function build() {
       `</span></div>`;
 
     const outPath = path.join(OUT_DIR, `site-${noExt}.html`);
-    writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar(''), {
+    writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar('', './'), {
+      prefix: './',
       toc: result.toc || undefined,
     }));
     count++;
@@ -1055,11 +1197,15 @@ function build() {
   <p style="color:var(--muted-fg); font-size:1.05em; max-width:580px; margin:0 auto 2.5em; line-height:1.75;">
     Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理。每个任务获得自己的 git worktree、代理终端和浏览器标签页——让你可以在 Claude Code、Codex、Cursor CLI 等之间自由切换，互不干扰。
   </p>
-  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:3.5em;">
+  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:2.5em;">
     <a href="./start/what-is-orca.html" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; background:var(--primary); color:var(--primary-fg); border-radius:8px; text-decoration:none; font-weight:500; font-size:14px;">开始阅读 <span style="opacity:.7">→</span></a>
     <a href="https://orca.dev/download" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">下载 Orca</a>
     <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">GitHub</a>
   </div>
+  <figure style="margin: 0 0 3em;">
+    <img src="./assets/posters/orca-split-screen.jpg" alt="Orca 主界面：worktree 侧边栏、分屏面板中的代理终端与 diff 视图" style="display:block; width:100%; height:auto; border-radius:var(--radius); border:1px solid var(--border);">
+    <figcaption style="font-size:12.5px; color:var(--muted-fg); text-align:center; margin-top:8px;">Orca 主界面：worktree 侧边栏、分屏面板中的代理终端与 diff 视图</figcaption>
+  </figure>
 </div>
 
 <div style="margin-bottom:3em;">
@@ -1109,11 +1255,49 @@ ${siteFiles.map(rel => {
       const title = (md.match(/^#\s+(.+)/m) || [, item.text])[1];
       const body = md.replace(/^#\s+.+\n/m, '').replace(/^Source:.*\n/m, '').replace(/```[\s\S]*?```/g, '').replace(/\n+/g, ' ').trim();
       const snippet = body.slice(0, 200);
-      searchIndex.push({ t: title, u: './' + item.file + '.html', c: group.title, s: snippet });
+      searchIndex.push({ t: title, u: item.file + '.html', c: group.title, s: snippet });
     }
   }
   writeOut(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchIndex));
   console.log('  Search index: ' + searchIndex.length + ' entries');
+
+  // ── 404 page ───────────────────────────────────────────
+  writeOut(path.join(OUT_DIR, '404.html'), pageTemplate('页面未找到', `
+<div style="text-align:center; padding:72px 0 64px;">
+  <h1 style="border:none; font-size:3.2em; margin-bottom:.3em; letter-spacing:-.03em;">404</h1>
+  <p style="color:var(--muted-fg); font-size:1.05em; margin-bottom:2.2em;">页面未找到——它可能已被移动、重命名或删除。</p>
+  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+    <a href="./index.html" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; background:var(--primary); color:var(--primary-fg); border-radius:8px; text-decoration:none; font-weight:500; font-size:14px;">返回首页</a>
+    <a href="./start/what-is-orca.html" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">开始阅读文档</a>
+    <a href="https://orca.dev/docs" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">英文官网 ↗</a>
+  </div>
+</div>`, buildSidebar(''), { prefix: './' }));
+
+  // ── sitemap.xml ────────────────────────────────────────
+  const SITE_BASE = 'https://yinyuncan.github.io/orca-docs-zh';
+  const sitemapUrls = ['./', ...docFiles.map(f => './' + f.replace(/\.md$/, '.html')),
+    ...siteFiles.map(f => './site-' + f.replace(/\.md$/, '.html'))];
+  writeOut(path.join(OUT_DIR, 'sitemap.xml'),
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    sitemapUrls.map(u => `<url><loc>${SITE_BASE}${u.slice(1)}</loc></url>`).join('\n') +
+    '\n</urlset>\n');
+  console.log('  Sitemap: ' + sitemapUrls.length + ' urls');
+
+  // ── Copy static assets (images) into _site/assets ──────
+  const ASSETS_DIR = path.join(ROOT, 'assets');
+  let assetCount = 0;
+  if (fs.existsSync(ASSETS_DIR)) {
+    const copyDir = (src, dest) => {
+      for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+        const s = path.join(src, entry.name);
+        const d = path.join(dest, entry.name);
+        if (entry.isDirectory()) { fs.mkdirSync(d, { recursive: true }); copyDir(s, d); }
+        else { fs.copyFileSync(s, d); assetCount++; }
+      }
+    };
+    copyDir(ASSETS_DIR, path.join(OUT_DIR, 'assets'));
+  }
+  console.log('  Copied ' + assetCount + ' asset files');
 
   // ── Copy raw .md files into _site for the copy button ──
   let mdCount = 0;

@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/agents/codex-hot-swap
 
 运行多个 Codex 账户以最大化 token 很常见。Orca 让你添加每个账户一次，然后一键热切换活跃账户，无需重新登录或编辑配置。同样的流程也适用于 Claude Code 账户。
 
-*[图：状态栏中的 Codex 账户切换器下拉菜单]*
+
+![状态栏中的 Codex 账户切换下拉框](/assets/posters/codex-account-switcher.jpg)
+
+*状态栏中的 Codex 账户切换下拉框*
 
 ## 添加账户
 

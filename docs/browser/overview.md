@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/browser/overview
 
 每个 Orca worktree 都有自己的浏览器。它是一个真正的 Chromium 窗口——地址栏、历史、devtools——嵌入在面板中。标签页限定到 worktree，所以你正在构建的应用不会妨碍你的其他工作。
 
-*[图：按 worktree 的浏览器面板，带地址栏和标签栏]*
+
+![按 worktree 划分的浏览器面板，带地址栏与标签页栏](/assets/posters/orca-design-mode.jpg)
+
+*按 worktree 划分的浏览器面板，带地址栏与标签页栏*
 
 ## 控件
 
@@ -26,7 +29,10 @@ Orca 快捷键、分屏焦点和鼠标 back/forward 按钮在页面有焦点时�
 
 标签页按 worktree 过滤。切换 worktree 恢复该 worktree 的浏览器标签页和滚动位置。
 
-*[图：按 worktree 的浏览器标签页带持久会话——一键从 Chrome、Edge 或 Vivaldi 导入 cookies。Google 登录不导入；直接在 Orca 中登录 Google。]*
+
+![按 worktree 的浏览器标签页保持持久会话——一键即可从 Chrome、Edge 或 Vivaldi 导入 cookie（不会导入 Google 登录，请在 Orca 中直接登录 Google）](/assets/posters/browser-2-demo.jpg)
+
+*按 worktree 的浏览器标签页保持持久会话——一键即可从 Chrome、Edge 或 Vivaldi 导入 cookie（不会导入 Google 登录，请在 Orca 中直接登录 Google）*
 
 ## Memory Saver
 
@@ -81,7 +87,10 @@ Memory Saver 默认在四小时不可见后释放符合条件的浏览器页面�
 
 浏览器也可以通过 [Orca CLI](/docs/cli/overview) 被代理脚本化——`orca snapshot`、`orca click`、`orca fill` 等。相同的浏览器你与之交互，相同的标签页。
 
-*[图：代理通过 CLI 驱动 Orca 的内置浏览器——相同的标签页，相同的会话]*
+
+![代理通过 CLI 驱动 Orca 内置浏览器——相同的标签页，相同的会话](/assets/posters/orca-browser-use.jpg)
+
+*代理通过 CLI 驱动 Orca 内置浏览器——相同的标签页，相同的会话*
 
 ## 下一步
 

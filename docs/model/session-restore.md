@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/model/session-restore
 
 当你关闭 Orca 时，下次启动会重新激活整个工作区：每个打开的 worktree、每个终端分屏、每个面板中的回滚缓冲区，以及你之前聚焦的标签页。你不应该需要记住哪些代理在哪些分支上运行——那是 Orca 的工作。
 
-*[图：重启 Orca，会话——终端、分屏、回滚、聚焦的标签页——完好回来。]*
+
+![重启 Orca 后，会话原样恢复——终端、分屏、回滚历史与焦点标签页](/assets/posters/session-that-survives-restart.jpg)
+
+*重启 Orca 后，会话原样恢复——终端、分屏、回滚历史与焦点标签页*
 
 ## 恢复内容
 

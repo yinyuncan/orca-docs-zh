@@ -4,7 +4,10 @@ Source: https://orca.dev/docs
 
 Orca 是一个桌面 IDE，用于并行运行多个 AI 编程代理。每个任务都有自己的 git worktree、自己的代理终端和自己的浏览器标签页——让你可以在 Claude Code、Codex、Cursor CLI 等工具之间分配工作，无需 stash、切换分支或打断心流。
 
-*[图：Orca 主窗口：worktree 侧边栏、分屏面板中的代理终端和 diff 视图]*
+
+![Orca 主界面：worktree 侧边栏、代理终端分屏面板与 diff 视图](/assets/posters/orca-split-screen.jpg)
+
+*Orca 主界面：worktree 侧边栏、代理终端分屏面板与 diff 视图*
 
 ## 何时使用 Orca
 
