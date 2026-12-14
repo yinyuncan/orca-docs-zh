@@ -524,6 +524,20 @@ body {
 }
 .source-link a:hover { color: var(--foreground); }
 
+.source-actions {
+  display: inline-flex; gap: 8px; margin-left: 16px;
+}
+.action-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; font-size: 12.5px; font-family: var(--font-sans);
+  color: var(--muted-fg); background: var(--muted);
+  border: 1px solid var(--border); border-radius: 5px;
+  cursor: pointer; text-decoration: none; transition: all .15s;
+}
+.action-btn:hover {
+  color: var(--foreground); border-color: var(--ring);
+}
+
 /* ── Tables ───────────────────────────────────── */
 .content table {
   width: 100%; border-collapse: collapse;
@@ -860,6 +874,22 @@ function filterSidebar(q) {
   headings.forEach(h => obs.observe(h.el));
 })();
 
+
+// ── Copy Markdown ───────────────────────────────
+async function copyMarkdown(btn) {
+  const file = btn.dataset.mdFile;
+  try {
+    const r = await fetch("./" + file + ".md");
+    if (!r.ok) throw new Error("not found");
+    const md = await r.text();
+    await navigator.clipboard.writeText(md);
+    btn.textContent = "已复制 ✓";
+    setTimeout(() => { btn.textContent = "复制 Markdown"; }, 2000);
+  } catch(e) {
+    btn.textContent = "失败";
+    setTimeout(() => { btn.textContent = "复制 Markdown"; }, 2000);
+  }
+}
 // ── Keyboard shortcut for search ────────────────
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -969,9 +999,16 @@ function build() {
     const pageNav = buildPageNav(noExt);
 
     // Source link footer
-    const sourceLink = sourceUrl
-      ? `<div class="source-link"><a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a></div>`
-      : '';
+    // Action bar: source link + copy markdown + edit on github
+    const ghBase = "https://github.com/yinyuncan/orca-docs-zh/blob/main/docs";
+    const rawBase = "https://orca.dev/docs/raw";
+    const mdFile = noExt.replace(/\/$/, "");
+    const sourceLink = `<div class="source-link">` +
+      (sourceUrl ? `<a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a>` : "") +
+      `<span class="source-actions">` +
+      `<button class="action-btn" onclick="copyMarkdown(this)" data-md-file="${mdFile}">复制 Markdown</button>` +
+      `<a class="action-btn" href="${ghBase}/${mdFile}.md" target="_blank" rel="noopener">在 GitHub 编辑</a>` +
+      `</span></div>`;
 
     const outPath = path.join(OUT_DIR, `${noExt}.html`);
     writeOut(outPath, pageTemplate(title, html + sourceLink, sidebarHtml, {
@@ -992,9 +1029,14 @@ function build() {
     let html = result.html;
 
     const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
-    const sourceLink = sourceUrl
-      ? `<div class="source-link"><a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a></div>`
-      : '';
+    const ghSiteBase = "https://github.com/yinyuncan/orca-docs-zh/blob/main/site";
+    const mdFileS = noExt.replace(/\/$/, "");
+    const sourceLink = `<div class="source-link">` +
+      (sourceUrl ? `<a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a>` : "") +
+      `<span class="source-actions">` +
+      `<button class="action-btn" onclick="copyMarkdown(this)" data-md-file="site/${mdFileS}">复制 Markdown</button>` +
+      `<a class="action-btn" href="${ghSiteBase}/${mdFileS}.md" target="_blank" rel="noopener">在 GitHub 编辑</a>` +
+      `</span></div>`;
 
     const outPath = path.join(OUT_DIR, `site-${noExt}.html`);
     writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar(''), {
@@ -1072,6 +1114,22 @@ ${siteFiles.map(rel => {
   }
   writeOut(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchIndex));
   console.log('  Search index: ' + searchIndex.length + ' entries');
+
+  // ── Copy raw .md files into _site for the copy button ──
+  let mdCount = 0;
+  for (const rel of docFiles) {
+    const dest = path.join(OUT_DIR, rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(DOCS_DIR, rel), dest);
+    mdCount++;
+  }
+  for (const rel of siteFiles) {
+    const dest = path.join(OUT_DIR, 'site', rel);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(path.join(SITE_DIR, rel), dest);
+    mdCount++;
+  }
+  console.log("  Copied " + mdCount + " .md files");
 
   console.log(`✅ Built ${count} pages → _site/`);
 }
