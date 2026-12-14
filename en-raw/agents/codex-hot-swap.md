@@ -8,7 +8,7 @@ Running multiple Codex accounts to maximize tokens is common. Orca lets you add 
 
 ## Add accounts
 
-1. Open [Settings → AI Provider Accounts → Codex](/docs/settings#ai-provider-accounts).
+1. Open [Settings → AI Provider Accounts → Codex](/docs/settings/reference#ai-provider-accounts).
 1. Click **Add Account** and finish the Codex sign-in in your browser.
 1. Repeat for each account. Every account Orca adds keeps its own sign-in context, so adding one never signs another out.
 
@@ -38,7 +38,7 @@ For managed Codex accounts, Orca mirrors settings from your real `~/.codex/confi
 - Manual account changes leave existing Codex terminal processes on their current account until restart. Chats switch on their next message; automatic limit switching can restart eligible terminals and workers for you.
 - Usage readouts in the status bar follow the currently-active account.
 - The restart chip preserves the active account at the time of restart.
-- Accounts belong to the machine that runs the agent. On a [Remote Orca Server](/docs/remote-servers), add them on that server.
+- Accounts belong to the machine that runs the agent. On a [Remote Orca Server](/docs/remote/servers), add them on that server.
 
 ## Other providers
 

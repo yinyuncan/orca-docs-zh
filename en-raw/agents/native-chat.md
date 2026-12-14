@@ -16,7 +16,7 @@ During first-run onboarding you can choose Chat UI or Terminal, select an agent,
 
 ## Structured chat
 
-Structured chat is available for eligible sessions on local macOS, Linux, and native Windows, and for workspaces on a paired [Remote Orca Server](/docs/remote-servers) that owns them. WSL and SSH sessions continue to use terminal-backed Chat UI, and agents without a structured implementation stay on the terminal. Existing terminal sessions remain terminal sessions.
+Structured chat is available for eligible sessions on local macOS, Linux, and native Windows, and for workspaces on a paired [Remote Orca Server](/docs/remote/servers) that owns them. WSL and SSH sessions continue to use terminal-backed Chat UI, and agents without a structured implementation stay on the terminal. Existing terminal sessions remain terminal sessions.
 
 ### Agent-specific requirements & behavior
 
@@ -35,7 +35,7 @@ Structured chat is available for eligible sessions on local macOS, Linux, and na
 
 The **Use your shell environment** setting controls the variables passed to new or resumed structured chats. It is on by default, so they receive exports from your login shell. Turn it off to allow only selected variable names in addition to basic shell variables such as `PATH`, locale, and `SSH_AUTH_SOCK`. Terminal-backed chat continues to use its terminal shell.
 
-Structured chats launch the agent with the **Command** and **Arguments** saved for that agent under [Settings → Agents](/docs/settings#agents). Set the chat font, text size, code size, width, and contrast for structured chats under [Settings → Chat UI](/docs/settings#chat), or turn on **Match terminal interface** to follow your terminal's font and colors — including later theme changes. **Inline visuals** in that pane lets an agent draw charts, diagrams, and mockups inside a reply, on desktop and phone; you can open a visual in its own tab when you want more room, and Mermaid diagrams follow the chat's theme in dark mode.
+Structured chats launch the agent with the **Command** and **Arguments** saved for that agent under [Settings → Agents](/docs/settings/reference#agents). Set the chat font, text size, code size, width, and contrast for structured chats under [Settings → Chat UI](/docs/settings/reference#chat), or turn on **Match terminal interface** to follow your terminal's font and colors — including later theme changes. **Inline visuals** in that pane lets an agent draw charts, diagrams, and mockups inside a reply, on desktop and phone; you can open a visual in its own tab when you want more room, and Mermaid diagrams follow the chat's theme in dark mode.
 
 Under **Settings → Agents**, choose **Manual**, **Auto**, or **Yolo** for new Claude and Codex terminal and structured-chat sessions. **Auto** lets supported agents approve routine actions themselves; use **Other agents** to choose Manual or Yolo for agents without Auto support. An existing chat keeps its own mode when you change the default or switch models.
 
@@ -54,7 +54,7 @@ In a structured chat, hover the last reply in a finished turn and choose **Fork 
 
 Use `/fork` to fork from the latest response. In supported chats, use `/btw` or `/side` to ask a side question in a fork beside the original chat while it keeps running. The composer marks the draft with a **Side chat** pill. Chats that open or push to a pull request can show its CI result in the conversation.
 
-In a Claude or Codex structured chat, choose `/plan` from the slash menu to enter **Plan** mode. The choice applies to the next fresh turn and stays with the chat when you reopen it. Use the Plan pill's exit action to return to Build; Codex also offers `/default`. Plan mode and permissions are separate, so choose the permission level appropriate for the work. See [Settings → Chat UI](/docs/settings#chat) for chat preferences.
+In a Claude or Codex structured chat, choose `/plan` from the slash menu to enter **Plan** mode. The choice applies to the next fresh turn and stays with the chat when you reopen it. Use the Plan pill's exit action to return to Build; Codex also offers `/default`. Plan mode and permissions are separate, so choose the permission level appropriate for the work. See [Settings → Chat UI](/docs/settings/reference#chat) for chat preferences.
 
 ## Continue a conversation in chat or the terminal
 
@@ -138,17 +138,17 @@ Structured chat keeps delegated and background work visible while the main turn 
 - When a turn settles, its header can summarize the unique files changed and their additions/deletions. Expand it to reveal the existing diff cards. Answered approval and question cards remain as receipts showing your selected answer.
 - A finished turn collapses to its answer. If the agent reports a failed turn, the turn ends instead of continuing to show as running.
 
-When a structured chat finishes successfully in the background, Orca marks its tab and workspace unread. This does not send a desktop notification or sound. See [Notifications & Inbox](/docs/notifications) for the other attention controls.
+When a structured chat finishes successfully in the background, Orca marks its tab and workspace unread. This does not send a desktop notification or sound. See [Notifications & Inbox](/docs/notifications/inbox) for the other attention controls.
 
 When you select a skill from the slash-command picker, it stays visible as a pill in the draft. A skill name you type or paste manually remains ordinary text. See [Orca skills](/docs/cli/skills) for installation and updates.
 
 ## Questions from the agent
 
-When Claude shows an **AskUserQuestion** (or similar structured permission/question card), Chat UI renders the question card in the transcript so you can answer from the composer path instead of treating it as a collapsed tool call. Confirm with **Submit** on the card. That includes agents running on a paired [Remote Orca Server](/docs/remote-servers) / headless host — not only local panes.
+When Claude shows an **AskUserQuestion** (or similar structured permission/question card), Chat UI renders the question card in the transcript so you can answer from the composer path instead of treating it as a collapsed tool call. Confirm with **Submit** on the card. That includes agents running on a paired [Remote Orca Server](/docs/remote/servers) / headless host — not only local panes.
 
 ## Availability
 
-Chat UI ships on desktop for supported local and remote (paired server) agent sessions. The available agents and actions depend on the execution host and client capabilities; an older paired host or an unsupported launch can still open in the terminal. The [mobile companion](/docs/mobile) reuses chat-style transcript patterns for paired sessions; the desktop menu steps above describe the desktop app.
+Chat UI ships on desktop for supported local and remote (paired server) agent sessions. The available agents and actions depend on the execution host and client capabilities; an older paired host or an unsupported launch can still open in the terminal. The [mobile companion](/docs/mobile/companion) reuses chat-style transcript patterns for paired sessions; the desktop menu steps above describe the desktop app.
 
 > **Chat or terminal:** Chat shows the conversation: messages, tool activity, visuals and file links. The terminal shows
 >   everything the agent prints, including every status line. Both are fully supported, and you can

@@ -15,7 +15,7 @@ Conductor 和 Orca 共享相同的模型：每个任务都有自己的 git workt
 | Workspace                                 | [Worktree](/docs/model/worktrees)——自己的分支、文件和代理终端                                                                                     |
 | `~/conductor/workspaces/<repo>/<name>`    | 在 Orca 中显示在原位置（默认隐藏）；新的 Orca 工作区放在 Orca 的工作区文件夹中                                                                     |
 | `conductor.json` setup 和 archive 脚本     | `orca.yaml` 中的 `scripts.setup` 和 `scripts.archive`                                                                                             |
-| Run 按钮和 actions                        | [Quick Commands](/docs/terminal#quick-commands)——一键打开终端标签页并运行                                                                          |
+| Run 按钮和 actions                        | [Quick Commands](/docs/terminal/terminal#quick-commands)——一键打开终端标签页并运行                                                                          |
 | `CONDUCTOR_ROOT_PATH`                     | `ORCA_ROOT_PATH`——Orca 仍为 setup 和 archive 脚本设置 `CONDUCTOR_ROOT_PATH`                                                                       |
 | `CONDUCTOR_WORKSPACE_PATH`                | `ORCA_WORKTREE_PATH`                                                                                                                               |
 | `CONDUCTOR_WORKSPACE_NAME`                | `ORCA_WORKSPACE_NAME`                                                                                                                              |
@@ -91,9 +91,9 @@ scripts:
 
 ### Run 按钮和 actions：Quick Commands
 
-Conductor 的 Run 按钮和命名 actions 变为 [Quick Commands](/docs/terminal#quick-commands)。每个保存一次——一个标签和命令，如 `bun dev` 或 `bun test`——在 **Settings → Quick Commands** 中用 **Add Command**，或在 worktree 标签栏的 Quick Commands 菜单中用 **+ Command**。选择 **Project** 范围仅在此仓库的 worktrees 中显示，或 **Global** 在所有仓库中显示。
+Conductor 的 Run 按钮和命名 actions 变为 [Quick Commands](/docs/terminal/terminal#quick-commands)。每个保存一次——一个标签和命令，如 `bun dev` 或 `bun test`——在 **Settings → Quick Commands** 中用 **Add Command**，或在 worktree 标签栏的 Quick Commands 菜单中用 **+ Command**。选择 **Project** 范围仅在此仓库的 worktrees 中显示，或 **Global** 在所有仓库中显示。
 
-从任何 worktree 标签栏的 Quick Commands 按钮运行：Orca 在该 worktree 中打开一个新的终端标签页并运行它。右键点击终端可改为将命令插入其中。同一个列表也在 [Orca mobile](/docs/mobile#quick-commands) 上，并且在 [Remote Orca Server](/docs/remote/servers) 上的 worktrees 中也能工作。
+从任何 worktree 标签栏的 Quick Commands 按钮运行：Orca 在该 worktree 中打开一个新的终端标签页并运行它。右键点击终端可改为将命令插入其中。同一个列表也在 [Orca mobile](/docs/mobile/companion#quick-commands) 上，并且在 [Remote Orca Server](/docs/remote/servers) 上的 worktrees 中也能工作。
 
 ### 变量和端口
 

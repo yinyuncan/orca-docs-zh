@@ -9,7 +9,7 @@ Source: https://orca.dev/docs/cli/reference
 在 [Settings → General → Orca CLI](/docs/settings/reference) 下注册 CLI，然后检查它是否能到达 Orca。
 
 > **On Linux the command is orca-ide：** GNOME Orca（大多数 GNOME 桌面附带的屏幕阅读器）已经拥有 `/usr/bin/orca`，
->   所以 Orca 的 Linux CLI 安装为 `orca-ide`。不要用 `command -v orca` 检查：它在 GNOME 桌面上成功并解析到屏幕阅读器而非 Orca。本页全程写 `orca`——在 Linux 上读作 `orca-ide`。参见 [Install → Linux](/docs/install#linux)。
+>   所以 Orca 的 Linux CLI 安装为 `orca-ide`。不要用 `command -v orca` 检查：它在 GNOME 桌面上成功并解析到屏幕阅读器而非 Orca。本页全程写 `orca`——在 Linux 上读作 `orca-ide`。参见 [Install → Linux](/docs/start/install#linux)。
 
 在 macOS 和 Windows 上：
 
@@ -85,7 +85,7 @@ orca serve restore resume --json
 
 `orca serve` 在前台启动运行时服务器而不打开桌面窗口。用于 [Remote Orca Servers](/docs/remote/servers) 或无头环境，用 `Ctrl-C` 停止。它接受来自 localhost、LAN 和 Tailscale 地址的客户端；添加 `--allow-public` 也接受公共互联网地址。使用 `--bind <literal-ip>` 选择监听接口；`--pairing-address` 更改向客户端广告的地址。
 
-`orca serve --supervise` 用于服务管理器：服务器以递增延迟重启自身而非在停止时退出、在更新替换应用时等待，并在重复失败后放弃。`orca serve service install` 写入每用户 LaunchAgent（macOS）或 systemd user unit（Linux）为此 profile 运行 `orca serve --supervise --no-pairing`；`orca serve service status` 报告是否在运行，`orca serve service uninstall` 停止并移除它。`orca serve restore resume` 清除自动终端恢复的暂停并列出较旧客户端请求的恢复。这些在 Windows 上尚不可用，服务和监督命令需要机器上安装的 Orca 应用。参见 [Remote Orca Servers → `orca serve` as a service](/docs/remote-servers#orca-serve-as-a-service)。
+`orca serve --supervise` 用于服务管理器：服务器以递增延迟重启自身而非在停止时退出、在更新替换应用时等待，并在重复失败后放弃。`orca serve service install` 写入每用户 LaunchAgent（macOS）或 systemd user unit（Linux）为此 profile 运行 `orca serve --supervise --no-pairing`；`orca serve service status` 报告是否在运行，`orca serve service uninstall` 停止并移除它。`orca serve restore resume` 清除自动终端恢复的暂停并列出较旧客户端请求的恢复。这些在 Windows 上尚不可用，服务和监督命令需要机器上安装的 Orca 应用。参见 [Remote Orca Servers → `orca serve` as a service](/docs/remote/servers#orca-serve-as-a-service)。
 
 ## Repos
 
@@ -554,7 +554,7 @@ orca environment stop --environment <selector> --yes --json
 orca environment forget --environment <selector> --yes --json
 ```
 
-`--environment` 命名此机器通过 SSH 部署的托管 Orca 服务器（与 **Settings → Managed servers** 相同的操作）；`stop` 退役服务器，`forget` 取消链接主机已消失的服务器。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
+`--environment` 命名此机器通过 SSH 部署的托管 Orca 服务器（与 **Settings → Managed servers** 相同的操作）；`stop` 退役服务器，`forget` 取消链接主机已消失的服务器。参见 [SSH worktrees → Managed Orca server](/docs/remote/ssh#managed-orca-server)。
 
 Remote runtime environments：
 

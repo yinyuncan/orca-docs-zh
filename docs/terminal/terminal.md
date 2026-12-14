@@ -181,6 +181,6 @@ Orca 广告 kitty keyboard protocol，所以终端应用看到真正的 `Shift+E
 
 Quick Commands 保存你经常运行的终端命令，如 `npm run dev`、`pnpm test` 或项目特定的设置脚本。它们还可以为 Claude 和 Codex 等启动时提示代理保存可复用的代理提示。从 **Settings → Quick Commands** 或标签栏的 **Add command** 按钮创建它们，然后从 worktree 标签栏中的 Quick Commands 分割按钮或终端上下文菜单运行它们。
 
-每个命令有标签、命令文本和范围。使用 **Global** 用于处处适用的命令，或使用 **Project** 仅在特定仓库的 worktrees 中显示命令。标签栏按钮打开新终端标签页并运行命令；终端上下文菜单可以将命令插入当前终端。使用命令行的复制控件（Settings 列表、标签栏菜单或[移动端 Quick Commands](/docs/mobile#quick-commands)）将命令体放到剪贴板上。
+每个命令有标签、命令文本和范围。使用 **Global** 用于处处适用的命令，或使用 **Project** 仅在特定仓库的 worktrees 中显示命令。标签栏按钮打开新终端标签页并运行命令；终端上下文菜单可以将命令插入当前终端。使用命令行的复制控件（Settings 列表、标签栏菜单或[移动端 Quick Commands](/docs/mobile/companion#quick-commands)）将命令体放到剪贴板上。
 
 当你与已配对的 [Remote Orca Server](/docs/remote/servers)（或其他执行主机）一起工作时，选择器可以并排显示 **local and remote** 集合，按主机标注（例如 _Local Mac_ 和 _Orca Server_）。**Saved on** 是命令存储的位置；运行命令仍在调用它的终端或工作区中执行——所以客户端拥有的命令可以在远程 worktree 内运行。不广告多主机 Quick Commands 的较旧服务器回退到仅本地列表。

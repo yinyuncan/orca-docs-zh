@@ -5,13 +5,13 @@ Source: https://orca.dev/docs/ssh
 Orca can drive agents on remote machines over SSH — useful for long-running builds, GPU boxes, or any environment where your laptop isn't the right place to run the work.
 
 > **One of four run modes:** SSH is one way to put agents on remote compute. For local, self-hosted servers, and ephemeral VMs,
->   see [Ways to run Orca](/docs/ways-to-run).
+>   see [Ways to run Orca](/docs/remote/ways-to-run).
 
 *[Figure: SSH remote workspace — agents run on the remote host, the editor and diff stay local]*
 
 ## Add an SSH target
 
-1. Open [Settings → SSH](/docs/settings).
+1. Open [Settings → SSH](/docs/settings/reference).
 1. Click **Add Target**. The host form opens in a modal (not inline under the list), so Host, Advanced, and Save stay reachable even with a long host list. Edit uses the same dialog and shows the target label plus `user@host:port`.
 1. Fill in host, user, port, and optional identity file — or open the **OpenSSH config** picker in the same dialog to search `~/.ssh/config` (including `Include`d files), pick one host, and prefill the form. Hosts already saved in Orca show an **In Orca** badge. You can still import hosts in bulk from config when that flow is available.
 1. If the key is passphrase-protected, Orca will prompt the first time.
@@ -59,7 +59,7 @@ If the built-in client and host have no compatible SSH algorithm, Orca retries t
 
 ## Status
 
-Remote worktrees show a chip with live SSH status — green connected, yellow reconnecting, red disconnected. While an SSH host is still connecting, Orca can list workspaces from **persisted local metadata** so the sidebar is not empty until the live provider comes up; those rows refresh to authoritative remote state once the connection settles. Disconnects don't kill running agents; Orca reconnects and re-attaches, replaying scrolling output and restoring full-screen app panes from their rendered frame instead of returning them blank or fragmented. Keystrokes you type while a restored SSH terminal reattaches are kept, not dropped. When a host drops, the affected workspace card can show an inline **Connect** / reconnect control so you can recover without opening a terminal overlay or hunting the status bar. If an SSH connection drops with a "Multiplexer disposed" style failure, Orca recovers automatically instead of leaving the pane stuck until you restart. Agent status (working / idle / blocked) propagates over SSH the same way it does locally, so the sidebar and [Agents feed](/docs/activity) reflect remote agents in real time.
+Remote worktrees show a chip with live SSH status — green connected, yellow reconnecting, red disconnected. While an SSH host is still connecting, Orca can list workspaces from **persisted local metadata** so the sidebar is not empty until the live provider comes up; those rows refresh to authoritative remote state once the connection settles. Disconnects don't kill running agents; Orca reconnects and re-attaches, replaying scrolling output and restoring full-screen app panes from their rendered frame instead of returning them blank or fragmented. Keystrokes you type while a restored SSH terminal reattaches are kept, not dropped. When a host drops, the affected workspace card can show an inline **Connect** / reconnect control so you can recover without opening a terminal overlay or hunting the status bar. If an SSH connection drops with a "Multiplexer disposed" style failure, Orca recovers automatically instead of leaving the pane stuck until you restart. Agent status (working / idle / blocked) propagates over SSH the same way it does locally, so the sidebar and [Agents feed](/docs/notifications/activity) reflect remote agents in real time.
 
 ## Sessions across app close
 
@@ -141,7 +141,7 @@ Install the tools, then reconnect so Orca can build native modules.
 
 ## Windows hosts
 
-Orca can use a Windows PC as an SSH host. OpenSSH Server needs Windows 10 build 1809 or later, or Windows Server 2019 or later. If that PC already runs the Orca desktop app, a [Remote Orca Server](/docs/remote-servers) is usually simpler, because it needs no OpenSSH Server setup. To use SSH instead, prepare the PC once. Microsoft's [Get started with OpenSSH for Windows](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse) covers each step in more detail.
+Orca can use a Windows PC as an SSH host. OpenSSH Server needs Windows 10 build 1809 or later, or Windows Server 2019 or later. If that PC already runs the Orca desktop app, a [Remote Orca Server](/docs/remote/servers) is usually simpler, because it needs no OpenSSH Server setup. To use SSH instead, prepare the PC once. Microsoft's [Get started with OpenSSH for Windows](https://learn.microsoft.com/windows-server/administration/openssh/openssh_install_firstuse) covers each step in more detail.
 
 ### 1. Install OpenSSH Server
 

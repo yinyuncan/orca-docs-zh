@@ -10,7 +10,7 @@ This page covers the errors you’ll see most often and how to fix them.
 
 | What you see                                                                     | Likely cause                                                | First thing to try                                                                                               |
 | -------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| “GitHub is rate-limiting requests” / “rate limit exceeded (core)” or “(graphql)” | GitHub REST (core) or GraphQL quota exhausted for your user | Wait for reset; stop extra `gh` / agent / Orca usage; check [Settings → Git → GitHub API Budget](/docs/settings) |
+| “GitHub is rate-limiting requests” / “rate limit exceeded (core)” or “(graphql)” | GitHub REST (core) or GraphQL quota exhausted for your user | Wait for reset; stop extra `gh` / agent / Orca usage; check [Settings → Git → GitHub API Budget](/docs/settings/reference) |
 | “GitHub authentication is unavailable” / `gh auth` prompts                       | `gh` not logged in, expired token, or bad `GITHUB_TOKEN`    | `gh auth status`, then `gh auth login`                                                                           |
 | “GitHub did not allow access” / HTTP 403 (not rate limit)                        | Missing scopes or no access to the repo                     | Re-auth with `repo` (and needed org SSO); confirm you can open the PR in the browser                             |
 | “repository is unavailable” / HTTP 404                                           | Wrong remote, private repo without access, or renamed repo  | Check `git remote -v` and browser access                                                                         |
@@ -145,7 +145,7 @@ If Orca reports the GitHub CLI is unavailable:
 
 ## Check GitHub API Budget in Orca
 
-Open **[Settings → Git](/docs/settings)** and find **GitHub API Budget**:
+Open **[Settings → Git](/docs/settings/reference)** and find **GitHub API Budget**:
 
 - **REST / Search / GraphQL** remaining counts from GitHub’s probe
 - Refresh after waiting out a limit
@@ -154,7 +154,7 @@ Open **[Settings → Git](/docs/settings)** and find **GitHub API Budget**:
 ## Still stuck?
 
 1. Reproduce once in a terminal with `gh pr view` or `gh api user` from the same machine/user Orca uses.
-2. Copy the classified error text from Orca and the redacted `gh auth status` output, and collect [Orca's logs](/docs/troubleshooting#logs).
+2. Copy the classified error text from Orca and the redacted `gh auth status` output, and collect [Orca's logs](/docs/troubleshooting/faq#logs).
 3. File an issue with these and say whether terminal `gh` fails the same way.
 
 - [GitHub Issues](https://github.com/stablyai/orca/issues)
@@ -163,6 +163,6 @@ Open **[Settings → Git](/docs/settings)** and find **GitHub API Budget**:
 ## Related
 
 - [Hosted reviews, issues & Actions](/docs/review/github) — PR and Checks features that depend on GitHub
-- [Settings reference](/docs/settings) — Integrations and Git panes
+- [Settings reference](/docs/settings/reference) — Integrations and Git panes
 - [Usage & rate-limit tracking](/docs/agents/usage-tracking) — AI provider limits (Claude/Codex), not GitHub API
-- [Troubleshooting & FAQ](/docs/troubleshooting) — general Orca issues
+- [Troubleshooting & FAQ](/docs/troubleshooting/faq) — general Orca issues

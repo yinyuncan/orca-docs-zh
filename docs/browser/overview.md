@@ -51,7 +51,7 @@ Memory Saver 默认在四小时不可见后释放符合条件的浏览器页面�
 - 链接在 **Orca** 中打开时，修饰键将一个链接发送到系统浏览器。
 - 链接在**系统浏览器**中打开时，开启切换使修饰键在 Orca 的内置浏览器中打开一个链接（普通点击保持系统）。
 
-能力验证的配对运行时可以为其终端链接提供相同的 Orca/系统浏览器选择；较旧运行时的链接仍仅系统浏览器。主机路由的 SSH 链接遵循链接路由。当主机的 SSH 浏览设为 **This device** 时，它们在 Orca 标签页中打开，仅在链接在 Orca 中打开时从此设备浏览；否则保持仅系统浏览器。参见 [Terminal → Link actions](/docs/terminal#link-actions)。
+能力验证的配对运行时可以为其终端链接提供相同的 Orca/系统浏览器选择；较旧运行时的链接仍仅系统浏览器。主机路由的 SSH 链接遵循链接路由。当主机的 SSH 浏览设为 **This device** 时，它们在 Orca 标签页中打开，仅在链接在 Orca 中打开时从此设备浏览；否则保持仅系统浏览器。参见 [Terminal → Link actions](/docs/terminal/terminal#link-actions)。
 
 ## 密码管理器
 

@@ -129,7 +129,7 @@ Quick Commands 使用与桌面相同的保存列表并双向同步。
 
 保存地址更改重连到新端点。配对 token 保持不变。
 
-在支持的电脑上，**Edit computer** 还提供 Orca 和代理命令行工具的更新。当 Orca 更新可用时选择 **Update** 下载它并审查重启将停止什么。电脑仅在你确认后重启。无法以此方式更新的主机显示手动更新说明。参见 [Install → Updates](/docs/install#updates)。
+在支持的电脑上，**Edit computer** 还提供 Orca 和代理命令行工具的更新。当 Orca 更新可用时选择 **Update** 下载它并审查重启将停止什么。电脑仅在你确认后重启。无法以此方式更新的主机显示手动更新说明。参见 [Install → Updates](/docs/start/install#updates)。
 
 **Updates** 区域还可以提供该电脑到达的服务器的更新。自更新的服务器打开更新 sheet；对于通过 SSH 管理的服务器，电脑执行更新。如果 SSH 管理的服务器上有终端在运行，在选择 **Update anyway** 前审查提示。
 

@@ -125,7 +125,7 @@ Orca 为每个已配对客户端创建单独的可撤销 token。在服务器上
 
 > **在 Linux 上用 orca-ide serve 启动：** Linux CLI 命名为 `orca-ide`，因为 GNOME Orca 屏幕阅读器已经拥有
 >   `/usr/bin/orca`。打包的 `orca serve` 确实写入裸 `orca` 到 `~/.local/bin`，但仅在它启动时，所以该 shim 永远不会是启动服务器的命令。当主机是 Linux 时在本页中将 `orca serve` 读作 `orca-ide serve`。参见 [Install →
->   Linux](/docs/install#linux)。
+>   Linux](/docs/start/install#linux)。
 
 ```bash
 orca serve --pairing-address <server-tailscale-ip-or-hostname>

@@ -59,7 +59,7 @@ Orca 对照你的有效 OpenSSH `known_hosts` 文件和之前保存的密钥检�
 
 ## Status
 
-远程 worktrees 显示带实时 SSH 状态的 chip——绿色已连接、黄色重连中、红色断开。SSH 主机仍在连接时，Orca 可以从**持久化本地元数据**列出工作区，使侧边栏在实时 provider 启动前不为空；这些行在连接稳定后刷新为权威远程状态。断开不杀死运行中的代理；Orca 重新连接并重新附加，从渲染帧回放滚动输出和恢复全屏应用面板（而非返回空白或碎片）。恢复的 SSH 终端重新附加时你键入的按键被保留而非丢弃。当主机掉线时，受影响的工作区卡片可以显示内联 **Connect** / 重连控件，让你无需打开终端覆盖或搜索状态栏即可恢复。如果 SSH 连接以 "Multiplexer disposed" 风格的失败断开，Orca 自动恢复而非让面板卡住直到你重启。代理状态（working / idle / blocked）通过 SSH 以与本地相同的方式传播，所以侧边栏和 [Agents feed](/docs/activity) 实时反映远程代理。
+远程 worktrees 显示带实时 SSH 状态的 chip——绿色已连接、黄色重连中、红色断开。SSH 主机仍在连接时，Orca 可以从**持久化本地元数据**列出工作区，使侧边栏在实时 provider 启动前不为空；这些行在连接稳定后刷新为权威远程状态。断开不杀死运行中的代理；Orca 重新连接并重新附加，从渲染帧回放滚动输出和恢复全屏应用面板（而非返回空白或碎片）。恢复的 SSH 终端重新附加时你键入的按键被保留而非丢弃。当主机掉线时，受影响的工作区卡片可以显示内联 **Connect** / 重连控件，让你无需打开终端覆盖或搜索状态栏即可恢复。如果 SSH 连接以 "Multiplexer disposed" 风格的失败断开，Orca 自动恢复而非让面板卡住直到你重启。代理状态（working / idle / blocked）通过 SSH 以与本地相同的方式传播，所以侧边栏和 [Agents feed](/docs/notifications/activity) 实时反映远程代理。
 
 ## Sessions across app close
 

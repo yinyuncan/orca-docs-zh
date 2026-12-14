@@ -189,15 +189,13 @@ const SIDEBAR = [
 ];
 
 // ── Link rewriting ──────────────────────────────────────
-// /docs/xxx → #/xxx  (for docsify hash routing)
-// /docs/raw/xxx → strip
+// /docs/xxx → relative path (computed from current page depth)
 
-function rewriteLinks(html) {
-  // /docs/some/path#anchor → ./some/path.html#anchor
-  // Handles optional #fragment after the path
-  html = html.replace(/\]\(\/docs\/([^)#]+)(#[^)]*)?\)/g, '](./$1.html$2)');
+function rewriteLinks(html, prefix = '') {
+  // /docs/some/path#anchor → {prefix}some/path.html#anchor
+  html = html.replace(/\]\(\/docs\/([^)#]+)(#[^)]*)?\)/g, `](${prefix}$1.html$2)`);
   // Also handle href="/docs/..."
-  html = html.replace(/href="\/docs\/([^"#]+)(#[^"]*)?"/g, 'href="./$1.html$2"');
+  html = html.replace(/href="\/docs\/([^"#]+)(#[^"]*)?"/g, `href="${prefix}$1.html$2"`);
   return html;
 }
 
@@ -213,7 +211,7 @@ renderer.code = function({ text, lang }) {
   return `<div class="code-block"><div class="code-lang">${label}</div><pre><code${cls}>${text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre></div>\n`;
 };
 
-function mdToHtml(md) {
+function mdToHtml(md, prefix = '') {
   // Extract the "Source:" line from the top (keep it for footer link)
   let sourceUrl = '';
   const srcMatch = md.match(/^Source:\s*(https?:\/\/\S+)\n/m);
@@ -222,14 +220,14 @@ function mdToHtml(md) {
     md = md.replace(/^Source: https?:\/\/[^\n]+\n+/, '');
   }
   let html = marked.parse(md, { renderer });
-  html = rewriteLinks(html);
+  html = rewriteLinks(html, prefix);
   return { html, sourceUrl };
 }
 
 // ── HTML template ───────────────────────────────────────
 
 function pageTemplate(title, content, sidebarHtml, opts = {}) {
-  const { isHome = false, noSidebar = false } = opts;
+  const { isHome = false, noSidebar = false, prefix = '' } = opts;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -718,14 +716,14 @@ body {
 <header class="site-header">
 <div class="header-inner">
   <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
-  <a href="./index.html" class="logo">
+  <a href="${prefix}index.html" class="logo">
     <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
     Orca 中文文档
     <span class="badge">ZH</span>
   </a>
   <nav class="header-nav">
-    <a href="./index.html" class="always">首页</a>
-    <a href="./start/what-is-orca.html">文档</a>
+    <a href="${prefix}index.html" class="always">首页</a>
+    <a href="${prefix}start/what-is-orca.html">文档</a>
     <a href="https://orca.dev/changelog">更新日志</a>
     <a href="https://orca.dev/download">下载</a>
     <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
@@ -761,6 +759,7 @@ ${opts.pageNav || ''}
 ${opts.toc ? `<nav class="toc" id="toc"><div class="toc-title">On this page</div>${opts.toc}</nav>` : ''}
 
 <script>
+const _prefix = '${prefix}';
 // ── Theme toggle ────────────────────────────────
 function toggleTheme() {
   const b = document.body;
@@ -812,7 +811,7 @@ let _searchData = null;
 async function loadSearchIndex() {
   if (_searchData) return _searchData;
   try {
-    const r = await fetch('./search-index.json');
+    const r = await fetch('${prefix}search-index.json');
     _searchData = await r.json();
   } catch(e) { _searchData = []; }
   return _searchData;
@@ -845,7 +844,7 @@ function filterSidebar(q) {
         const end = Math.min(h.s.length, idx + q.length + 80);
         snip = (start > 0 ? '…' : '') + h.s.slice(start, end) + (end < h.s.length ? '…' : '');
       }
-      return '<a class="search-result" href="' + h.u + '">' +
+      return '<a class="search-result" href="' + _prefix + h.u + '">' +
         '<div class="search-result-title">' + h.t + '</div>' +
         '<div class="search-result-cat">' + h.c + '</div>' +
         '<div class="search-result-snippet">' + snip + '</div></a>';
@@ -879,7 +878,7 @@ function filterSidebar(q) {
 async function copyMarkdown(btn) {
   const file = btn.dataset.mdFile;
   try {
-    const r = await fetch("./" + file + ".md");
+    const r = await fetch("${prefix}" + file + ".md");
     if (!r.ok) throw new Error("not found");
     const md = await r.text();
     await navigator.clipboard.writeText(md);
@@ -904,7 +903,7 @@ document.addEventListener('keydown', e => {
 
 // ── Generate sidebar HTML ───────────────────────────────
 
-function buildSidebar(currentFile) {
+function buildSidebar(currentFile, prefix = '') {
   let html = '';
   for (const group of SIDEBAR) {
     const isOpen = group.items.some(i => i.file === currentFile);
@@ -913,7 +912,7 @@ function buildSidebar(currentFile) {
     html += `<div class="sidebar-group-items">`;
     for (const item of group.items) {
       const active = item.file === currentFile ? ' active' : '';
-      html += `<a href="./${item.file}.html" class="sidebar-link${active}">${item.text}</a>`;
+      html += `<a href="${prefix}${item.file}.html" class="sidebar-link${active}">${item.text}</a>`;
     }
     html += `</div></div>`;
   }
@@ -951,7 +950,7 @@ function buildToc(html) {
 
 // ── Generate page nav (prev/next) ───────────────────────
 
-function buildPageNav(currentFile) {
+function buildPageNav(currentFile, prefix = '') {
   // Flatten sidebar items in order
   const flat = [];
   for (const group of SIDEBAR) {
@@ -963,17 +962,23 @@ function buildPageNav(currentFile) {
   let nav = '<div class="page-nav">';
   if (idx > 0) {
     const prev = flat[idx - 1];
-    nav += `<a href="./${prev.file}.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">${prev.text}</span></a>`;
+    nav += `<a href="${prefix}${prev.file}.html" class="prev"><span class="nav-label">← 上一页</span><span class="nav-title">${prev.text}</span></a>`;
   }
   if (idx < flat.length - 1) {
     const next = flat[idx + 1];
-    nav += `<a href="./${next.file}.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">${next.text}</span></a>`;
+    nav += `<a href="${prefix}${next.file}.html" class="next"><span class="nav-label">下一页 →</span><span class="nav-title">${next.text}</span></a>`;
   }
   nav += '</div>';
   return nav;
 }
 
 // ── Build all pages ─────────────────────────────────────
+
+function prefixFor(file) {
+  // Compute relative path prefix from a page's directory to root
+  const depth = (file.match(/\//g) || []).length;
+  return '../'.repeat(depth);
+}
 
 function build() {
   // Clean output
@@ -986,8 +991,9 @@ function build() {
   const docFiles = walk(DOCS_DIR);
   for (const rel of docFiles) {
     const noExt = rel.replace(/\.md$/, '');
+    const prefix = prefixFor(noExt);
     const md = readMd(path.join(DOCS_DIR, rel));
-    const { html: rawHtml, sourceUrl } = mdToHtml(md);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md, prefix);
 
     // Build TOC + inject heading IDs
     const result = buildToc(rawHtml);
@@ -995,8 +1001,8 @@ function build() {
     const tocHtml = result.toc;
 
     const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
-    const sidebarHtml = buildSidebar(noExt);
-    const pageNav = buildPageNav(noExt);
+    const sidebarHtml = buildSidebar(noExt, prefix);
+    const pageNav = buildPageNav(noExt, prefix);
 
     // Source link footer
     // Action bar: source link + copy markdown + edit on github
@@ -1014,6 +1020,7 @@ function build() {
     writeOut(outPath, pageTemplate(title, html + sourceLink, sidebarHtml, {
       toc: tocHtml || undefined,
       pageNav,
+      prefix,
     }));
     count++;
   }
@@ -1023,7 +1030,7 @@ function build() {
   for (const rel of siteFiles) {
     const noExt = rel.replace(/\.md$/, '');
     const md = readMd(path.join(SITE_DIR, rel));
-    const { html: rawHtml, sourceUrl } = mdToHtml(md);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md, './');
 
     const result = buildToc(rawHtml);
     let html = result.html;
@@ -1039,8 +1046,9 @@ function build() {
       `</span></div>`;
 
     const outPath = path.join(OUT_DIR, `site-${noExt}.html`);
-    writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar(''), {
+    writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar('', './'), {
       toc: result.toc || undefined,
+      prefix: './',
     }));
     count++;
   }
@@ -1095,7 +1103,7 @@ ${siteFiles.map(rel => {
 
 
 
-  writeOut(path.join(OUT_DIR, 'index.html'), pageTemplate('首页', homeHtml, buildSidebar(''), { isHome: true }));
+  writeOut(path.join(OUT_DIR, 'index.html'), pageTemplate('首页', homeHtml, buildSidebar('', ''), { isHome: true, prefix: '' }));
   count++;
 
 
@@ -1109,7 +1117,7 @@ ${siteFiles.map(rel => {
       const title = (md.match(/^#\s+(.+)/m) || [, item.text])[1];
       const body = md.replace(/^#\s+.+\n/m, '').replace(/^Source:.*\n/m, '').replace(/```[\s\S]*?```/g, '').replace(/\n+/g, ' ').trim();
       const snippet = body.slice(0, 200);
-      searchIndex.push({ t: title, u: './' + item.file + '.html', c: group.title, s: snippet });
+      searchIndex.push({ t: title, u: item.file + '.html', c: group.title, s: snippet });
     }
   }
   writeOut(path.join(OUT_DIR, 'search-index.json'), JSON.stringify(searchIndex));

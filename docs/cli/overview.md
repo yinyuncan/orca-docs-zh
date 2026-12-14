@@ -4,7 +4,7 @@ Source: https://orca.dev/docs/cli/overview
 
 Orca CLI 是 `orca` 命令行界面，用于从任何 shell 脚本化运行中的 Orca 编辑器。用它来创建和检查 worktrees、驱动代理终端、打开文件和 diff、自动化内置浏览器、运行计划自动化任务、分享 HTML/Markdown artifacts，以及从脚本或 AI 代理控制 Orca 原生工具。
 
-它随桌面应用一起发布；在 [Settings → General → Orca CLI](/docs/settings/reference) 下注册。在 Linux 上命令是 `orca-ide`（因为 GNOME Orca 屏幕阅读器已占用 `/usr/bin/orca`——参见 [Install → Linux](/docs/install#linux)）。Orca 即使有 shell 启动文件添加了较旧的全局安装，也将其自己的 `orca` 命令放在终端 `PATH` 的最前面，所以脚本和代理调用的 CLI 与运行中的应用匹配。
+它随桌面应用一起发布；在 [Settings → General → Orca CLI](/docs/settings/reference) 下注册。在 Linux 上命令是 `orca-ide`（因为 GNOME Orca 屏幕阅读器已占用 `/usr/bin/orca`——参见 [Install → Linux](/docs/start/install#linux)）。Orca 即使有 shell 启动文件添加了较旧的全局安装，也将其自己的 `orca` 命令放在终端 `PATH` 的最前面，所以脚本和代理调用的 CLI 与运行中的应用匹配。
 
 代理可以安装匹配的 Orca CLI skill：
 

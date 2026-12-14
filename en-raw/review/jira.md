@@ -37,7 +37,7 @@ For SSH connections, the remote runtime owns the token and API requests. Older r
 
 You can connect more than one Atlassian site. The Tasks header has a site picker once a site is connected; choose **All sites** to combine issues across them.
 
-If you don't use Jira at all, hide it from the source picker via [Settings → Tasks](/docs/settings).
+If you don't use Jira at all, hide it from the source picker via [Settings → Tasks](/docs/settings/reference).
 
 ## Using Jira
 

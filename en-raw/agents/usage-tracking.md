@@ -58,13 +58,13 @@ In a narrow window, the status bar keeps one line by hiding mini bars and labels
 - **Detailed** — full bars, labels, and percentages for every window
 - **Compact** — only the tightest window per provider
 
-Under [Settings → Appearance](/docs/settings), choose **% used** vs **% remaining** for how those numbers read.
+Under [Settings → Appearance](/docs/settings/reference), choose **% used** vs **% remaining** for how those numbers read.
 
 Rows without live numbers show a short status instead: **Loading usage…**, **not signed in**, **Usage unavailable**, **No usage data**, or a provider-specific error. Claude and Codex rows can drill into account switching; **Manage accounts** opens Settings.
 
 ### Mobile
 
-On the companion app, open the host **Accounts** screen for the same switcher/usage readout. When Codex has earned **rate-limit reset** credits, spend one from that screen (see [Mobile companion](/docs/mobile)).
+On the companion app, open the host **Accounts** screen for the same switcher/usage readout. When Codex has earned **rate-limit reset** credits, spend one from that screen (see [Mobile companion](/docs/mobile/companion)).
 
 ## Estimated cost (Stats)
 

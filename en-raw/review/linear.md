@@ -6,7 +6,7 @@ Linear sits next to hosted review providers in the task drawer. Browse, create, 
 
 ## Setup
 
-1. Open [Settings → Integrations → Linear](/docs/settings).
+1. Open [Settings → Integrations → Linear](/docs/settings/reference).
 1. Paste a personal API token from [Linear → Settings → API](https://linear.app/settings/api).
 1. Pick the team(s) you want to see.
 

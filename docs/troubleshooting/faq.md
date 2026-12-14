@@ -33,7 +33,7 @@ Source: https://orca.dev/docs/troubleshooting
 ## SSH connects but remote terminals fail
 
 - 首次连接到 SSH 主机或 WSL distro 时，Orca 在其上安装托管服务器和所需的 Node.js 版本（在此电脑或主机失败时在主机上下载）。如果网络阻止 nodejs.org，使用错误上的 **Use a Node.js mirror…**（或设置 **Settings → Advanced → Network → Node.js Download Mirror** 为 `nodejs.org/dist` 的副本），或在另一台机器上下载错误中命名的文件并复制到错误给出的路径，然后重新连接。
-- **Settings → SSH Hosts** 说明主机运行哪个服务器，**Settings → Orca on your SSH hosts** 可以更新、回滚或恢复它。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
+- **Settings → SSH Hosts** 说明主机运行哪个服务器，**Settings → Orca on your SSH hosts** 可以更新、回滚或恢复它。参见 [SSH worktrees → Managed Orca server](/docs/remote/ssh#managed-orca-server)。
 - 托管服务器无法运行的主机不再回退到旧 SSH 运行时：**Settings → SSH Hosts** 解释原因，连接以该原因失败。使用较旧的 Orca 版本继续连接到该主机。
 - 从 v1.4.224 带过来的终端继续接受输入和输出但没有 `orca` CLI。在同一主机上打开新终端运行 `orca` 命令。
 - Linux 主机上没有匹配的预构建 `node-pty` 二进制文件时，安装 C/C++ 工具链（`make`、`g++`/`clang++`、`python3`）并重连以便 Orca 构建原生模块（参见 [SSH worktrees](/docs/remote/ssh)）。

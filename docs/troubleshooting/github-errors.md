@@ -154,7 +154,7 @@ Fixes：
 ## Still stuck?
 
 1. 在 Orca 使用的同一机器/用户上用 `gh pr view` 或 `gh api user` 在终端中复现一次。
-2. 从 Orca 复制分类的错误文本和遮后的 `gh auth status` 输出，并收集 [Orca's logs](/docs/troubleshooting#logs)。
+2. 从 Orca 复制分类的错误文本和遮后的 `gh auth status` 输出，并收集 [Orca's logs](/docs/troubleshooting/faq#logs)。
 3. 提交 issue 附带这些并说明终端 `gh` 是否以相同方式失败。
 
 - [GitHub Issues](https://github.com/stablyai/orca/issues)

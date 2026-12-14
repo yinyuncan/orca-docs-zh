@@ -6,12 +6,12 @@ The `orca` CLI talks to a running Orca runtime. Use it when a shell script or ag
 
 ## Verify the runtime
 
-Register the CLI under [Settings → General → Orca CLI](/docs/settings), then check that it can reach Orca.
+Register the CLI under [Settings → General → Orca CLI](/docs/settings/reference), then check that it can reach Orca.
 
 > **On Linux the command is orca-ide:** GNOME Orca — the screen reader that ships with most GNOME desktops — already owns `/usr/bin/orca`,
 >   so Orca's Linux CLI installs as `orca-ide`. Do not check for it with `command -v orca`: that
 >   succeeds on a GNOME desktop and resolves to the screen reader, not to Orca. This page writes
->   `orca` throughout — read it as `orca-ide` on Linux. See [Install → Linux](/docs/install#linux).
+>   `orca` throughout — read it as `orca-ide` on Linux. See [Install → Linux](/docs/start/install#linux).
 
 On macOS and Windows:
 
@@ -60,7 +60,7 @@ List every machine the current Orca host can target and the selector for each on
 orca host list --json
 ```
 
-The result includes this machine, its registered [SSH targets](/docs/ssh), and paired [Remote Orca Servers](/docs/remote-servers). Use `--host local` for this machine, `--host ssh:<target-id>` for an SSH target, and `--environment <server-name>` for a paired server. SSH rows include the detected remote platform (`linux`, `darwin`, or `win32`) after the target connects; older or disconnected targets report `platform unknown`. They also include `connected` and, when known, the SSH lifecycle `connectionStatus`. If you put a machine name on the wrong selector, Orca reports the matching machine and the flag to use instead of returning an empty result.
+The result includes this machine, its registered [SSH targets](/docs/remote/ssh), and paired [Remote Orca Servers](/docs/remote/servers). Use `--host local` for this machine, `--host ssh:<target-id>` for an SSH target, and `--environment <server-name>` for a paired server. SSH rows include the detected remote platform (`linux`, `darwin`, or `win32`) after the target connects; older or disconnected targets report `platform unknown`. They also include `connected` and, when known, the SSH lifecycle `connectionStatus`. If you put a machine name on the wrong selector, Orca reports the matching machine and the flag to use instead of returning an empty result.
 
 `--host` also takes the bare name shown in the `name` column, on either axis — `--host trader-local` reaches the same machine as `--host ssh:ssh-1783599077486-fyasux`. Names resolve only when they are unique: a name held by two SSH targets, by two paired servers, or by one of each is refused, and the error hands back the id form for each candidate — `--host ssh:<target-id>` for an SSH target and `--host runtime:<environment-id>` for a paired server. Use those to settle it, since `--environment <server-name>` cannot separate two servers sharing a name.
 
@@ -85,10 +85,10 @@ orca serve service uninstall --json
 orca serve restore resume --json
 ```
 
-`orca serve` starts a runtime server in the foreground without opening the desktop window. Use it for [Remote Orca Servers](/docs/remote-servers) or headless environments, and stop it with `Ctrl-C`. It accepts clients from localhost, LAN and Tailscale addresses; add `--allow-public` to accept public internet addresses too.
+`orca serve` starts a runtime server in the foreground without opening the desktop window. Use it for [Remote Orca Servers](/docs/remote/servers) or headless environments, and stop it with `Ctrl-C`. It accepts clients from localhost, LAN and Tailscale addresses; add `--allow-public` to accept public internet addresses too.
 Use `--bind <literal-ip>` to choose the listening interface; `--pairing-address` changes the address advertised to clients.
 
-`orca serve --supervise` is for service managers: the server restarts itself with growing delays instead of exiting when it stops, waits while an update replaces the app, and gives up after repeated failures. `orca serve service install` writes a per-user LaunchAgent (macOS) or systemd user unit (Linux) that runs `orca serve --supervise --no-pairing` for this profile; `orca serve service status` reports whether it is running, and `orca serve service uninstall` stops and removes it. `orca serve restore resume` clears a pause on automatic terminal restores and lists restores an older client asked for. None of these are available on Windows yet, and the service and supervisor commands need the Orca app installed on the machine. See [Remote Orca Servers → `orca serve` as a service](/docs/remote-servers#orca-serve-as-a-service).
+`orca serve --supervise` is for service managers: the server restarts itself with growing delays instead of exiting when it stops, waits while an update replaces the app, and gives up after repeated failures. `orca serve service install` writes a per-user LaunchAgent (macOS) or systemd user unit (Linux) that runs `orca serve --supervise --no-pairing` for this profile; `orca serve service status` reports whether it is running, and `orca serve service uninstall` stops and removes it. `orca serve restore resume` clears a pause on automatic terminal restores and lists restores an older client asked for. None of these are available on Windows yet, and the service and supervisor commands need the Orca app installed on the machine. See [Remote Orca Servers → `orca serve` as a service](/docs/remote/servers#orca-serve-as-a-service).
 
 ## Repos
 
@@ -562,7 +562,7 @@ orca environment stop --environment <selector> --yes --json
 orca environment forget --environment <selector> --yes --json
 ```
 
-`--environment` names a managed Orca server this machine deployed over SSH (the same actions as **Settings → Managed servers**); `stop` decommissions a server and `forget` unlinks one whose host is gone. See [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server).
+`--environment` names a managed Orca server this machine deployed over SSH (the same actions as **Settings → Managed servers**); `stop` decommissions a server and `forget` unlinks one whose host is gone. See [SSH worktrees → Managed Orca server](/docs/remote/ssh#managed-orca-server).
 
 Remote runtime environments:
 

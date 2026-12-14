@@ -7,7 +7,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 ## General
 
 - **Orca CLI** — 为 shells 和代理注册捆绑的命令行工具。
-- **Update behavior** — 在 **General → Orca Updates** 下选择 **Off**、**Check** 或 **Install**。Check 是现有安装的默认值；Install 自动下载、安装和重新启动。Off 停止后台检查但仍允许手动检查（受团队策略约束）。参见 [Install → Updates](/docs/install#updates)。
+- **Update behavior** — 在 **General → Orca Updates** 下选择 **Off**、**Check** 或 **Install**。Check 是现有安装的默认值；Install 自动下载、安装和重新启动。Off 停止后台检查但仍允许手动检查（受团队策略约束）。参见 [Install → Updates](/docs/start/install#updates)。
 - **Updates** — 检查和安装更新。**Update Delay** 在发布后等待 None（默认）、1、3、7、14 或 30 天再提供。保留的更新显示何时可用；选择 **Skip Delay Once** 不等待检查。使用 14 或 30 天延迟时，release 可能在符合条件前离开 feed。**Check for Updates** 上的修饰键点击：
 
 | Modifier                                               | Effect                                                                                                                                         |
@@ -63,7 +63,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 - Ghostty import。
 - Warp theme import — 用 **Import themes from Warp**（按 OS 自动发现 Warp 的 themes 文件夹）或 **Import from YAML**（任何 Warp 格式主题文件的文件夹）导入你的 Warp YAML 主题。
 - JIS Yen (¥) to Backslash (\\)（macOS 日式键盘）。
-- **Terminal shell / Default shell** — 选择新本地终端标签页的默认 shell（空 = 系统默认；Windows 在可用时也提供 PowerShell、Command Prompt 和 WSL）。自定义 Unix shell 时打开 **Advanced → Shell arguments / Custom args** 保持 **-l (default)** 或每行输入一个替代参数（空 = 无参数）。参见 [startup files and argument limits](/docs/terminal#macos-and-linux-shell)。
+- **Terminal shell / Default shell** — 选择新本地终端标签页的默认 shell（空 = 系统默认；Windows 在可用时也提供 PowerShell、Command Prompt 和 WSL）。自定义 Unix shell 时打开 **Advanced → Shell arguments / Custom args** 保持 **-l (default)** 或每行输入一个替代参数（空 = 无参数）。参见 [startup files and argument limits](/docs/terminal/terminal#macos-and-linux-shell)。
 - **Running terminal limit** — 在 **Advanced** 下设置每电脑限制。默认是系统终端限制的一半（最多 4096，或 Orca 无法读取系统限制时为 256）。更改不关闭运行中的终端。更新后打开新终端使用新的终端主机；较旧的远程服务器必须更新才能更改其限制。
 - **Allow TUI Clipboard Writes (OSC 52)** — **默认开启**。让 Zellij、tmux、Neovim、fzf、Grok（及类似工具）通过 PTY 写入系统剪贴板（包括通过 SSH）。更喜欢旧的锁定时关闭它。
 
@@ -71,7 +71,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 
 - 保存的终端命令和代理提示预设，全局或项目范围限定。每行有命令体的复制控件。
 - 审查和编辑命令列表的范围过滤器。同一列表同步到[移动端伴侣](/docs/mobile/companion)。
-- 远程或多主机设置中，命令按拥有它们的 Orca 主机分组（**Saved on**）。主机所有权与 Global/Project scope 和命令运行位置分开——参见 [Terminal → Quick Commands](/docs/terminal#quick-commands)。
+- 远程或多主机设置中，命令按拥有它们的 Orca 主机分组（**Saved on**）。主机所有权与 Global/Project scope 和命令运行位置分开——参见 [Terminal → Quick Commands](/docs/terminal/terminal#quick-commands)。
 
 ## Agents
 
@@ -111,7 +111,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 - **Browse through SSH workspace hosts** — 将浏览器流量和 DNS 发送到每个工作区的 SSH 主机。关闭它改为从此设备浏览。
 - **Link Routing** — 在 Orca 的浏览器或系统浏览器中打开来自终端、markdown 和编辑器的 http(s) 链接。嵌套的 **Hold Shift…** 为一次点击反转默认值（`⇧⌘-click` / `Shift+Ctrl+click`）。参见 [Per-worktree browser](/docs/browser/overview#link-routing)。
 - **Terminal URL clicks** — 选择普通 URL 点击是打开操作菜单、直接打开还是需要修饰键；单独配置中键 URL 行为。
-- **Show terminal link actions** — **默认开启**。终端链接上的普通点击打开紧凑的操作弹出窗口。关闭以要求 `⌘`-click / `Ctrl`-click。参见 [Terminal → Link actions](/docs/terminal#link-actions)。
+- **Show terminal link actions** — **默认开启**。终端链接上的普通点击打开紧凑的操作弹出窗口。关闭以要求 `⌘`-click / `Ctrl`-click。参见 [Terminal → Link actions](/docs/terminal/terminal#link-actions)。
 - **Default Search Engine** — 在浏览器地址栏或[new-tab omnibox](/docs/model/quick-open#new-tab-omnibox)中输入非 URL 文本时使用。
 
 ## Artifacts
@@ -132,10 +132,10 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 
 ## Notifications
 
-- 在 Settings 主机选择器中选择已配对服务器查看和更改其代理和终端发送的通知（包括手机推送）。较旧的服务器必须更新才能编辑这些开关。本地声音和每机器控件适用于此电脑。参见 [Notifications & Inbox](/docs/notifications#per-machine)。
+- 在 Settings 主机选择器中选择已配对服务器查看和更改其代理和终端发送的通知（包括手机推送）。较旧的服务器必须更新才能编辑这些开关。本地声音和每机器控件适用于此电脑。参见 [Notifications & Inbox](/docs/notifications/inbox#per-machine)。
 - Agent-finished：system、sound、chip。
 - 每类别的自定义桌面通知声音。
-- **Machines** — 选择哪些机器可以在此电脑上显示通知（此电脑、SSH targets、已配对 Orca Servers）。已配对服务器的开关也覆盖通过它到达的工作；新添加的机器仍通知。参见 [Notifications & Inbox](/docs/notifications#per-machine)。
+- **Machines** — 选择哪些机器可以在此电脑上显示通知（此电脑、SSH targets、已配对 Orca Servers）。已配对服务器的开关也覆盖通过它到达的工作；新添加的机器仍通知。参见 [Notifications & Inbox](/docs/notifications/inbox#per-machine)。
 - PR check failures。
 - Update available。
 
@@ -167,14 +167,14 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 
 - SSH worktrees、targets、passphrases、默认 identity file 和批量主机管理。选择多个主机一起 **Test** 或 **Remove**；从 OpenSSH-config 列表移除的主机保持移除直到你选择 **Restore removed hosts…**。
 - Advanced：proxy / jump host；**Reuse SSH connection for faster setup**（系统 OpenSSH multiplexing；默认开启）；**Reconnect on launch**；每主机 **Allow this host's orca CLI to control Orca**。
-- **Orca on your SSH hosts** — Orca 在每个 SSH 主机上安装并运行自己的托管服务器并保持更新；查看其版本和终端、**Update**、**Roll back**、**Recover**，或 **Stop…** / **Forget…** 每个。每个 SSH 主机在此托管服务器上运行——旧的 Runtime 选择器已移除，无法在其上运行的主机显示原因并不连接。参见 [SSH worktrees → Managed Orca server](/docs/ssh#managed-orca-server)。
+- **Orca on your SSH hosts** — Orca 在每个 SSH 主机上安装并运行自己的托管服务器并保持更新；查看其版本和终端、**Update**、**Roll back**、**Recover**，或 **Stop…** / **Forget…** 每个。每个 SSH 主机在此托管服务器上运行——旧的 Runtime 选择器已移除，无法在其上运行的主机显示原因并不连接。参见 [SSH worktrees → Managed Orca server](/docs/remote/ssh#managed-orca-server)。
 - Kerberos hosts：OpenSSH config 中的 `GSSAPIAuthentication` 驱动系统 OpenSSH auth（参见 [SSH worktrees](/docs/remote/ssh)）。
 
 ## Remote Orca Servers
 
 - 在一个服务器列表中配对和连接远程 Orca 运行时。使用 **Add server** 粘贴访问链接、安装到 SSH 主机或设置 Cloud VM；每行显示其状态并将不太常见的操作放在其 **⋯** 菜单中。
 - 在 **Share this computer** 下将此桌面应用作为服务器广告并创建可撤销的访问链接。
-- 设置此桌面的 **Machine name** 用于已配对移动主机；留空使用检测到的计算机名。参见 [Mobile companion](/docs/mobile#pairing)。
+- 设置此桌面的 **Machine name** 用于已配对移动主机；留空使用检测到的计算机名。参见 [Mobile companion](/docs/mobile/companion#pairing)。
 - 在 Settings 主机选择器中选择已配对服务器，然后打开 **Mobile** 为该服务器生成手机配对 QR code 并撤销其已配对手机。Relay 配对需要服务器登录到 Orca；local-only 配对使用服务器的网络或 Tailscale 路径。
 - Advanced default runtime selection（**New projects open on**）用于服务器路由的项目、终端和 provider 检查。
 
@@ -214,10 +214,10 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 
 ## Experimental
 
-- [Activity Page](/docs/activity) — Slack 风格的 worktree feed 用于代理事件。
+- [Activity Page](/docs/notifications/activity) — Slack 风格的 worktree feed 用于代理事件。
 - Compact worktree cards — 布局仍是实验性时在侧边栏中隐藏冗余的第二行。
 - [Agent hibernation](/docs/agents/hibernation) — 暂停空闲后台代理并在重新打开时自动恢复。
 - **Agent Dashboard** — 不再为新用户提供；仅在你已开启时开关出现在此处。Needs You / Working / Done agents 的看板（可选 Idle），带搜索和项目/工作区/PR 过滤器；in-window 或 pop-out 打开。**Show idle agents** 在仪表盘面板设置控件上（非此处）。参见 [Agents & sessions](/docs/model/agents-sessions#agent-dashboard)。
 - **Browser extensions** — 重启后在本地浏览器配置文件中启用 Chrome Web Store 扩展。参见 [Per-worktree browser → Chrome extensions](/docs/browser/overview#chrome-extensions)。
-- **Cloud VM** — 显示 repo 拥有的按需环境（云沙箱、VM 或本地 Docker）的设置控件和工作区 **Run on** 目标。设置指南和 recipe install 在此实验切换下。参见 [Ways to run Orca](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)。
+- **Cloud VM** — 显示 repo 拥有的按需环境（云沙箱、VM 或本地 Docker）的设置控件和工作区 **Run on** 目标。设置指南和 recipe install 在此实验切换下。参见 [Ways to run Orca](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments)。
 - Features not yet stable — 行为可能改变。
