@@ -991,49 +991,56 @@ function build() {
     }));
     count++;
   }
-
   // ── Home page ───────────────────────────────────
   const homeHtml = `
-<div style="text-align:center; padding: 40px 0 20px;">
-  <div style="font-size: 48px; margin-bottom: 16px;">🐋</div>
-  <h1 style="border:none; font-size: 2.4em; margin-bottom: .3em;">Orca 中文文档</h1>
-  <p style="color: var(--muted-fg); font-size: 1.15em; max-width: 600px; margin: 0 auto 2em;">
-    Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理（Claude Code、Codex、Cursor CLI 等）。每个任务获得自己的 git worktree、代理终端和浏览器标签页。
+<div style="padding: 56px 0 40px; text-align:center;">
+  <div style="display:inline-flex; align-items:center; gap:12px; margin-bottom:24px;">
+    <svg viewBox="0 0 32 32" fill="none" style="width:36px;height:36px;"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
+    <span style="font-size:12px; font-weight:500; background:var(--muted); color:var(--muted-fg); padding:3px 10px; border-radius:9999px; letter-spacing:.02em;">中文文档</span>
+  </div>
+  <h1 style="border:none; font-size:2.6em; margin-bottom:.4em; letter-spacing:-.03em; line-height:1.15;">Orca 中文文档</h1>
+  <p style="color:var(--muted-fg); font-size:1.05em; max-width:580px; margin:0 auto 2.5em; line-height:1.75;">
+    Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理。每个任务获得自己的 git worktree、代理终端和浏览器标签页——让你可以在 Claude Code、Codex、Cursor CLI 等之间自由切换，互不干扰。
   </p>
-  <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:3em;">
-    <a href="./start/what-is-orca.html" style="display:inline-block; padding:10px 24px; background:var(--primary); color:var(--primary-fg); border-radius:8px; text-decoration:none; font-weight:600; font-size:15px;">开始阅读 →</a>
-    <a href="https://orca.dev/download" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:15px;">下载 Orca</a>
-    <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-block; padding:10px 24px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:15px;">GitHub</a>
+  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:3.5em;">
+    <a href="./start/what-is-orca.html" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; background:var(--primary); color:var(--primary-fg); border-radius:8px; text-decoration:none; font-weight:500; font-size:14px;">开始阅读 <span style="opacity:.7">→</span></a>
+    <a href="https://orca.dev/download" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">下载 Orca</a>
+    <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">GitHub</a>
   </div>
 </div>
 
-<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:16px; margin-bottom:3em;">
+<div style="margin-bottom:3em;">
+  <h2 style="border:none; margin-top:0; margin-bottom:1em; font-size:1.15em;">文档分类</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:12px;">
 ${SIDEBAR.map(group => {
   const firstItem = group.items[0];
-  return `  <a href="./${firstItem.file}.html" style="display:block; padding:20px; border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; transition:all .15s;" onmouseover="this.style.borderColor='var(--ring)'" onmouseout="this.style.borderColor='var(--border)'">
-    <div style="font-weight:600; font-size:15px; color:var(--foreground); margin-bottom:6px;">${group.title}</div>
-    <div style="font-size:13px; color:var(--muted-fg);">${group.items.length} 篇文档</div>
-  </a>`;
+  return `    <a href="./${firstItem.file}.html" style="display:block; padding:16px 18px; border:1px solid var(--border); border-radius:var(--radius); text-decoration:none; transition:border-color .15s;" onmouseover="this.style.borderColor='var(--ring)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-weight:600; font-size:14px; color:var(--foreground); margin-bottom:4px;">${group.title}</div>
+      <div style="font-size:12.5px; color:var(--muted-fg);">${group.items.length} 篇文档</div>
+    </a>`;
 }).join('\n')}
+  </div>
 </div>
 
-<div style="border-top:1px solid var(--border); padding-top:2em;">
-  <h2 style="border:none; margin-top:0;">网站页面</h2>
-  <div style="display:flex; gap:12px; flex-wrap:wrap;">
+<div style="border-top:1px solid var(--border); padding-top:2em; margin-bottom:2em;">
+  <h2 style="border:none; margin-top:0; margin-bottom:.8em; font-size:1.15em;">网站页面</h2>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
 ${siteFiles.map(rel => {
   const noExt = rel.replace(/\.md$/, '');
   const md = readMd(path.join(SITE_DIR, rel));
   const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
-  return `    <a href="./site-${noExt}.html" style="padding:8px 16px; border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--foreground); font-size:14px;">${title}</a>`;
+  return `    <a href="./site-${noExt}.html" style="padding:7px 14px; border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--foreground); font-size:13.5px; transition:border-color .15s;" onmouseover="this.style.borderColor='var(--ring)'" onmouseout="this.style.borderColor='var(--border)'">${title}</a>`;
 }).join('\n')}
   </div>
 </div>
 
-<div style="border-top:1px solid var(--border); padding-top:2em; margin-top:2em; text-align:center; color:var(--muted-fg); font-size:13px;">
+<div style="border-top:1px solid var(--border); padding-top:2em; text-align:center; color:var(--muted-fg); font-size:12.5px; line-height:1.8;">
   <p>翻译项目：<a href="https://github.com/yinyuncan/orca-docs-zh" style="color:var(--foreground);">yinyuncan/orca-docs-zh</a></p>
   <p>英文原文：<a href="https://orca.dev/docs" style="color:var(--foreground);">orca.dev/docs</a> · 上游仓库：<a href="https://github.com/stablyai/orca" style="color:var(--foreground);">stablyai/orca</a></p>
-  <p style="margin-top:8px;">© 2026 Lovecast Inc. d/b/a Stably AI · 中文翻译 © 2025 yinyuncan</p>
+  <p style="margin-top:6px;">© 2026 Lovecast Inc. d/b/a Stably AI · 中文翻译 © 2025 yinyuncan</p>
 </div>`;
+
+
 
   writeOut(path.join(OUT_DIR, 'index.html'), pageTemplate('首页', homeHtml, buildSidebar(''), { isHome: true }));
   count++;
