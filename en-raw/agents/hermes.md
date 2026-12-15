@@ -51,7 +51,7 @@ Hermes runs conversations and their tools in a per-profile gateway process. The 
 
 ## Remote hosts
 
-Install and sign in to Hermes on the machine that runs the workspace, such as a [Remote Orca Server](/docs/remote/servers). Chat is not available for SSH workspaces.
+Install and sign in to Hermes on the machine that runs the workspace, such as a [Remote Orca Server](/docs/remote-servers). Chat is not available for SSH workspaces.
 
 ## Known limits
 

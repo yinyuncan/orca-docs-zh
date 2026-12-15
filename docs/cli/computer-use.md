@@ -122,7 +122,7 @@ printf '%s' "$TEXT" | orca computer set-value \
 
 ## Screenshots
 
-`get-app-state` 返回 accessibility tree 和（默认）截图。用 `--json`，图像字节写入磁盘且路径在 `screenshot.path` 中返回而非嵌入响应。不需要像素时传入 `--no-screenshot`（更快、更小 payload），或 `--restore-window` 在捕获前将隐藏或最小化的窗口带入视图。要保留像素但发送更少字节：`--screenshot-scale 1` 将图像限制为每窗口点一个像素（Retina 捕获通常是两个）、`--screenshot-max-edge <px>` 限制其较长边，`--screenshot-format jpeg` 编码为 JPEG；`screenshot.format` 和 `screenshot.scale` 说明返回了什么。在 macOS 上，最小化或隐藏的窗口没有像素（截图失败但 accessibility tree 仍返回）；另一个 Space 上的窗口被捕获。
+`get-app-state` 返回 accessibility tree 和（默认）截图。用 `--json`，图像字节写入磁盘且路径在 `screenshot.path` 中返回而非嵌入响应。不需要像素时传入 `--no-screenshot`（更快、更小 payload），或 `--restore-window` 在捕获前将隐藏或最小化的窗口带入视图。要保留像素但发送更少字节：`--screenshot-scale 1` 将图像限制为每窗口点一个像素（Retina 捕获通常是两个）、`--screenshot-max-edge <px>` 限制其较长边，`--screenshot-format jpeg` 编码为 JPEG；`screenshot.format` 和 `screenshot.scale` 说明返回了什么。在 macOS 上，最小化、隐藏或位于另一个 Stage Manager stage 中的窗口没有像素（截图失败但 accessibility tree 仍返回）；另一个 Space 上的窗口被捕获。
 
 在 Wayland 上，截图在 KDE Plasma、Hyprland 和 Sway 上工作。在 Hyprland 和 Sway 上需要 `grim`、GdkPixbuf 和 `hyprctl` 或 `swaymsg`；Orca 按进程 ID 和标题查找目标窗口并捕获其区域（所以重叠的窗口可能显示在图像中）。
 

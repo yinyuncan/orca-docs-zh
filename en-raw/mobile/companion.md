@@ -36,7 +36,7 @@ If you have the legacy Android app, install the new `dev.orca.app` separately; i
 - Edit a saved host's display name or connection address without re-pairing (for example when the desktop moves between home LAN and Tailscale).
 - Move between the hosts list and an open session with a slide transition; **Back** slides the page's host stack back to where you were.
 - On iPad, hosts stay reachable from a single sidebar and chat drafts are kept when you move between the host list and a session.
-- Get push notifications when an agent finishes, mirroring [desktop notifications](/docs/notifications/inbox). The app also tells you when a newer mobile binary is available to install and links to that release.
+- Get push notifications when an agent finishes, mirroring [desktop notifications](/docs/notifications). The app also tells you when a newer mobile binary is available to install and links to that release.
 
 The mobile app is a companion to the desktop or server that owns your sessions. Some actions require a matching mobile build and an updated host.
 
@@ -57,7 +57,7 @@ To pair a phone with a **Remote Orca Server** from desktop Settings, select the 
 
 Closing the desktop app drops a direct/LAN session until you reopen it. Relay-backed pairing follows the desktop Relay connection — reopen desktop if the host goes offline.
 
-After pairing, the phone names the host from the desktop's machine name and shows its operating system. You can change the machine name in desktop [Settings → Remote Orca Servers](/docs/settings/reference); the phone picks up the change when it reconnects.
+After pairing, the phone names the host from the desktop's machine name and shows its operating system. You can change the machine name in desktop [Settings → Remote Orca Servers](/docs/settings); the phone picks up the change when it reconnects.
 
 Current desktop UI pairing offers expire after 10 minutes for mobile and one hour for runtime clients. A paired device's authorization persists beyond the offer's expiry until revoked. Headless offers and older versions can have different lifetimes; do not assume every code is single-use or expires automatically. Regenerate an unused code if it may have been exposed.
 
@@ -130,13 +130,15 @@ On the hosts list, tap the host card's **⋯** button (or long-press the card) a
 
 Saving an address change reconnects to the new endpoint. Pairing token stays the same.
 
-On supported computers, **Edit computer** also offers updates for Orca and agent command-line tools. When an Orca update is available, choose **Update** to download it and review what the restart will stop. The computer restarts only after you confirm. Hosts that cannot update this way show manual update instructions instead. See [Install → Updates](/docs/start/install#updates).
+On supported computers, **Edit computer** also offers updates for Orca and agent command-line tools. When an Orca update is available, choose **Update** to download it and review what the restart will stop. The computer restarts only after you confirm. Hosts that cannot update this way show manual update instructions instead. See [Install → Updates](/docs/install#updates).
 
 The **Updates** section can also offer updates for servers that computer reaches. A self-updating server opens the update sheet; for a server managed over SSH, the computer performs the update. If terminals are running on an SSH-managed server, review the prompt before choosing **Update anyway**.
 
 ## Source control on mobile
 
 From a worktree session, open the session sidebar and tap **Source Control**. Use it for small follow-ups: check the branch state, inspect changed paths, stage or unstage files, and commit once the staged set is ready. Browse branch commits and open their changed files in the diff view. In diffs, jump between files, fold context, and read or add pull-request review comments alongside the code. You can also resolve conflicts and complete a merge. If the branch already has a GitHub pull request, use **Link an existing PR** from the empty PR state to attach it instead of creating a new one.
+
+The PR panel also supports GitLab merge requests, including self-managed instances. Open a merge request to review its state, comments, pipeline jobs and reviewers, or use the available review and merge actions. See [pull and merge requests](/docs/review/github).
 
 ## Browser links
 
@@ -157,6 +159,7 @@ In mobile **Settings**, choose **Light**, **Dark**, or **System** under Appearan
 The mobile terminal has a dedicated **Terminal settings** screen (Settings → Terminal):
 
 - **Text size** — a 50%–200% baseline zoom the WebView applies on top of fit-to-width. Pinch-to-zoom in the terminal snaps to the same presets and persists. The setting is per-device and doesn't change the desktop terminal.
+- **Predictive local echo** — choose Off, Auto, or Always and a predicted text style for the phone terminal. Auto predicts typing on high-latency connections; see [Predictive typing](/docs/terminal#predictive-typing-on-remote-terminals).
 - **Autocomplete & autocorrect** — off by default so the OS never rewrites commands, flags, or paths in the command bar. Turn it on for phone-style typing; the live keyboard-capture input still streams raw keystrokes either way.
 
 The keyboard covers the page the way it does on a native screen, and the page reports its height so the composer and active field stay visible while you type.
@@ -188,7 +191,7 @@ For a direct LAN or Tailscale connection, allow the paired desktop's listening p
 - **Quick Commands unavailable** — update the paired desktop so it advertises the quick-commands capability.
 - **Can't reach desktop** — phone and desktop must share a network path (LAN, Tailscale, or the pairing path you used). Closing the desktop app drops the connection; reopen desktop and the phone reconnects automatically.
 
-> **Next steps:** Pair mobile notifications with [desktop notifications](/docs/notifications/inbox) so agent-finished
+> **Next steps:** Pair mobile notifications with [desktop notifications](/docs/notifications) so agent-finished
 >   alerts reach the right device. For headless machines, use [Remote Orca
->   Server](/docs/remote/servers) mobile pairing. Track provider usage on desktop and mobile under
+>   Server](/docs/remote-servers) mobile pairing. Track provider usage on desktop and mobile under
 >   [Usage & rate-limit tracking](/docs/agents/usage-tracking).

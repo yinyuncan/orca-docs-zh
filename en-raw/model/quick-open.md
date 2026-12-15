@@ -16,7 +16,7 @@ Use the gear beside the icon row to reorder new-tab actions, hide choices, or as
 
 The **+** omnibox also searches this worktree's browser history. Matching visits appear as URL and page-title suggestions, ranked by how closely they match and how recently you visited them.
 
-Type a web search instead of a path or URL to open it in the worktree browser with your [Default Search Engine](/docs/settings/reference). A single token still ranks file matches first; a multi-word phrase promotes the search row. Prefix the query with `?` to skip file and tab matching and search immediately.
+Type a web search instead of a path or URL to open it in the worktree browser with your [Default Search Engine](/docs/settings). A single token still ranks file matches first; a multi-word phrase promotes the search row. Prefix the query with `?` to skip file and tab matching and search immediately.
 
 ## Worktree Jump Palette (Cmd-J)
 
@@ -37,4 +37,4 @@ When a typed query hits **both** open tabs and worktrees, the palette interleave
 
 When the query does not match an existing worktree, the palette offers a **Create worktree** row using the typed text as the name. Existing matches stay selected first, so pressing Enter still jumps when a real result is available.
 
-> Shortcut bindings are remappable under [Settings → Shortcuts](/docs/settings/reference).
+> Shortcut bindings are remappable under [Settings → Shortcuts](/docs/settings).

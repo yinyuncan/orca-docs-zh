@@ -15,7 +15,7 @@ A drop lands exactly where you point it — the file tree, project sidebar, edit
 - Drop files from Finder/Explorer into the file tree to copy them in.
 - Drop an image into a markdown editor to insert it at the cursor.
 - Drop files onto an agent terminal to paste their paths at the prompt.
-- For [SSH worktrees](/docs/remote/ssh), drag-drop also works — Orca uploads the file to the remote host before completing the drop, so the agent sees the file as a real on-disk path.
+- For [SSH worktrees](/docs/ssh), drag-drop also works — Orca uploads the file to the remote host before completing the drop, so the agent sees the file as a real on-disk path.
 
 ## Git status
 

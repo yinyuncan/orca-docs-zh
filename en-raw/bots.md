@@ -59,7 +59,7 @@ In an open item, use **Assignee** to assign it to yourself or another bot on the
 
 ## Work together in a group
 
-A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's Orca window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if Orca asks you to before adding its bot. See [Remote Orca Server](/docs/remote/servers).
+A bot group can include bots from this computer and paired computers. At least one bot must live on the computer hosting the group, and members must have distinct names. Mention a remote bot in the group to send it a question on its own computer; its answer appears under your post. Post from the hosting computer's Orca window. Phones and paired windows can read the group, but cannot post to a group with remote members. Images in the post do not reach remote members, and stopping the room does not stop their work. Update the paired computer if Orca asks you to before adding its bot. See [Remote Orca Server](/docs/remote-servers).
 
 An automation created from a group room can run in that room. Its member can mention other members in the room as it works; if that member leaves the room, the run is refused. See [Scheduled automations](/docs/cli/automations).
 
@@ -74,7 +74,7 @@ Schedules can be hourly, daily, weekdays, weekly, cron or RRULE. The events a bo
 > **The computer has to be on:** A bot works while the computer it lives on is awake and online. The **Keep computer awake**
 >   setting in Orca prevents idle sleep while agents work; on a Mac, closing the lid still sleeps it.
 >   Requests from Slack, GitHub and Linear wait up to a day for the computer to come back. To keep a
->   bot reachable, run it on a [server you've paired with Orca](/docs/remote/servers) and keep that
+>   bot reachable, run it on a [server you've paired with Orca](/docs/remote-servers) and keep that
 >   server awake.
 
 ## Step in

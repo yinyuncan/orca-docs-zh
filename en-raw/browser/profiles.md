@@ -6,7 +6,7 @@ Browser-use profiles let you run the Orca browser with a specific identity — a
 
 ## Create a profile
 
-1. Open [Settings → Browser → Profiles](/docs/settings/reference).
+1. Open [Settings → Browser → Profiles](/docs/settings).
 1. Click **Add profile**, give it a name.
 1. Optionally seed it with cookies and a viewport size.
 
@@ -20,7 +20,9 @@ The browser user agent is an app-wide choice because documents and web workers m
 
 ## Cookie import and Google sign-in
 
-Import cookies from Chrome, Edge, or Vivaldi (or from a cookie file) into a profile from Settings or the browser toolbar. Orca replaces existing cookies only for domains included in the import, so sign-ins for unrelated sites in the same profile stay intact. Google cookies are excluded — import menus show **Google logins aren't imported** and tell you to **Sign in to Google directly in Orca.** After an import that skipped Google cookies, the import notification names the host that ran the import: open a browser in Orca on that host with the same profile, then sign in.
+Import cookies from Chrome, Edge, or Vivaldi (or from a cookie file) into a profile from Settings or the browser toolbar. Orca replaces existing cookies only for domains included in the import, so sign-ins for unrelated sites in the same profile stay intact. Some device-bound Google cookies are excluded; if a Google sign-in does not carry over, sign in directly in Orca on the host and profile where you imported cookies.
+
+When importing from a browser, choose all sites, the current site, or selected sites. On a sign-in page, Orca may offer to import a newer login for that site from another browser; accepting imports that site and reloads the page. Refresh previously imported sites from **Settings → Browser** or the page's **⋯** menu. Chrome, Brave, and Vivaldi cookie imports also work on supported Linux desktops.
 
 If Google sign-in is stuck on an old account, open **Settings → Browser → Session & Cookies**, select the host and active profile, and choose **Clear Google cookies…**. Confirm to sign out of Google in that profile; cookies for other sites remain. Older remote hosts may not support this action.
 

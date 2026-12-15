@@ -7,6 +7,15 @@ const DOCS_DIR = path.join(ROOT, 'docs');
 const SITE_DIR = path.join(ROOT, 'site');
 const OUT_DIR = path.join(ROOT, '_site');
 
+// ── Official-site data (generated from orca.dev) ──────
+// figures.json: { zhFile: [imageUrl, ...] } — real images replacing *[图：…]* placeholders
+// anchors.json: { zhFile: [officialId, ...] } — official heading slugs (h2/h3 order)
+const FIGURES = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'figures.json'), 'utf-8'));
+const ANCHORS = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'anchors.json'), 'utf-8'));
+const METAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'metas.json'), 'utf-8'));
+// zh file → canonical official URL path (for raw markdown links)
+const ZH_TO_EN = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'zh-to-en.json'), 'utf-8'));
+
 // ── Helpers ──────────────────────────────────────────────
 
 function walk(dir, base = '') {
@@ -190,12 +199,69 @@ const SIDEBAR = [
 
 // ── Link rewriting ──────────────────────────────────────
 // /docs/xxx → relative path (computed from current page depth)
+// Anchors: the official slugs are English-derived, but zh headings get Chinese
+// slugs. We rewrite each anchor to the ID the target page actually generates.
 
-function rewriteLinks(html, prefix = '') {
+// Build canonical zh file → relative HTML path map (from SIDEBAR)
+const ZH_PATHS = {};
+for (const group of SIDEBAR) {
+  for (const item of group.items) ZH_PATHS[item.file] = item.file + '.html';
+}
+
+// Current page's anchor IDs (official slugs, in heading order)
+function currentAnchorIds(currentFile) {
+  return ANCHORS[currentFile] || null;
+}
+
+// Map an official anchor slug to the ID the target page generates,
+// given the target's own anchor list.
+function mapAnchor(targetFile, anchor) {
+  const ids = ANCHORS[targetFile];
+  if (!ids) return anchor;             // no data → keep as-is
+  if (ids.includes(anchor)) return anchor;
+  // Fuzzy: pick the id with the highest token similarity
+  let best = anchor, bestScore = -1;
+  const atoks = new Set(anchor.split('-'));
+  for (const id of ids) {
+    const itoks = id.split('-');
+    let score = 0;
+    for (const t of atoks) if (itoks.includes(t)) score++;
+    if (score > bestScore) { bestScore = score; best = id; }
+  }
+  return bestScore > 0 ? best : anchor;
+}
+
+function rewriteLinks(html, prefix = '', currentFile = '') {
+  const myIds = currentAnchorIds(currentFile);
   // /docs/some/path#anchor → {prefix}some/path.html#anchor
-  html = html.replace(/\]\(\/docs\/([^)#]+)(#[^)]*)?\)/g, `](${prefix}$1.html$2)`);
+  html = html.replace(/\]\(\/docs\/([^)#]+)(#[^)]*)?\)/g, (m, path, anchor) => {
+    const zhFile = path.replace(/\.md$/, '');
+    let out = anchor || '';
+    if (anchor) {
+      const a = anchor.slice(1);
+      if (zhFile === currentFile && myIds) {
+        // same-page anchor → my page's generated IDs
+        out = '#' + mapAnchor(currentFile, a);
+      } else {
+        out = '#' + mapAnchor(zhFile, a);
+      }
+    }
+    return `](${prefix}${zhFile}.html${out})`;
+  });
   // Also handle href="/docs/..."
-  html = html.replace(/href="\/docs\/([^"#]+)(#[^"]*)?"/g, `href="${prefix}$1.html$2"`);
+  html = html.replace(/href="\/docs\/([^"#]+)(#[^"]*)?"/g, (m, path, anchor) => {
+    const zhFile = path.replace(/\.md$/, '');
+    let out = anchor || '';
+    if (anchor) {
+      const a = anchor.slice(1);
+      if (zhFile === currentFile && myIds) {
+        out = '#' + mapAnchor(currentFile, a);
+      } else {
+        out = '#' + mapAnchor(zhFile, a);
+      }
+    }
+    return `href="${prefix}${zhFile}.html${out}"`;
+  });
   return html;
 }
 
@@ -203,31 +269,50 @@ function rewriteLinks(html, prefix = '') {
 
 const renderer = new marked.Renderer();
 
-// Add language label to code blocks
+// Add language label + copy button to code blocks
 renderer.code = function({ text, lang }) {
   const validLang = lang && /^[a-z0-9+#-]+$/i.test(lang) ? lang : null;
   const label = validLang || 'code';
   const cls = validLang ? ` class="language-${validLang}"` : '';
-  return `<div class="code-block"><div class="code-lang">${label}</div><pre><code${cls}>${text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</code></pre></div>\n`;
+  const copyBtn = `<button class="code-copy" onclick="copyCode(this)" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>`;
+  const esc = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<div class="code-block"><div class="code-lang"><span>${label}</span>${copyBtn}</div><pre><code${cls}>${esc}</code></pre></div>\n`;
 };
 
-function mdToHtml(md, prefix = '') {
+function mdToHtml(md, prefix = '', currentFile = '') {
   // Extract the "Source:" line from the top (keep it for footer link)
   let sourceUrl = '';
   const srcMatch = md.match(/^Source:\s*(https?:\/\/\S+)\n/m);
   if (srcMatch) {
     sourceUrl = srcMatch[1];
-    md = md.replace(/^Source: https?:\/\/[^\n]+\n+/, '');
+    md = md.replace(/^Source: https?:\/\/[^\n]+\n+/m, '');
   }
+
+  // Replace *[图：…]* placeholders with real images from the official site
+  const figs = FIGURES[currentFile];
+  if (figs && figs.length) {
+    let figIdx = 0;
+    md = md.replace(/^\*\[图：([^\]]*)\]\*([ \t]*)\r?$/gm, (m, caption, _sp) => {
+      const src = figs[figIdx++];
+      if (!src) return m; // more placeholders than images → leave as-is
+      const url = src.startsWith('http') ? src : 'https://orca.dev' + src;
+      // Keep the line's trailing newline so a following heading stays a block
+      const nl = m.endsWith('\n') ? '\n' : '';
+      return `<figure class="doc-figure"><a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${caption.replace(/"/g, '&quot;')}" loading="lazy"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>${nl}`;
+    });
+  }
+
   let html = marked.parse(md, { renderer });
-  html = rewriteLinks(html, prefix);
+  html = rewriteLinks(html, prefix, currentFile);
   return { html, sourceUrl };
 }
 
 // ── HTML template ───────────────────────────────────────
 
 function pageTemplate(title, content, sidebarHtml, opts = {}) {
-  const { isHome = false, noSidebar = false, prefix = '' } = opts;
+  const { isHome = false, noSidebar = false, prefix = '', breadcrumb = '', intro = '', isDocs = false } = opts;
+  // mdPrefix: where the raw .md files live relative to this page (docs pages: same as prefix; site pages: 'site/')
+  const mdPrefix = opts.mdPrefix !== undefined ? opts.mdPrefix : prefix;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -304,16 +389,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Header ───────────────────────────────────── */
+/* ── Header (dark, like orca.dev) ─────────────── */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   height: var(--header-h);
-  border-bottom: 1px solid var(--border);
   display: flex; align-items: center;
   padding: 0 20px;
   backdrop-filter: blur(12px) saturate(180%);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
-  background: color-mix(in srgb, var(--background) 85%, transparent);
+  background: rgba(8, 9, 10, .82);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
 }
 .header-inner {
   display: flex; align-items: center; gap: 16px;
@@ -321,14 +406,14 @@ body {
 }
 .logo {
   display: flex; align-items: center; gap: 10px;
-  text-decoration: none; color: var(--foreground);
+  text-decoration: none; color: #f7f8f8;
   font-weight: 600; font-size: 16px;
   white-space: nowrap; letter-spacing: -.01em;
 }
 .logo svg { width: 26px; height: 26px; }
 .logo .badge {
   font-size: 10.5px; font-weight: 500;
-  background: var(--muted); color: var(--muted-fg);
+  background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .65);
   padding: 2px 7px; border-radius: 9999px;
   letter-spacing: .02em;
 }
@@ -337,22 +422,57 @@ body {
   margin-left: auto;
 }
 .header-nav a {
-  color: var(--muted-fg); text-decoration: none;
+  color: rgba(255, 255, 255, .62); text-decoration: none;
   font-size: 13.5px; font-weight: 500; padding: 6px 12px;
   border-radius: 6px; transition: all .15s;
 }
-.header-nav a:hover { color: var(--foreground); background: var(--muted); }
+.header-nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.header-nav a[aria-current="page"] { color: #fff; }
+/* Header action icons (Discord / X / GitHub) */
+.header-actions {
+  display: flex; align-items: center; gap: 2px;
+  margin-left: 8px;
+}
+.header-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  color: rgba(255, 255, 255, .6); text-decoration: none;
+  transition: all .15s;
+}
+.header-icon:hover { background: rgba(255, 255, 255, .05); color: #fff; }
+.header-icon svg { width: 15px; height: 15px; }
+.header-star {
+  display: flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 8px; border-radius: 6px;
+  color: rgba(255, 255, 255, .85); text-decoration: none;
+  font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums;
+  transition: all .15s;
+}
+.header-star:hover { background: rgba(255, 255, 255, .05); color: #fff; }
+.header-star svg { width: 15px; height: 15px; }
+/* Plugins ghost + Download primary buttons */
+.header-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px; border-radius: 6px;
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  text-decoration: none; transition: all .15s; margin-left: 4px;
+}
+.header-btn svg { width: 14px; height: 14px; }
+.header-btn.ghost { color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .04); }
+.header-btn.ghost:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.header-btn.primary { background: #f7f8f8; color: #08090a; }
+.header-btn.primary:hover { background: #fff; }
 .theme-toggle {
-  background: none; border: 1px solid var(--border);
+  background: none; border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 6px; padding: 5px 7px; cursor: pointer;
-  color: var(--muted-fg); font-size: 14px;
+  color: rgba(255, 255, 255, .65); font-size: 14px;
   display: flex; align-items: center;
   transition: all .15s; margin-left: 8px;
 }
-.theme-toggle:hover { border-color: var(--ring); color: var(--foreground); }
+.theme-toggle:hover { border-color: rgba(255, 255, 255, .3); color: #fff; }
 .menu-toggle {
   display: none; background: none; border: none;
-  cursor: pointer; color: var(--foreground); font-size: 20px;
+  cursor: pointer; color: #f7f8f8; font-size: 20px;
   padding: 4px 8px;
 }
 
@@ -410,6 +530,26 @@ body {
   background: var(--sidebar-accent);
 }
 
+/* ── Collapsed sidebar ───────────────────────── */
+body.sidebar-collapsed .sidebar { width: 0; padding: 0; border-right: none; overflow: hidden; }
+body.sidebar-collapsed .content-wrap { margin-left: 0; }
+body.sidebar-collapsed .collapse-toggle svg { transform: rotate(180deg); }
+.collapse-toggle {
+  position: fixed; top: calc(var(--header-h) + 12px); left: 12px;
+  z-index: 40;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--muted); border: 1px solid var(--border);
+  color: var(--muted-fg); cursor: pointer; padding: 0;
+  transition: all .15s;
+}
+.collapse-toggle:hover { background: var(--sidebar-accent); color: var(--foreground); }
+.collapse-toggle svg { width: 16px; height: 16px; transition: transform .2s; }
+@media (max-width: 900px) {
+  .collapse-toggle { display: none; }
+  body.sidebar-collapsed .sidebar { width: var(--sidebar-w); padding: 12px 0; border-right: 1px solid var(--sidebar-border); overflow-y: auto; }
+}
+
 /* ── Content ──────────────────────────────────── */
 .content-wrap {
   margin-left: var(--sidebar-w);
@@ -456,6 +596,39 @@ body {
   color: var(--link-hover);
 }
 .content strong { font-weight: 600; }
+
+/* ── Mascot strip (bots page) ─────────────────── */
+.content .mascot-strip {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 1.6em;
+}
+.content .mascot-strip img {
+  width: 44px; height: 44px; border-radius: 10px;
+  object-fit: cover; display: block;
+  border: 1px solid var(--border);
+}
+
+/* ── Figures (images from official site) ─────── */
+.content figure.doc-figure {
+  margin: 1.6em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+.content figure.doc-figure a { display: block; text-decoration: none; }
+.content figure.doc-figure img {
+  display: block; width: 100%; height: auto;
+  border-radius: 0;
+}
+.content figure.doc-figure figcaption {
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: var(--muted-fg);
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
+}
+
 .content ul, .content ol {
   margin-bottom: 1em; padding-left: 1.5em;
 }
@@ -499,7 +672,7 @@ body {
   border-radius: 0;
 }
 .code-lang {
-  display: flex; align-items: center;
+  display: flex; align-items: center; justify-content: space-between;
   padding: 6px 16px;
   background: var(--muted);
   border-bottom: 1px solid var(--code-border);
@@ -509,6 +682,16 @@ body {
   text-transform: lowercase;
   letter-spacing: .03em;
 }
+.code-copy {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 6px;
+  background: none; border: none; cursor: pointer;
+  color: var(--muted-fg); padding: 0;
+  transition: all .15s;
+}
+.code-copy:hover { background: var(--sidebar-accent); color: var(--foreground); }
+.code-copy svg { width: 14px; height: 14px; }
+.code-copy.copied { color: var(--foreground); }
 
 /* Source link footer */
 .source-link {
@@ -589,6 +772,22 @@ body {
   font-weight: 600; color: var(--foreground);
   margin-bottom: 12px; font-size: 13px;
 }
+/* TOC header row with action buttons */
+.toc-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 12px;
+}
+.toc-head .toc-title { margin-bottom: 0; }
+.toc-actions { display: flex; align-items: center; gap: 2px; }
+.toc-action {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 6px;
+  color: var(--muted-fg); background: none; border: none;
+  cursor: pointer; text-decoration: none; padding: 0;
+  transition: all .15s;
+}
+.toc-action:hover { background: var(--muted); color: var(--foreground); }
+.toc-action svg { width: 14px; height: 14px; }
 .toc a {
   display: block; color: var(--muted-fg);
   text-decoration: none; padding: 3px 0 3px 12px;
@@ -619,6 +818,70 @@ body {
   font-size: 14px; font-weight: 500; color: var(--foreground);
 }
 .page-nav a.next { text-align: right; margin-left: auto; }
+/* Heading anchor */
+.heading-anchor { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 6px; border-radius: 4px; color: var(--muted-fg); opacity: 0; transition: opacity .15s; text-decoration: none; vertical-align: middle; }
+.content h2:hover .heading-anchor, .content h3:hover .heading-anchor { opacity: 1; }
+.heading-anchor:hover { background: var(--muted); color: var(--foreground); }
+.heading-anchor svg { width: 14px; height: 14px; }
+
+/* Breadcrumbs */
+.breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted-fg); margin-bottom: 1.5em; }
+.breadcrumbs a { color: var(--muted-fg); text-decoration: none; transition: color .15s; }
+.breadcrumbs a:hover { color: var(--foreground); }
+.breadcrumbs .sep { color: var(--border); }
+
+/* Page intro (meta description under the title) */
+.page-intro { font-size: 1.02em; color: var(--muted-fg); line-height: 1.7; margin-bottom: 1.6em; max-width: 680px; }
+
+/* ── Home hero ─────────────────────────────────── */
+.home-hero { padding: 56px 0 44px; text-align: center; }
+.home-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 500; color: var(--muted-fg);
+  background: var(--muted); border: 1px solid var(--border);
+  padding: 5px 14px; border-radius: 9999px;
+  margin-bottom: 22px; letter-spacing: .01em;
+}
+.home-title {
+  border: none; font-size: 2.7em; margin-bottom: .45em;
+  letter-spacing: -.03em; line-height: 1.12; font-weight: 700;
+}
+.home-sub {
+  color: var(--muted-fg); font-size: 1.05em; max-width: 620px;
+  margin: 0 auto 2.4em; line-height: 1.75;
+}
+.home-ctas {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+.home-ctas .btn-primary, .home-ctas .btn-secondary {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 22px; border-radius: 8px;
+  text-decoration: none; font-weight: 500; font-size: 14px;
+  transition: all .15s;
+}
+.home-ctas .btn-primary { background: var(--primary); color: var(--primary-fg); }
+.home-ctas .btn-primary:hover { opacity: .88; }
+.home-ctas .btn-primary .arr { opacity: .7; }
+.home-ctas .btn-secondary {
+  border: 1px solid var(--border); color: var(--foreground);
+}
+.home-ctas .btn-secondary:hover { border-color: var(--ring); background: var(--muted); }
+
+/* Site footer */
+.site-footer { border-top: 1px solid var(--border); margin-top: 4em; padding: 2.5em 0 2em; }
+.footer-inner { max-width: var(--content-max); margin: 0 auto; padding: 0 48px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2em; margin-bottom: 2em; }
+.footer-brand .logo { font-size: 15px; }
+.footer-brand p { font-size: 13px; color: var(--muted-fg); line-height: 1.6; margin-top: .5em; max-width: 280px; }
+.footer-col h4 { font-size: 12px; font-weight: 600; color: var(--foreground); margin-bottom: .6em; text-transform: uppercase; letter-spacing: .03em; }
+.footer-col a { display: block; font-size: 13px; color: var(--muted-fg); text-decoration: none; padding: 3px 0; transition: color .15s; }
+.footer-col a:hover { color: var(--foreground); }
+.footer-bottom { font-size: 12px; color: var(--muted-fg); padding-top: 1.5em; border-top: 1px solid var(--border); }
+.footer-bottom p { margin-bottom: .3em; }
+@media (max-width: 900px) {
+  .footer-inner { padding: 0 20px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
 
 /* ── Search ───────────────────────────────────── */
 .search-box {
@@ -684,6 +947,9 @@ body {
 @media (max-width: 1200px) {
   .toc { display: none; }
 }
+@media (max-width: 1020px) {
+  .header-btn.ghost { display: none; }
+}
 @media (max-width: 900px) {
   .sidebar {
     transform: translateX(-100%);
@@ -694,7 +960,9 @@ body {
   .content-wrap { margin-left: 0; }
   .content { padding: 24px 20px 60px; }
   .menu-toggle { display: block; }
-  .header-nav a:not(.always) { display: none; }
+  .header-nav { display: none; }
+  .header-star { display: none; }
+  .header-actions { gap: 0; }
 }
 
 /* ── Overlay for mobile sidebar ───────────────── */
@@ -717,23 +985,34 @@ body {
 <div class="header-inner">
   <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
   <a href="${prefix}index.html" class="logo">
-    <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
+    <svg viewBox="0 0 318.6 202.67" fill="currentColor" style="width:26px;height:26px;"><path d="m 177.81311,248.33334 c 23.82304,-41.29793 40.54045,-66.84626 49.51207,-75.66667 6.81685,-6.70196 10.07373,-8.7374 20.07265,-12.54475 34.57822,-13.16655 61.04674,-26.78733 72.37222,-37.24295 9.62924,-8.88966 9.34286,-9.01142 -23.43671,-9.964 -35.71756,-1.03796 -43.72989,0.42119 -62.17546,11.323 -16.72118,9.88265 -34.20103,30.11225 -42.74704,49.47157 -2.57353,5.82985 -14.81294,44.3056 -27.96399,87.90747 -2.86036,9.48343 -3.02466,11.71633 -0.86213,11.71633 0.44382,0 7.29659,-11.25 15.22839,-25 z m -65.14644,-8.32267 C 120,239.3326 130.5,237.50979 136,235.95998 c 5.5,-1.5498 12.25,-3.13783 15,-3.52895 2.75,-0.39111 5,-0.95485 5,-1.25275 0,-0.29789 2.15135,-7.58487 4.78078,-16.19328 8.49209,-27.80201 12.21334,-40.41629 21.13747,-71.65166 4.81891,-16.86667 11.23502,-39.185 14.25802,-49.596301 5.12803,-17.66103 5.74763,-23.07037 2.64253,-23.07037 -1.84887,0 -4.07048,6.908293 -16.72243,52.000001 -21.78975,77.65896 -20.80806,74.74393 -26.84794,79.72251 -7.5925,6.25838 -25.03916,14.82524 -36.10856,17.73044 -17.0947,4.48656 -33.410599,3.86724 -53.116765,-2.01622 -18.569242,-5.54403 -23.142662,-5.80284 -33.639754,-1.9037 -5.875424,2.18242 -9.864152,5.04363 -16.716684,11.99127 -4.95,5.0187 -9.0000001,10.02884 -9.0000001,11.13364 0,1.75174 5.9276921,2.00299 46.3333351,1.96383 25.483334,-0.0247 52.333338,-0.59969 59.666668,-1.27777 z M 252.69513,104.63708 c 12.18267,-3.48651 15.77304,-7.895503 9.63821,-11.835773 -10.19296,-6.546726 -36.19849,-1.77301 -41.19436,7.561863 -1.2556,2.3461 -0.98698,3.2037 1.68353,5.375 2.69471,2.19098 4.59991,2.47691 12.53928,1.88189 5.14899,-0.3859 12.94899,-1.72824 17.33334,-2.98298 z"/></svg>
     Orca 中文文档
     <span class="badge">ZH</span>
   </a>
   <nav class="header-nav">
     <a href="${prefix}index.html" class="always">首页</a>
-    <a href="${prefix}start/what-is-orca.html">文档</a>
+    <a href="${prefix}start/what-is-orca.html"${opts.isDocs ? ' aria-current="page"' : ''}>文档</a>
     <a href="https://orca.dev/changelog">更新日志</a>
-    <a href="https://orca.dev/download">下载</a>
-    <a href="https://github.com/yinyuncan/orca-docs-zh" target="_blank">GitHub</a>
+    <a href="https://orca.dev/enterprise">企业版</a>
   </nav>
+  <div class="header-actions">
+    <a href="https://discord.gg/fzjDKHxv8Q" target="_blank" rel="noopener" class="header-icon" aria-label="Join the Orca Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+    <a href="https://x.com/orca_build" target="_blank" rel="noopener" class="header-icon" aria-label="Follow Orca on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-6.52 7.455L22.152 22h-6.01l-4.707-6.17L6.04 22H3.28l6.973-7.97L2 2h6.163l4.255 5.593zM17.276 20.346h1.527L7.334 3.567H5.695z"/></svg></a>
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" class="header-star" aria-label="Star Orca on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="tabular-nums">184k</span></a>
+    <a href="https://orca.dev/plugins" class="header-btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></svg>插件</a>
+    <a href="https://orca.dev/download" class="header-btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>下载</a>
+  </div>
   <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">🌓</button>
 </div>
 </header>
 
 <!-- Sidebar overlay (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Collapse sidebar toggle -->
+<button class="collapse-toggle" onclick="toggleCollapseSidebar()" aria-label="Collapse Sidebar" id="collapseBtn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+</button>
 
 <div class="layout">
 <!-- Sidebar -->
@@ -749,14 +1028,56 @@ body {
 <!-- Content -->
 <main class="content-wrap">
 <div class="content" id="content">
+${breadcrumb ? `<nav class="breadcrumbs" aria-label="Breadcrumb">${breadcrumb}</nav>` : ''}
 ${content}
 ${opts.pageNav || ''}
 </div>
 </main>
 </div>
 
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-inner">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="${prefix}index.html" class="logo">
+        <svg viewBox="0 0 318.6 202.67" fill="currentColor" style="width:22px;height:22px;"><path d="m 177.81311,248.33334 c 23.82304,-41.29793 40.54045,-66.84626 49.51207,-75.66667 6.81685,-6.70196 10.07373,-8.7374 20.07265,-12.54475 34.57822,-13.16655 61.04674,-26.78733 72.37222,-37.24295 9.62924,-8.88966 9.34286,-9.01142 -23.43671,-9.964 -35.71756,-1.03796 -43.72989,0.42119 -62.17546,11.323 -16.72118,9.88265 -34.20103,30.11225 -42.74704,49.47157 -2.57353,5.82985 -14.81294,44.3056 -27.96399,87.90747 -2.86036,9.48343 -3.02466,11.71633 -0.86213,11.71633 0.44382,0 7.29659,-11.25 15.22839,-25 z m -65.14644,-8.32267 C 120,239.3326 130.5,237.50979 136,235.95998 c 5.5,-1.5498 12.25,-3.13783 15,-3.52895 2.75,-0.39111 5,-0.95485 5,-1.25275 0,-0.29789 2.15135,-7.58487 4.78078,-16.19328 8.49209,-27.80201 12.21334,-40.41629 21.13747,-71.65166 4.81891,-16.86667 11.23502,-39.185 14.25802,-49.596301 5.12803,-17.66103 5.74763,-23.07037 2.64253,-23.07037 -1.84887,0 -4.07048,6.908293 -16.72243,52.000001 -21.78975,77.65896 -20.80806,74.74393 -26.84794,79.72251 -7.5925,6.25838 -25.03916,14.82524 -36.10856,17.73044 -17.0947,4.48656 -33.410599,3.86724 -53.116765,-2.01622 -18.569242,-5.54403 -23.142662,-5.80284 -33.639754,-1.9037 -5.875424,2.18242 -9.864152,5.04363 -16.716684,11.99127 -4.95,5.0187 -9.0000001,10.02884 -9.0000001,11.13364 0,1.75174 5.9276921,2.00299 46.3333351,1.96383 25.483334,-0.0247 52.333338,-0.59969 59.666668,-1.27777 z M 252.69513,104.63708 c 12.18267,-3.48651 15.77304,-7.895503 9.63821,-11.835773 -10.19296,-6.546726 -36.19849,-1.77301 -41.19436,7.561863 -1.2556,2.3461 -0.98698,3.2037 1.68353,5.375 2.69471,2.19098 4.59991,2.47691 12.53928,1.88189 5.14899,-0.3859 12.94899,-1.72824 17.33334,-2.98298 z"/></svg>
+        Orca
+      </a>
+      <p>The agent development environment. Free and open source for macOS, Windows, and Linux.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="https://orca.dev/download">Download</a>
+      <a href="https://orca.dev/changelog">Changelog</a>
+      <a href="https://orca.dev/plugins">Plugins</a>
+      <a href="https://orca.dev/enterprise">Enterprise</a>
+      <a href="${prefix}start/what-is-orca.html">Docs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/fzjDKHxv8Q" target="_blank" rel="noopener">Discord</a>
+      <a href="https://x.com/orca_build" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="https://stably.ai" target="_blank" rel="noopener">Stably</a>
+      <a href="https://orca.dev/privacy" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://orca.dev/terms" target="_blank" rel="noopener">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Lovecast Inc. d/b/a Stably AI. All rights reserved.</p>
+    <p>Backed by Y Combinator. Built in San Francisco. · 中文翻译 © 2025 yinyuncan</p>
+  </div>
+</div>
+</footer>
+
 <!-- TOC -->
-${opts.toc ? `<nav class="toc" id="toc"><div class="toc-title">On this page</div>${opts.toc}</nav>` : ''}
+${opts.toc ? `<nav class="toc" id="toc"><div class="toc-head"><div class="toc-title">On this page</div><div class="toc-actions">` +
+  (opts.tocActions || '') +
+  `</div></div>${opts.toc}</nav>` : ''}
 
 <script>
 const _prefix = '${prefix}';
@@ -790,6 +1111,18 @@ function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
   document.getElementById('sidebarOverlay').classList.toggle('show');
 }
+
+// ── Sidebar collapse (desktop) ──────────────────
+function toggleCollapseSidebar() {
+  document.body.classList.toggle('sidebar-collapsed');
+  localStorage.setItem('orca-sidebar-collapsed',
+    document.body.classList.contains('sidebar-collapsed') ? '1' : '0');
+}
+(function() {
+  if (localStorage.getItem('orca-sidebar-collapsed') === '1') {
+    document.body.classList.add('sidebar-collapsed');
+  }
+})();
 
 // ── Sidebar group collapse ──────────────────────
 document.querySelectorAll('.sidebar-group-title').forEach(el => {
@@ -878,7 +1211,7 @@ function filterSidebar(q) {
 async function copyMarkdown(btn) {
   const file = btn.dataset.mdFile;
   try {
-    const r = await fetch("${prefix}" + file + ".md");
+    const r = await fetch("${mdPrefix}" + file + ".md");
     if (!r.ok) throw new Error("not found");
     const md = await r.text();
     await navigator.clipboard.writeText(md);
@@ -888,6 +1221,22 @@ async function copyMarkdown(btn) {
     btn.textContent = "失败";
     setTimeout(() => { btn.textContent = "复制 Markdown"; }, 2000);
   }
+}
+
+// ── Copy code block ─────────────────────────────
+async function copyCode(btn) {
+  const block = btn.closest('.code-block');
+  const code = block && block.querySelector('code');
+  if (!code) return;
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+    }, 1500);
+  } catch(e) {}
 }
 // ── Keyboard shortcut for search ────────────────
 document.addEventListener('keydown', e => {
@@ -921,31 +1270,51 @@ function buildSidebar(currentFile, prefix = '') {
 
 // ── Generate TOC from headings ──────────────────────────
 
-function buildToc(html) {
+function buildToc(html, currentFile = '') {
   const ids = new Set();
   let toc = '';
-  const re = /<h([23])[^>]*>(.*?)<\/h\1>/gi;
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const level = m[1];
-    let text = m[2].replace(/<[^>]+>/g, '');
-    let id = text.toLowerCase()
-      .replace(/[^\w一-鿿\s-]/g, '')
-      .replace(/\s+/g, '-');
-    // Deduplicate
+  const official = ANCHORS[currentFile];
+  let officialIdx = 0;
+  html = html.replace(/<h([23])([^>]*)>(.*?)<\/h\1>/gi, (match, level, attrs, inner) => {
+    let text = inner.replace(/<[^>]+>/g, '');
+    let id;
+    if (official && officialIdx < official.length && official[officialIdx]) {
+      // Use the official English slug so cross-page anchors resolve
+      id = official[officialIdx++];
+    } else {
+      id = text.toLowerCase()
+        .replace(/[^\w一-鿿\s-]/g, '')
+        .replace(/\s+/g, '-');
+    }
     let baseId = id;
     let n = 1;
     while (ids.has(id)) { id = `${baseId}-${++n}`; }
     ids.add(id);
-    // Inject id into the heading in the content HTML
-    html = html.replace(
-      new RegExp(`(<h${level}[^>]*)>(.*?)</h${level}>`, 'i'),
-      `$1 id="${id}">$2</h${level}>`
-    );
+    const anchor = `<a class="heading-anchor" href="#${id}" aria-label="Copy anchor link">#</a>`;
     const cls = level === '3' ? ' class="toc-h3"' : '';
     toc += `<a href="#${id}"${cls}>${text}</a>`;
-  }
+    return `<h${level}${attrs} id="${id}">${inner}${anchor}</h${level}>`;
+  });
   return { html, toc };
+}
+
+// ── TOC action buttons (Edit / Copy / Raw) ──────
+
+const SVG_PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>';
+const SVG_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const SVG_FILE_TEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>';
+
+function buildTocActions(mdPath, rawPath) {
+  // mdPath may carry a relative prefix ("../model/worktrees") — strip it for the GitHub URL
+  const ghRel = mdPath.replace(/^(\.\.\/)+/, '');
+  const ghUrl = `https://github.com/yinyuncan/orca-docs-zh/blob/main/docs/${ghRel}.md`;
+  // The index page's official raw lives at /docs/raw (no /index suffix — raw/index 500s)
+  const rawUrl = rawPath
+    ? `https://orca.dev/docs/raw/${rawPath === 'index' ? '' : rawPath}`
+    : null;
+  return `<a class="toc-action" href="${ghUrl}" target="_blank" rel="noopener" aria-label="Edit on GitHub" title="Edit on GitHub">${SVG_PENCIL}</a>` +
+    `<button class="toc-action" onclick="copyMarkdown(this)" data-md-file="${mdPath}" aria-label="Copy page as Markdown" title="Copy as Markdown">${SVG_COPY}</button>` +
+    (rawUrl ? `<a class="toc-action" href="${rawUrl}" target="_blank" rel="noopener" aria-label="View raw Markdown" title="View raw Markdown">${SVG_FILE_TEXT}</a>` : '');
 }
 
 // ── Generate page nav (prev/next) ───────────────────────
@@ -993,10 +1362,10 @@ function build() {
     const noExt = rel.replace(/\.md$/, '');
     const prefix = prefixFor(noExt);
     const md = readMd(path.join(DOCS_DIR, rel));
-    const { html: rawHtml, sourceUrl } = mdToHtml(md, prefix);
+    const { html: rawHtml, sourceUrl } = mdToHtml(md, prefix, noExt);
 
     // Build TOC + inject heading IDs
-    const result = buildToc(rawHtml);
+    const result = buildToc(rawHtml, noExt);
     let html = result.html;
     const tocHtml = result.toc;
 
@@ -1004,23 +1373,38 @@ function build() {
     const sidebarHtml = buildSidebar(noExt, prefix);
     const pageNav = buildPageNav(noExt, prefix);
 
+    // Breadcrumb: Docs › <group title>
+    const group = SIDEBAR.find(g => g.items.some(i => i.file === noExt));
+    const breadcrumb = group
+      ? `<a href="${prefix}start/what-is-orca.html">Docs</a><span class="sep">›</span><span>${group.title}</span>`
+      : '';
+    // Intro (meta description) right after the page title
+    const intro = METAS[noExt] || '';
+    if (intro) {
+      html = html.replace(/^(<h1[^>]*>.*?<\/h1>)/, `$1\n<p class="page-intro">${intro}</p>`);
+    }
+
     // Source link footer
     // Action bar: source link + copy markdown + edit on github
     const ghBase = "https://github.com/yinyuncan/orca-docs-zh/blob/main/docs";
     const rawBase = "https://orca.dev/docs/raw";
     const mdFile = noExt.replace(/\/$/, "");
+    const ghRel = mdFile.replace(/^(\.\.\/)+/, '');
     const sourceLink = `<div class="source-link">` +
       (sourceUrl ? `<a href="${sourceUrl}" target="_blank" rel="noopener">查看英文原文 ↗</a>` : "") +
       `<span class="source-actions">` +
       `<button class="action-btn" onclick="copyMarkdown(this)" data-md-file="${mdFile}">复制 Markdown</button>` +
-      `<a class="action-btn" href="${ghBase}/${mdFile}.md" target="_blank" rel="noopener">在 GitHub 编辑</a>` +
+      `<a class="action-btn" href="${ghBase}/${ghRel}.md" target="_blank" rel="noopener">在 GitHub 编辑</a>` +
       `</span></div>`;
 
     const outPath = path.join(OUT_DIR, `${noExt}.html`);
     writeOut(outPath, pageTemplate(title, html + sourceLink, sidebarHtml, {
       toc: tocHtml || undefined,
+      tocActions: buildTocActions(prefix + mdFile, ZH_TO_EN[noExt] || noExt),
       pageNav,
       prefix,
+      breadcrumb,
+      isDocs: true,
     }));
     count++;
   }
@@ -1030,9 +1414,9 @@ function build() {
   for (const rel of siteFiles) {
     const noExt = rel.replace(/\.md$/, '');
     const md = readMd(path.join(SITE_DIR, rel));
-    const { html: rawHtml, sourceUrl } = mdToHtml(md, './');
+    const { html: rawHtml, sourceUrl } = mdToHtml(md, './', 'site/' + noExt);
 
-    const result = buildToc(rawHtml);
+    const result = buildToc(rawHtml, 'site/' + noExt);
     let html = result.html;
 
     const title = (md.match(/^#\s+(.+)/m) || [, noExt])[1];
@@ -1045,28 +1429,44 @@ function build() {
       `<a class="action-btn" href="${ghSiteBase}/${mdFileS}.md" target="_blank" rel="noopener">在 GitHub 编辑</a>` +
       `</span></div>`;
 
+    // Intro (meta description) right after the page title
+    const introS = METAS['site/' + noExt] || '';
+    if (introS) {
+      html = html.replace(/^(<h1[^>]*>.*?<\/h1>)/, `$1\n<p class="page-intro">${introS}</p>`);
+    }
+
+    // Site TOC actions: Edit on GitHub → site/<file>.md; copy button data-md-file must be
+    // relative to the page (site-bots.html) so fetch("site/" + file + ".md") hits _site/site/bots.md
+    const tocActionsS = `<a class="toc-action" href="https://github.com/yinyuncan/orca-docs-zh/blob/main/site/${mdFileS}.md" target="_blank" rel="noopener" aria-label="Edit on GitHub" title="Edit on GitHub">${SVG_PENCIL}</a>` +
+      `<button class="toc-action" onclick="copyMarkdown(this)" data-md-file="${mdFileS}" aria-label="Copy page as Markdown" title="Copy as Markdown">${SVG_COPY}</button>`;
+
     const outPath = path.join(OUT_DIR, `site-${noExt}.html`);
     writeOut(outPath, pageTemplate(title, html + sourceLink, buildSidebar('', './'), {
       toc: result.toc || undefined,
-      prefix: './',
+      tocActions: tocActionsS,
+      prefix: '',
+      mdPrefix: 'site/',
     }));
     count++;
   }
   // ── Home page ───────────────────────────────────
   const homeHtml = `
-<div style="padding: 56px 0 40px; text-align:center;">
-  <div style="display:inline-flex; align-items:center; gap:12px; margin-bottom:24px;">
-    <svg viewBox="0 0 32 32" fill="none" style="width:36px;height:36px;"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 20c2-6 4-8 6-8s4 2 6 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="currentColor"/><circle cx="20" cy="13" r="1.5" fill="currentColor"/></svg>
-    <span style="font-size:12px; font-weight:500; background:var(--muted); color:var(--muted-fg); padding:3px 10px; border-radius:9999px; letter-spacing:.02em;">中文文档</span>
-  </div>
-  <h1 style="border:none; font-size:2.6em; margin-bottom:.4em; letter-spacing:-.03em; line-height:1.15;">Orca 中文文档</h1>
-  <p style="color:var(--muted-fg); font-size:1.05em; max-width:580px; margin:0 auto 2.5em; line-height:1.75;">
-    Orca 是一个开源桌面 IDE，用于并行运行多个 AI 编程代理。每个任务获得自己的 git worktree、代理终端和浏览器标签页——让你可以在 Claude Code、Codex、Cursor CLI 等之间自由切换，互不干扰。
+<div class="home-hero">
+  <div class="home-badge">✨ 全新推出 Orca Bots —— agent IDE 中的 bots</div>
+  <h1 class="home-title">Orca 中文文档</h1>
+  <p class="home-sub">
+    开源的 Agent 开发环境（ADE）：并行运行 Claude Code、Codex、Gemini 和 Cursor CLI，每个任务都有自己的 worktree、代理终端和浏览器标签页。现在还有 bots：从 Slack、Linear 或 GitHub 派发任务，需要时随时介入。
   </p>
-  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:3.5em;">
-    <a href="./start/what-is-orca.html" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; background:var(--primary); color:var(--primary-fg); border-radius:8px; text-decoration:none; font-weight:500; font-size:14px;">开始阅读 <span style="opacity:.7">→</span></a>
-    <a href="https://orca.dev/download" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">下载 Orca</a>
-    <a href="https://github.com/yinyuncan/orca-docs-zh" style="display:inline-flex; align-items:center; gap:6px; padding:10px 22px; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:var(--foreground); font-weight:500; font-size:14px;">GitHub</a>
+  <div class="home-ctas">
+    <a href="./start/what-is-orca.html" class="btn-primary">开始阅读 <span class="arr">→</span></a>
+    <a href="https://orca.dev/download" class="btn-secondary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+      下载 Orca
+    </a>
+    <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener" class="btn-secondary">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      在 GitHub 上查看
+    </a>
   </div>
 </div>
 
@@ -1115,7 +1515,9 @@ ${siteFiles.map(rel => {
       if (!fs.existsSync(mdPath)) continue;
       const md = readMd(mdPath);
       const title = (md.match(/^#\s+(.+)/m) || [, item.text])[1];
-      const body = md.replace(/^#\s+.+\n/m, '').replace(/^Source:.*\n/m, '').replace(/```[\s\S]*?```/g, '').replace(/\n+/g, ' ').trim();
+      const body = md.replace(/^#\s+.+\n/m, '').replace(/^Source:.*\n/m, '')
+        .replace(/^\*\[图：[^\]]*\]\*([ \t]*)\r?$/gm, '')
+        .replace(/```[\s\S]*?```/g, '').replace(/\n+/g, ' ').trim();
       const snippet = body.slice(0, 200);
       searchIndex.push({ t: title, u: item.file + '.html', c: group.title, s: snippet });
     }
@@ -1138,6 +1540,19 @@ ${siteFiles.map(rel => {
     mdCount++;
   }
   console.log("  Copied " + mdCount + " .md files");
+
+  // ── Copy static assets (mascots etc.) into _site ──
+  const ASSETS_SRC = path.join(__dirname, 'assets');
+  if (fs.existsSync(ASSETS_SRC)) {
+    const ASSETS_OUT = path.join(OUT_DIR, 'assets');
+    fs.mkdirSync(ASSETS_OUT, { recursive: true });
+    let assetCount = 0;
+    for (const f of fs.readdirSync(ASSETS_SRC)) {
+      fs.copyFileSync(path.join(ASSETS_SRC, f), path.join(ASSETS_OUT, f));
+      assetCount++;
+    }
+    console.log('  Copied ' + assetCount + ' assets');
+  }
 
   console.log(`✅ Built ${count} pages → _site/`);
 }

@@ -146,7 +146,7 @@ Use for adb-connected Android AVDs/devices: list/boot, tap/swipe/type, hardware 
 npx skills add https://github.com/stablyai/orca --skill orca-per-workspace-env --global
 ```
 
-Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run Orca](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments).
+Use when setting up or debugging per-workspace environment recipes in `orca.yaml`. See [Ways to run Orca](/docs/ways-to-run#4-cloud-vms-per-workspace-environments).
 
 ## orca-plugin-authoring
 

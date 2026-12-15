@@ -137,6 +137,8 @@ Quick Commands 使用与桌面相同的保存列表并双向同步。
 
 从 worktree 会话打开会话侧边栏并点击 **Source Control**。用它做小型后续工作：检查分支状态、检查更改的路径、stage 或 unstage 文件，并在 staged 集合就绪后 commit。浏览分支 commits 并在 diff 视图中打开其更改的文件。在 diffs 中跳转文件、折叠上下文，并在代码旁边读取或添加 pull-request review comments。你还可以解决冲突和完成合并。如果分支已有 GitHub pull request，从空 PR 状态使用 **Link an existing PR** 附加它而非创建新的。
 
+PR 面板还支持 GitLab merge requests，包括自托管实例。打开 merge request 审查其状态、评论、pipeline jobs 和 reviewers，或使用可用的 review 和 merge 操作。参见 [pull and merge requests](/docs/review/github)。
+
 ## Browser links
 
 在手机 **Settings → Browser → Open links** 下为聊天和终端输出中的 web 链接选择 **Ask each time**、**Orca browser on desktop** 或 **Phone browser**。Ask each time 还提供 **Copy link**。如果桌面无法打开浏览器标签页，Orca 回退到手机浏览器。更新手机应用和桌面以使用共享设置。
@@ -156,6 +158,7 @@ Quick Commands 使用与桌面相同的保存列表并双向同步。
 移动端终端有专门的 **Terminal settings** 界面（Settings → Terminal）：
 
 - **Text size** — WebView 在 fit-to-width 之上应用的 50%–200% 基线缩放。终端中的捏合缩放吸附到相同预设并持久化。该设置是每设备的且不改变桌面终端。
+- **Predictive local echo** — 为手机终端选择 Off、Auto 或 Always 以及预测文本样式。Auto 在高延迟连接上预测输入；参见 [Predictive typing](/docs/terminal/terminal#predictive-typing-on-remote-terminals)。
 - **Autocomplete & autocorrect** — 默认关闭使 OS 永不重写命令栏中的命令、标志或路径。为手机风格输入开启它；实时键盘捕获输入在两种情况下仍流式传输原始按键。
 
 键盘以与原生屏幕相同的方式覆盖页面，页面报告其高度以便 composer 和活跃字段在你输入时保持可见。

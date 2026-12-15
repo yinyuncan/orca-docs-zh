@@ -34,6 +34,14 @@ Orca 的代码编辑器是 Monaco——与 VS Code 相同的编辑器——加�
 - `Cmd-F` / `Cmd-Shift-F` — 文件查找 / worktree 查找。有文本选中时文件查找从当前选择种子搜索框。
 - `Cmd-Click` — go to definition（语言扩展支持处）。
 
+## Vim keybindings
+
+在 [Settings → General → Editor keybindings](/docs/settings/reference) 下选择 **Vim**，或从文件标签页的 **⋯** 菜单切换 **Vim mode**。Vim 按键绑定应用于文件和可编辑的 diff。切换模式会保留你的编辑和撤销历史。
+
+## JSON schemas
+
+JSON 和 JSONC 文件可以使用它们的 `$schema` 或匹配的 SchemaStore schema 来进行验证、补全和悬停信息。打开 problems popover 检查验证问题。
+
 ## Git blame
 
 Git blame 状态项显示光标处行的作者和日期。在仓库工作区中选择它打开 commit。在 **Settings → Editor** 下开启 **Inline git blame** 在代码旁显示注释。

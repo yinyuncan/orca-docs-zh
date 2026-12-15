@@ -18,7 +18,7 @@ Timeline: Conductor Cloud shuts down on November 20, 2026, and the Conductor des
 | Workspace                                  | [Worktree](/docs/model/worktrees) — its own branch, files, and agent terminals                                                                |
 | `~/conductor/workspaces/<repo>/<name>`     | Shown in Orca where they are (hidden by default); new Orca workspaces go in Orca's workspace folder                                           |
 | `conductor.json` setup and archive scripts | `scripts.setup` and `scripts.archive` in `orca.yaml`                                                                                          |
-| Run button and actions                     | [Quick Commands](/docs/terminal/terminal#quick-commands) — one click opens a terminal tab and runs it                                                  |
+| Run button and actions                     | [Quick Commands](/docs/terminal#quick-commands) — one click opens a terminal tab and runs it                                                  |
 | `CONDUCTOR_ROOT_PATH`                      | `ORCA_ROOT_PATH` — Orca still sets `CONDUCTOR_ROOT_PATH` for setup and archive scripts                                                        |
 | `CONDUCTOR_WORKSPACE_PATH`                 | `ORCA_WORKTREE_PATH`                                                                                                                          |
 | `CONDUCTOR_WORKSPACE_NAME`                 | `ORCA_WORKSPACE_NAME`                                                                                                                         |
@@ -26,12 +26,12 @@ Timeline: Conductor Cloud shuts down on November 20, 2026, and the Conductor des
 | Archive workspace                          | Delete the worktree                                                                                                                           |
 | Diff, PRs, and checks                      | [Diff viewer](/docs/review/diff-viewer), [Commit & push](/docs/review/commit-push), [GitHub](/docs/review/github)                             |
 | Chat                                       | [Chat UI](/docs/agents/native-chat) — turn it on in **Settings → Agents → Open agents as → Chat**                                             |
-| Conductor Cloud                            | A [Remote Orca Server](/docs/remote/servers) or [Cloud VMs](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments) on machines you control |
-| iOS app                                    | [Orca mobile](/docs/mobile/companion) for iOS and Android                                                                                               |
+| Conductor Cloud                            | A [Remote Orca Server](/docs/remote-servers) or [Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments) on machines you control |
+| iOS app                                    | [Orca mobile](/docs/mobile) for iOS and Android                                                                                               |
 
 ## 1. Add your repos
 
-[Install Orca](/docs/start/install), then click **Add project** at the top of the sidebar and pick the **same checkout Conductor used** — not a fresh clone. Conductor's workspaces are worktrees of that checkout, and Orca finds them through it.
+[Install Orca](/docs/install), then click **Add project** at the top of the sidebar and pick the **same checkout Conductor used** — not a fresh clone. Conductor's workspaces are worktrees of that checkout, and Orca finds them through it.
 
 Not sure which checkout that is? Run this inside any Conductor workspace:
 
@@ -98,9 +98,9 @@ Merge `orca.yaml` to your default branch and pull it into the checkout from step
 
 ### Run button and actions: Quick Commands
 
-Conductor's Run button and named actions become [Quick Commands](/docs/terminal/terminal#quick-commands). Save each one once — a label and the command, such as `bun dev` or `bun test` — with **Add Command** in **Settings → Quick Commands**, or **+ Command** in the Quick Commands menu on a worktree's tab bar. Choose **Project** scope to show it only in this repo's worktrees, or **Global** for every repo.
+Conductor's Run button and named actions become [Quick Commands](/docs/terminal#quick-commands). Save each one once — a label and the command, such as `bun dev` or `bun test` — with **Add Command** in **Settings → Quick Commands**, or **+ Command** in the Quick Commands menu on a worktree's tab bar. Choose **Project** scope to show it only in this repo's worktrees, or **Global** for every repo.
 
-Run one from the Quick Commands button in any worktree's tab bar: Orca opens a fresh terminal tab in that worktree and runs it. Right-click a terminal to insert a command into it instead. The same list is on [Orca mobile](/docs/mobile/companion#quick-commands), and it works in worktrees on a [Remote Orca Server](/docs/remote/servers).
+Run one from the Quick Commands button in any worktree's tab bar: Orca opens a fresh terminal tab in that worktree and runs it. Right-click a terminal to insert a command into it instead. The same list is on [Orca mobile](/docs/mobile#quick-commands), and it works in worktrees on a [Remote Orca Server](/docs/remote-servers).
 
 ### Variables and ports
 
@@ -157,11 +157,11 @@ A transferred workspace can be attached to Conductor's own copy of the repo unde
 
 ### Keep agents running with your laptop closed
 
-Cloud workspaces kept working while you were away. In Orca, run agents on a machine you own — see [Ways to run Orca](/docs/remote/ways-to-run):
+Cloud workspaces kept working while you were away. In Orca, run agents on a machine you own — see [Ways to run Orca](/docs/ways-to-run):
 
-- **[Remote Orca Server](/docs/remote/servers)** — keep Orca running on a Mac mini, home server, or cloud VM, and connect from your laptop or [phone](/docs/mobile/companion). Agents keep going when your laptop sleeps.
-- **[SSH](/docs/remote/ssh)** — run worktrees on any SSH host while the UI stays on your laptop.
-- **[Cloud VMs](/docs/remote/ways-to-run#4-cloud-vms-per-workspace-environments)** — give each worktree its own sandbox or VM from a provider you already use, like Fly, Modal, or Vercel Sandbox.
+- **[Remote Orca Server](/docs/remote-servers)** — keep Orca running on a Mac mini, home server, or cloud VM, and connect from your laptop or [phone](/docs/mobile). Agents keep going when your laptop sleeps.
+- **[SSH](/docs/ssh)** — run worktrees on any SSH host while the UI stays on your laptop.
+- **[Cloud VMs](/docs/ways-to-run#4-cloud-vms-per-workspace-environments)** — give each worktree its own sandbox or VM from a provider you already use, like Fly, Modal, or Vercel Sandbox.
 
 Install and sign in to `git` and your agent CLIs on that machine; your laptop's logins don't carry over. Then create a worktree from your pushed branch and tell the agent where to pick up — for example, _"Continue the work on this branch. Read the last commits and the open PR first."_
 
@@ -171,8 +171,8 @@ Rebuild each Conductor routine as an [Orca automation](/docs/cli/automations), c
 
 ## Related
 
-- [Your first 3-agent session](/docs/start/first-session)
+- [Your first 3-agent session](/docs/first-session)
 - [Worktrees](/docs/model/worktrees)
 - [Agent session history](/docs/agents/session-history)
-- [Ways to run Orca](/docs/remote/ways-to-run)
-- [Troubleshooting](/docs/troubleshooting/faq)
+- [Ways to run Orca](/docs/ways-to-run)
+- [Troubleshooting](/docs/troubleshooting)

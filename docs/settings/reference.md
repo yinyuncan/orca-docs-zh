@@ -33,6 +33,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 - Theme、accent color、density。按名称搜索主题选择器。已安装的插件可以为主题选择器添加应用和终端主题；应用主题可能也提供其终端颜色。
 - UI 字体族；编辑器字体是 opt-in（空 = 跟随终端字体；设置值仅覆盖文件编辑器和 diffs）。
 - Editor minimap toggle。
+- **Minimize to tray on close** — 在 Windows 和 Linux 上，关闭其窗口时在系统托盘中保持 Orca 运行。在 Linux 上，如果 Orca 无法确认托盘主机，它改为最小化窗口。
 - Status bar toggles（包括 **Resource Manager**——CPU/内存/会话、守护进程控制、工作区磁盘扫描；项目位于已配对 Orca 服务器上时，它在服务器名称下列出该服务器的进程）。
 - **Usage percentages** — 在状态栏名册上将 provider limits 显示为 **% used** 或 **% remaining**。名册默认使用较短的 **Compact** 视图（除非你已选择了一个）；**Detailed** 仍从同一选择器可用。
 - App Icon — 在 Classic、Watercolor 和 Blue 之间循环（Dock 和窗口切换器中显示的图标）。
@@ -64,6 +65,7 @@ Settings 按面板分组。这里的一切都可以用 `Cmd-,` 然后输入关�
 - Warp theme import — 用 **Import themes from Warp**（按 OS 自动发现 Warp 的 themes 文件夹）或 **Import from YAML**（任何 Warp 格式主题文件的文件夹）导入你的 Warp YAML 主题。
 - JIS Yen (¥) to Backslash (\\)（macOS 日式键盘）。
 - **Terminal shell / Default shell** — 选择新本地终端标签页的默认 shell（空 = 系统默认；Windows 在可用时也提供 PowerShell、Command Prompt 和 WSL）。自定义 Unix shell 时打开 **Advanced → Shell arguments / Custom args** 保持 **-l (default)** 或每行输入一个替代参数（空 = 无参数）。参见 [startup files and argument limits](/docs/terminal/terminal#macos-and-linux-shell)。
+- **Remote predictive local echo** — opt in 在主机 echo 之前显示远程终端上的预测输入。选择 Auto 或 Always，可选择按主机覆盖模式，并设置预测文本样式。参见 [Predictive typing](/docs/terminal/terminal#predictive-typing-on-remote-terminals)。
 - **Running terminal limit** — 在 **Advanced** 下设置每电脑限制。默认是系统终端限制的一半（最多 4096，或 Orca 无法读取系统限制时为 256）。更改不关闭运行中的终端。更新后打开新终端使用新的终端主机；较旧的远程服务器必须更新才能更改其限制。
 - **Allow TUI Clipboard Writes (OSC 52)** — **默认开启**。让 Zellij、tmux、Neovim、fzf、Grok（及类似工具）通过 PTY 写入系统剪贴板（包括通过 SSH）。更喜欢旧的锁定时关闭它。
 

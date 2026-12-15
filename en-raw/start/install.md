@@ -66,7 +66,7 @@ Stable releases are vetted; **RC (release candidate)** builds ship new features 
 
 On Linux, whether Orca can apply an update itself depends on which package you installed. See [Linux](#linux) before you pick one.
 
-There is no permanent in-app opt-in for the RC channel. Modifier clicks on **Check for Updates** ([Settings → General → Updates](/docs/settings/reference), or the app / Help menu):
+There is no permanent in-app opt-in for the RC channel. Modifier clicks on **Check for Updates** ([Settings → General → Updates](/docs/settings), or the app / Help menu):
 
 | Modifier                                               | Effect                                                                         |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
@@ -88,7 +88,7 @@ Orca requires macOS 13.4 or later. Older Macs remain on their last compatible ve
 
 ### Windows
 
-The default shell can be set to PowerShell or CMD under [Settings → Terminal](/docs/settings/reference). Most users want PowerShell. The bundled `orca` command is a native program, so it runs without the Visual C++ Redistributable.
+The default shell can be set to PowerShell or CMD under [Settings → Terminal](/docs/settings). Most users want PowerShell. The bundled `orca` command is a native program, so it runs without the Visual C++ Redistributable.
 
 On Windows on Arm, use the ARM64 installer for a native build. Its automatic updates stay on the ARM64 update channel.
 
@@ -129,9 +129,9 @@ Which package manager appears depends on what your system actually has: `apt`, e
 On Linux the [Orca CLI](/docs/cli/reference) installs as **`orca-ide`**, not `orca`. GNOME Orca — the screen reader that ships by default on Ubuntu and other GNOME desktops — already owns `/usr/bin/orca`, and Orca will not shadow it. The `.deb` and `.rpm` packages are named `orca-ide` for the same reason.
 
 - The `.deb` and `.rpm` put `orca-ide` on your `PATH` at install time, as `/usr/bin/orca-ide`.
-- With the AppImage, register the CLI from [Settings → General → Orca CLI](/docs/settings/reference). That installs `~/.local/bin/orca-ide`.
+- With the AppImage, register the CLI from [Settings → General → Orca CLI](/docs/settings). That installs `~/.local/bin/orca-ide`.
 - Inside Orca's own terminals, bare `orca` works. Orca puts a shim on the `PATH` of the terminals it manages, so agents and scripts running there use the same command as on macOS and Windows.
-- On a headless host, a packaged `orca serve` writes a bare `orca` into `~/.local/bin` as it starts, unless a file it does not own already holds that name. It writes that _during_ startup, so it is never what starts the server — the first launch is always [`orca-ide serve`](/docs/remote/servers).
+- On a headless host, a packaged `orca serve` writes a bare `orca` into `~/.local/bin` as it starts, unless a file it does not own already holds that name. It writes that _during_ startup, so it is never what starts the server — the first launch is always [`orca-ide serve`](/docs/remote-servers).
 
 Do not verify with `command -v orca`: on a GNOME desktop that succeeds and resolves to the screen reader. Use `orca-ide` in your own shell and `orca` inside Orca. If you want the short name everywhere and you do not use the screen reader, link it yourself:
 

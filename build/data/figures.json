@@ -1,0 +1,78 @@
+{
+ "agents/codex-hot-swap": [
+  "https://media.orca.dev/docs/posters/codex-account-switcher.jpg"
+ ],
+ "bots": [
+  "/docs/bots/needs-you.webp",
+  "/docs/bots/triggers.webp"
+ ],
+ "bots/use-cases": [
+  "/docs/bots/use-cases-hero.webp",
+  "/docs/bots/open-in-orca.webp"
+ ],
+ "browser/design-mode": [
+  "https://media.orca.dev/docs/posters/orca-design-mode.jpg"
+ ],
+ "browser/overview": [
+  "https://media.orca.dev/docs/posters/orca-design-mode.jpg",
+  "https://media.orca.dev/docs/posters/browser-2-demo.jpg",
+  "https://media.orca.dev/docs/posters/orca-browser-use.jpg"
+ ],
+ "cli/overview": [
+  "https://media.orca.dev/docs/posters/orca-cli-demo.jpg"
+ ],
+ "editing/markdown": [
+  "https://media.orca.dev/docs/posters/orca-markdown-editor.jpg"
+ ],
+ "mobile/companion": [
+  "https://media.orca.dev/docs/posters/orca-mobile.jpg"
+ ],
+ "model/agents-sessions": [
+  "https://media.orca.dev/docs/posters/agent-statuses.jpg"
+ ],
+ "model/session-restore": [
+  "https://media.orca.dev/docs/posters/session-that-survives-restart.jpg"
+ ],
+ "model/tabs-panes-splits": [
+  "https://media.orca.dev/docs/posters/tab-split.jpg",
+  "/docs/split-anything.webp"
+ ],
+ "remote/servers": [
+  "/docs/remote-server-share-desktop.png",
+  "/docs/remote-server-add-client.png"
+ ],
+ "remote/ssh": [
+  "https://media.orca.dev/docs/posters/ssh-demo.jpg"
+ ],
+ "remote/ways-to-run": [
+  "/docs/ways-to-run-local-sidebar.png",
+  "/docs/ways-to-run-run-on.png",
+  "/docs/ways-to-run-per-workspace-env.png"
+ ],
+ "review/annotate-ai-diff": [
+  "https://media.orca.dev/docs/posters/annotate-ai-diff.jpg"
+ ],
+ "review/github": [
+  "https://media.orca.dev/docs/posters/orca-github.jpg"
+ ],
+ "start/first-session": [
+  "https://media.orca.dev/docs/posters/orca-split-screen.jpg",
+  "https://media.orca.dev/docs/posters/default-agent-opening.jpg"
+ ],
+ "start/what-is-orca": [
+  "https://media.orca.dev/docs/posters/orca-split-screen.jpg"
+ ],
+ "telemetry": [
+  "/docs/privacy-toggle.png"
+ ],
+ "terminal/terminal": [
+  "https://media.orca.dev/docs/posters/ghostty-style-terminal.jpg",
+  "https://media.orca.dev/docs/posters/keyboard-native.jpg"
+ ],
+ "site/index": [
+  "https://media.orca.dev/docs/posters/orca-split-screen.jpg"
+ ],
+ "site/bots": [
+  "https://media.orca.dev/docs/posters/orca-split-screen.jpg"
+ ]
+}

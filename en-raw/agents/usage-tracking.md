@@ -12,6 +12,7 @@ Antigravity usage is read via `agy -p /usage` (requires `agy` 1.1.11 or newer) a
 - Time to reset for 5-hour, daily, weekly, and Claude Fable weekly windows (where applicable).
 - A warning chip when you cross 80% of a limit.
 - Provider credit balances when the provider reports one — Claude usage credits, OpenCode Zen balance, and Codex credits — alongside the usage limits. A provider that returns no balance reads as unavailable rather than zero.
+- Today's estimated spend for supported API-key logins, when usage tracking is enabled in **Settings → Stats & Usage**. Claude and Codex logins on WSL are excluded. If today's usage has no known price, the chip can show tokens instead.
 
 ## How it works
 
@@ -58,13 +59,13 @@ In a narrow window, the status bar keeps one line by hiding mini bars and labels
 - **Detailed** — full bars, labels, and percentages for every window
 - **Compact** — only the tightest window per provider
 
-Under [Settings → Appearance](/docs/settings/reference), choose **% used** vs **% remaining** for how those numbers read.
+Under [Settings → Appearance](/docs/settings), choose **% used** vs **% remaining** for how those numbers read.
 
 Rows without live numbers show a short status instead: **Loading usage…**, **not signed in**, **Usage unavailable**, **No usage data**, or a provider-specific error. Claude and Codex rows can drill into account switching; **Manage accounts** opens Settings.
 
 ### Mobile
 
-On the companion app, open the host **Accounts** screen for the same switcher/usage readout. When Codex has earned **rate-limit reset** credits, spend one from that screen (see [Mobile companion](/docs/mobile/companion)).
+On the companion app, open the host **Accounts** screen for the same switcher/usage readout. When Codex has earned **rate-limit reset** credits, spend one from that screen (see [Mobile companion](/docs/mobile)).
 
 ## Estimated cost (Stats)
 

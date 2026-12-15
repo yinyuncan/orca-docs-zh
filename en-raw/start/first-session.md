@@ -18,7 +18,7 @@ Click the **+** next to the repo name. Type a task name ("fix-login-race" is fin
 
 *[Figure: One-click workspace launcher — pick an agent or open an empty terminal. Customize the default in Settings.]*
 
-The launcher opens with your **default agent** preselected (configurable under [Settings → Agents](/docs/settings/reference)) or an empty terminal if you'd rather start cold. Pinned worktrees stand out in the sidebar so the ones you actually live in stay visible.
+The launcher opens with your **default agent** preselected (configurable under [Settings → Agents](/docs/settings)) or an empty terminal if you'd rather start cold. Pinned worktrees stand out in the sidebar so the ones you actually live in stay visible.
 
 Pick a **start-from** ref. Most of the time this is your base ref (`origin/main`), but you can start from any branch or commit.
 

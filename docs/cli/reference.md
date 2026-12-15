@@ -60,6 +60,8 @@ orca host list --json
 
 结果包含此机器、其注册的 [SSH targets](/docs/remote/ssh) 和已配对的 [Remote Orca Servers](/docs/remote/servers)。使用 `--host local` 为此机器，`--host ssh:<target-id>` 为 SSH 目标，`--environment <server-name>` 为已配对服务器。SSH 行在目标连接后包含检测到的远程平台（`linux`、`darwin` 或 `win32`）；较旧或断开的目标报告 `platform unknown`。它们还包含 `connected` 和（已知时）SSH 生命周期 `connectionStatus`。如果你将机器名放在错误的选择器上，Orca 报告匹配的机器和应使用的标志而非返回空结果。
 
+默认情况下，`orca host list` 读取已保存的配对而不联系那些桌面。运行 `orca host list --include-wsl` 将已配对 Windows 服务器的 WSL 主机列为名为 `<distro> on <server>` 的 `wsl` 行。用该行打印的选择器定位一个：`--environment relayed-wsl:<server-id>:<host-id>`——调用到达该服务器，由它中继到其 WSL 主机，与桌面应用打开它的方式相同。`orca host list --include-wsl` 只读取每个服务器的主机列表，所以它从不启动停止的 distro。行的 `state` 是 `ready`、`idle`、`stopped`、`needs-update` 或 `unavailable`。`idle` 主机因空闲而被停止，命名它的命令会唤醒它。`orca status --environment relayed-wsl:…` 只读取状态，所以它把 idle 主机报告为 idle 或 stopped 并让它保持睡眠。在 shell 中设置 `ORCA_ENVIRONMENT=relayed-wsl:…` 为该 shell 中运行的每个 `orca` 命令命名该主机，因此每个命令在主机 idle 时唤醒它。改为在应到达它的命令上传递 `--environment`。只有 WSL 主机运行在其上的计算机才能启动它，所以对停止的主机的调用以要启动它的计算机的名称失败。`relayedWslUnknown` 命名 WSL 主机因不可达而未能读取的服务器。打开桌面窗口的命令（如 `orca worktree activate`）拒绝中继的 WSL 主机。
+
 `--host` 也接受 `name` 列中显示的裸名称——两个轴上都是如此——`--host trader-local` 到达与 `--host ssh:ssh-1783599077486-fyasux` 相同的机器。名称仅在唯一时解析：被两个 SSH 目标、两个已配对服务器或各一个持有的名称被拒绝，错误交回每个候选的 id 形式——SSH 目标的 `--host ssh:<target-id>` 和已配对服务器的 `--host runtime:<environment-id>`。使用那些来解决（因为 `--environment <server-name>` 无法分隔共享名称的两个服务器）。
 
 用 `orca host list` 打印的 id 移除已保存的 SSH 目标：

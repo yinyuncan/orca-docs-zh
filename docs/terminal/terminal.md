@@ -34,6 +34,10 @@ macOS 和 Linux 上的长或多行代理启动命令完整到达代理而非被�
 
 切换：[Settings → Terminal → Allow TUI Clipboard Writes (OSC 52)](/docs/settings/reference)。
 
+## Predictive typing on remote terminals
+
+对于较慢的 SSH 或远程 Orca Server 连接，打开 **Settings → Terminal → Remote predictive local echo**。它默认为 **Off**。选择 **Auto** 在高延迟连接上预测输入，或选择 **Always** 在 prompt 确认 echo 后预测。Orca 在主机确认之前显示预测字符；密码和隐藏光标的屏幕保持隐藏。你可以将模式应用到所有远程主机，或为单个主机覆盖，并为预测文本样式选择 **Underline**、**Dim** 或 **None**。参见 [Settings](/docs/settings/reference#terminal)。
+
 ## Search
 
 `Cmd-F` 打开 find-in-scrollback。查找栏报告当前匹配和总数，带大小写、正则和匹配导航。再按 `Cmd-F` / `Ctrl-F` 聚焦并选择查询；`Escape` 关闭栏。其聚焦和关闭行为与编辑器搜索栏一致。

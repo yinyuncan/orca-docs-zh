@@ -308,6 +308,23 @@ ORCA_SERVE_RUNTIME=orcad orca serve --pairing-address 100.64.1.20
 
 ## Troubleshooting
 
+### The server cannot start on a network home directory
+
+一些网络文件系统无法创建 Unix sockets（`listen ENOTSUP`）或映射 SQLite 共享内存（`SQLITE_IOERR_SHMMAP`）。如果启动时看到任一错误，选择服务器上持久本地磁盘中你自己拥有的私有目录。
+
+如果你[安装了 service](#orca-serve-as-a-service)，它会保留安装时选择的 profile。在更改路径之前，记下你的安装选项并保存你添加到 service unit 的自定义设置（如 `ORCA_TERMINAL_MEMORY_MAX`、`ORCA_TERMINAL_MEMORY_SWAP_MAX` 或 `ORCA_SERVE_GPU`），因为 `uninstall` 会删除旧的 unit 文件，而 `install` 不会复制手动编辑的 unit。然后用选中的旧 profile 运行 `orca-ide serve service uninstall`；先更改路径会指向不同的 service。
+
+在 Linux 上，将下面的本地目录替换为你自己的。对于 service，将第二行替换为 `orca-ide serve service install` 和你之前使用的相同选项，然后把你保存的 unit 自定义重新应用到新 unit，运行 `systemctl --user daemon-reload`，并重启 service。[终端内存限制](#limit-terminal-memory-on-a-linux-server)在终端主机进程重启后同样适用。
+
+```
+export ORCA_USER_DATA_PATH=/path/to/local/orca-profile
+orca-ide serve
+```
+
+后续启动和该 profile 的其他 CLI 命令使用相同的设置。空目录会启动一个全新 profile。你现有的设置和配对保留在原始目录中。
+
+如果你直接启动 `orcad`，请改用 `ORCA_USER_DATA`。CLI 的 `--data-root` 选项只选择用 `--reclaim-stale-lock` 检查的目录。
+
 ### The Tailscale address is not listed
 
 在服务器上确认 Tailscale 已连接，然后点击 **Address** 旁边的刷新按钮。两台电脑必须登录到相同的 tailnet。Tailscale IPv4 地址通常以 `100.` 开头。

@@ -76,7 +76,7 @@ The Create Workspace dialog uses type-ahead comboboxes for **Project** and **Run
 - The **Agent** selector (collapsed or expanded) can **Set as default** for the agent you pick on create, including Blank Terminal.
 - Link a GitHub PR, Linear issue, GitLab MR, or **Jira** issue from the name field (paste a Jira URL or search in **Jira** mode). Linked issues appear on the worktree card. See [Jira items drawer](/docs/review/jira). You can attach more reviews and tasks afterward from **Edit Worktree Details**.
 
-See [Ways to run Orca](/docs/remote/ways-to-run).
+See [Ways to run Orca](/docs/ways-to-run).
 
 ## Emoji workspace names
 
@@ -107,7 +107,7 @@ The sidebar header filter menu groups host and project scope under a shared **Sh
 - **Default branch** workspaces (the main checkout row)
 - **Automation-created** workspaces
 - **CLI-created** workspaces — created via `orca worktree create` (hover the card for an **Orca CLI** provenance detail)
-- **Other-client** workspaces — **Hide other-client workspaces** appears when a shared [Remote Orca Server](/docs/remote/servers) has workspaces created from another paired client; turn it on to keep this device's list to workspaces you created here. Empty `Cmd-J` recents and numeric shortcuts follow the same filter; typing a query still finds hidden rows.
+- **Other-client** workspaces — **Hide other-client workspaces** appears when a shared [Remote Orca Server](/docs/remote-servers) has workspaces created from another paired client; turn it on to keep this device's list to workspaces you created here. Empty `Cmd-J` recents and numeric shortcuts follow the same filter; typing a query still finds hidden rows.
 - **Detached HEAD** workspaces — checkouts sitting on a commit rather than a branch
 
 Active filter count shows on the filter control; **Clear** resets only the filters that are on. Text search and [Worktree Jump Palette](/docs/model/quick-open) (`Cmd-J`) still reach workspaces hidden only by the hide toggles once you type a query. Cmd-J keeps the sidebar's host and project scope when it opens; press **Tab** to adjust its temporary host and individual-repository filters.
@@ -120,9 +120,9 @@ You can pin a worktree to the top of its project to keep long-running work in vi
 
 When a worktree has nested child worktrees (for example from orchestration or `worktree create` with a parent), **Sleep** in the context menu becomes a submenu with **This Workspace** and **With Descendants (N)**, and **Delete with Descendants…** makes the deletion scope explicit before listing the descendants in its confirmation dialog. Sleeping with descendants closes active panels on the selected workspace and every validated nested child in the same project, repo, and host — only workspaces with live terminals or browser tabs are targeted for sleep. Deleting a parent makes the existing cascading delete explicit and runs it in the background, so the confirmation does not block the rest of Orca. Stale lineage links, cycles, and children across host or repo boundaries are excluded.
 
-A parent worktree shows its nested children under an **N children** chip; click the chip to show or hide them. To do the same from the keyboard, assign **Toggle Child Workspaces** under [Settings → Shortcuts](/docs/settings/reference). It acts on the worktree under the pointer, or on the active worktree when nothing is hovered, and does exactly what that card's chip does. On a card with no chip of its own (it has no children, or a sidebar filter hides all of them), it uses the chip on the card's parent instead, and does nothing if there is none.
+A parent worktree shows its nested children under an **N children** chip; click the chip to show or hide them. To do the same from the keyboard, assign **Toggle Child Workspaces** under [Settings → Shortcuts](/docs/settings). It acts on the worktree under the pointer, or on the active worktree when nothing is hovered, and does exactly what that card's chip does. On a card with no chip of its own (it has no children, or a sidebar filter hides all of them), it uses the chip on the card's parent instead, and does nothing if there is none.
 
-Double-click a worktree title in the sidebar to rename it inline. Double-clicking elsewhere on the card still opens the full edit dialog. **Edit Worktree Details** has a **Linked work** section that attaches several reviews and tasks to one workspace — paste a GitHub, GitLab, Linear, or Jira URL, or search a connected provider. Attached items are grouped into **Reviews** (pull and merge requests) and **Issues & tasks** with a running count, and a workspace card shows them stacked; links must belong to the workspace's repository. For SSH workspaces whose host is disconnected, the card title row can show an inline reconnect control (see [SSH worktrees](/docs/remote/ssh)).
+Double-click a worktree title in the sidebar to rename it inline. Double-clicking elsewhere on the card still opens the full edit dialog. **Edit Worktree Details** has a **Linked work** section that attaches several reviews and tasks to one workspace — paste a GitHub, GitLab, Linear, or Jira URL, or search a connected provider. Attached items are grouped into **Reviews** (pull and merge requests) and **Issues & tasks** with a running count, and a workspace card shows them stacked; links must belong to the workspace's repository. For SSH workspaces whose host is disconnected, the card title row can show an inline reconnect control (see [SSH worktrees](/docs/ssh)).
 
 Right-click a single workspace and choose **Copy Worktree Name** to copy the canonical name Orca uses for worktree selectors. It follows the custom name, branch, then folder fallback, so it also works for folder workspaces and workspaces whose custom name was cleared.
 

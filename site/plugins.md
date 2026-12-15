@@ -10,24 +10,35 @@ Source: https://orca.dev/plugins
 
 Most installed, one per category
 
-- **Ayu for Orca** — Theme — Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors. 19.5k installs
-- **Excalidraw Editor** — Draw and edit Excalidraw diagrams, Obsidian .excalidraw.md notes, and .excalidraw.svg and .excalidraw.png images in Orca. 11.5k installs
-- **Material Icon Theme for Orca** — Icon theme — Colorful Material file icons for about 450 file types and names, with a variant for light themes. 9.1k installs
-- **Fleet Monitor Panel** — System monitor for Orca: live CPU usage, per-core load and memory usage (RAM, swap, memory pressure) for this computer and all your paired remote servers. Like an activity monitor or task manager for all your machines: performance monitoring, stats and system resources in one sidebar panel. 4.7k installs
-- **Godot Syntax** — Code language — Syntax highlighting for GDScript, Godot resources and shaders. 1.3k installs
-- **Presentation Viewer** — Preview PowerPoint presentations (.pptx, .ppsx, .potx and macro-enabled forms) in Orca, with slide thumbnails, find, speaker notes, zoom and slide navigation. 771 installs
-- **Tiếng Việt cho Orca (dohaidang)** — Translation — Dùng Orca bằng tiếng Việt: trò chuyện AI, cài đặt, Git, SSH và các công cụ làm việc. Gói ngôn ngữ cộng đồng, không chạy mã và không yêu cầu quyền truy cập. 756 installs
-- **Orca Run** — Game — An offline endless runner game in Orca's sidebar, starring a little black-and-white orca. 638 installs
+- **Ayu for Orca** — Theme — Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors. 21.2k installs
+- **Excalidraw Editor** — Draw and edit Excalidraw diagrams, Obsidian .excalidraw.md notes, and .excalidraw.svg and .excalidraw.png images in Orca. 12.5k installs
+- **Material Icon Theme for Orca** — Icon theme — Colorful Material file icons for about 450 file types and names, with a variant for light themes. 9.7k installs
+- **Fleet Monitor Panel** — System monitor for Orca: live CPU usage, per-core load and memory usage (RAM, swap, memory pressure) for this computer and all your paired remote servers. Like an activity monitor or task manager for all your machines: performance monitoring, stats and system resources in one sidebar panel. 5.1k installs
+- **Godot Syntax** — Code language — Syntax highlighting for GDScript, Godot resources and shaders. 1.4k installs
+- **Presentation Viewer** — Preview PowerPoint presentations (.pptx, .ppsx, .potx and macro-enabled forms) in Orca, with slide thumbnails, find, speaker notes, zoom and slide navigation. 823 installs
+- **Tiếng Việt cho Orca (dohaidang)** — Translation — Dùng Orca bằng tiếng Việt: trò chuyện AI, cài đặt, Git, SSH và các công cụ làm việc. Gói ngôn ngữ cộng đồng, không chạy mã và không yêu cầu quyền truy cập. 791 installs
+- **Orca Run** — Game — An offline endless runner game in Orca's sidebar, starring a little black-and-white orca. 672 installs
 
 ## Newly added
 
 Listed in the last 30 days
 
-- Dimmed Graphite (nagell · Theme) — Neutral graphite dark theme: one color for the whole frame, soft contrast, Material code colors and an amber accent. Matching terminal theme included. Added Dec 13, 2026
-- Python Rich Syntax (nagell · Code language) — Full Python highlighting from VS Code's MagicPython grammar: functions, calls, parameters, attributes, self, decorators, f-strings and docstrings each get their own scope. Added Dec 13, 2026
-- TokenLens for Orca (themountaintree · Panel) — Monitor Codex and Antigravity sessions in Orca with estimated context composition, KV cache diagnostics, request timing, quotas and usage trends. Added Dec 13, 2026
-- Pawprint GitGraph (yuipan0611 · Panel) — Explore the active Orca workspace's Git history with cat-paw branches, commit details and guarded remote operations. Added Dec 13, 2026
-- Vitals (uiuing · Panel) — Live CPU, memory, temperature, disk, GPU, battery and network for this machine and every SSH, WSL and paired host Orca reaches, power-aware, in the sidebar and the status bar. Added Dec 13, 2026
-- Shell Compass (domehahn · Panel) — Shows the folder of the terminal in front, its Git changes...
+- GPU Monitor (heisenberg1159 · Panel) — Monitor NVIDIA GPUs and your compute processes locally or over SSH. Added Dec 15, 2026
+- Mail Trigger (dengsixue-stack · Panel) — Monitor any IMAP mailbox and automatically create deduplicated Orca workspaces and coding-agent tasks from matching emails. Added Dec 15, 2026
+- Chat Shot (dongyu-will · Panel) — One-click Retina PNG & SVG long-image cards from Orca AI replies, clipboard (text/images), or terminal output — with auto secret redaction, multi-turn picker, and custom watermarks. Added Dec 15, 2026
+- Ask Me (impinethanku · Panel) — Questions from your agents pop up outside Orca, in whatever app you are in. Answer Claude Code and OpenCode right there, or go to the chat for the others. Added Dec 15, 2026
+- CodeBuddy Usage (Unofficial) (slowyo · Commands) — 非官方插件，在 Orca 状态栏显示 CodeBuddy 剩余积分。Added Dec 15, 2026
+- Vibe Learning (woodfishhhh · Panel) — Ask anything and AI explains while drawing step-by-step diagrams. Local workbench with Orca Bot bidirectional sync. Added Dec 15, 2026
+- CoT (impinethanku · Panel) — Shows the chain of thought of the chat you are looking at, one sentence at a time, in the right sidebar. Reads Orca's chat history on this computer only and sends nothing. Added Dec 15, 2026
+- Context Insights for Orca (leriuslei · Panel) — See which sessions used the most tokens. Inspect cache hits, tool activity and context changes in a local log. Added Dec 15, 2026
+- Founder's Guide (williaminla · Panel) — See what you verified, what needs your attention and what to do next. Track tasks and learn Orca without AI requests. Added Dec 15, 2026
+
+## Publish your plugin
+
+No form and no queue. Community plugins are listed from public GitHub repositories, usually within an hour.
+
+1. Add the `orca-plugin` topic — `gh repo edit --add-topic orca-plugin`
+2. Push a `vX.Y.Z` tag — `git tag v1.0.0 && git push origin v1.0.0`
+3. Check your status page — it shows whether the plugin is listed and, if not, exactly what to fix.
 
 Orca The agent development environment. Free and open source for macOS, Windows, and Linux.

@@ -20,7 +20,9 @@ Browser-use profiles 让你以特定的身份运行 Orca 浏览器——已登�
 
 ## Cookie 导入和 Google 登录
 
-从 Chrome、Edge 或 Vivaldi（或从 cookie 文件）导入 cookies 到配置文件，从 Settings 或浏览器工具栏。Orca 仅为导入中包含的域替换已有 cookies，所以同一配置文件中不相关站点的登录保持完好。Google cookies 被排除——导入菜单显示 **Google logins aren't imported** 并告诉你 **Sign in to Google directly in Orca。** 在跳过 Google cookies 的导入后，导入通知命名运行导入的主机：在该主机上用相同的配置文件打开浏览器，然后登录。
+从 Chrome、Edge 或 Vivaldi（或从 cookie 文件）导入 cookies 到配置文件，从 Settings 或浏览器工具栏。Orca 仅为导入中包含的域替换已有 cookies，所以同一配置文件中不相关站点的登录保持完好。部分设备绑定的 Google cookies 被排除；如果 Google 登录没有延续过来，在你导入 cookies 的主机和配置文件上直接在 Orca 中登录。
+
+从浏览器导入时，选择全部站点、当前站点或选定的站点。在登录页上，Orca 可能提供从另一个浏览器导入该站点的新登录；接受导入会导入该站点并重载页面。从 **Settings → Browser** 或页面的 **⋯** 菜单刷新之前导入的站点。Chrome、Brave 和 Vivaldi 的 cookie 导入在受支持的 Linux 桌面上也可用。
 
 如果 Google 登录卡在旧账户上，打开 **Settings → Browser → Session & Cookies**，选择主机和活跃配置文件，选择 **Clear Google cookies…**。确认以从该配置文件中退出 Google 登录；其他站点的 cookies 保留。较旧的远程主机可能不支持此操作。
 

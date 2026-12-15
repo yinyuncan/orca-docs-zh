@@ -129,7 +129,7 @@ Install Orca and its bundled CLI on the server, then run:
 >   `/usr/bin/orca`. A packaged `orca serve` does write a bare `orca` into `~/.local/bin`, but only
 >   while it is starting, so that shim can never be the command that starts the server. Read `orca
 >   serve` as `orca-ide serve` throughout this page when the host is Linux. See [Install →
->   Linux](/docs/start/install#linux).
+>   Linux](/docs/install#linux).
 
 ```bash
 orca serve --pairing-address <server-tailscale-ip-or-hostname>
@@ -306,15 +306,32 @@ ORCA_SERVE_RUNTIME=orcad orca serve --pairing-address 100.64.1.20
 
 ## Remote Orca Server or SSH?
 
-Use [SSH worktrees](/docs/remote/ssh) when Orca on your laptop should own the runtime and use another machine only to run selected worktrees and terminals.
+Use [SSH worktrees](/docs/ssh) when Orca on your laptop should own the runtime and use another machine only to run selected worktrees and terminals.
 
 Use a Remote Orca Server when the other machine should own the full Orca runtime and preserve shared sessions for desktop, browser, mobile, or automation clients.
 
 If the other machine is a computer you already use with the Orca desktop app, such as a Windows PC or a Mac mini, a Remote Orca Server is usually the simpler choice. It runs as the user already signed in there, so it needs no SSH server and no extra user account. Both options still need a network path between the two computers, such as Tailscale or the same network.
 
-See [Ways to run Orca](/docs/remote/ways-to-run) for the full comparison.
+See [Ways to run Orca](/docs/ways-to-run) for the full comparison.
 
 ## Troubleshooting
+
+### The server cannot start on a network home directory
+
+Some network filesystems cannot create Unix sockets (`listen ENOTSUP`) or map SQLite shared memory (`SQLITE_IOERR_SHMMAP`). If you see either error at startup, choose a private directory you own on the server's persistent local disk.
+
+If you [installed a service](#orca-serve-as-a-service), it keeps the profile selected at install time. Before changing the path, note your install options and save any custom settings you added to the service unit (such as `ORCA_TERMINAL_MEMORY_MAX`, `ORCA_TERMINAL_MEMORY_SWAP_MAX`, or `ORCA_SERVE_GPU`), because `uninstall` deletes the old unit file and `install` does not copy manual unit edits. Then run `orca-ide serve service uninstall` with the old profile selected; changing the path first would target a different service.
+
+On Linux, substitute your local directory below. For a service, replace the second line with `orca-ide serve service install` and the same options you used before, then reapply your saved unit customizations to the new unit, run `systemctl --user daemon-reload`, and restart the service. [Terminal memory limits](#limit-terminal-memory-on-a-linux-server) apply after the terminal host process restarts too.
+
+```bash
+export ORCA_USER_DATA_PATH=/path/to/local/orca-profile
+orca-ide serve
+```
+
+Use the same setting for subsequent starts and other CLI commands for that profile. An empty directory starts a fresh profile. Your existing settings and pairings stay in the original directory.
+
+If you launch `orcad` directly, set `ORCA_USER_DATA` instead. The CLI's `--data-root` option only selects the directory to check with `--reclaim-stale-lock`.
 
 ### The Tailscale address is not listed
 
@@ -365,6 +382,6 @@ Do not use a wildcard address or `127.0.0.1` for a remote client.
 
 ## Next steps
 
-- Compare every run mode in [Ways to run Orca](/docs/remote/ways-to-run).
-- Use [SSH worktrees](/docs/remote/ssh) when the laptop should own the Orca runtime.
+- Compare every run mode in [Ways to run Orca](/docs/ways-to-run).
+- Use [SSH worktrees](/docs/ssh) when the laptop should own the Orca runtime.
 - See the [Orca CLI reference](/docs/cli/reference) for `orca serve` flags and automation commands.

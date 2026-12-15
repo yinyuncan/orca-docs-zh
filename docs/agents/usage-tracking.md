@@ -12,6 +12,7 @@ Antigravity 用量通过 `agy -p /usage` 读取（需要 `agy` 1.1.11 或更新�
 - 5 小时、每日、每周和 Claude Fable 每周窗口的重置时间（适用时）。
 - 超过限制 80% 时的警告 chip。
 - 提供商报告余额时的提供商信用额度——Claude 使用信用额度、OpenCode Zen 余额和 Codex 信用额度——与用量限制并列。不返回余额的提供商读取为不可用而非零。
+- 支持的 API-key 登录的今日估计花费（在 **Settings → Stats & Usage** 中启用用量跟踪时）。WSL 上的 Claude 和 Codex 登录被排除。如果今日用量没有已知价格，chip 可以改为显示 token。
 
 ## 工作原理
 

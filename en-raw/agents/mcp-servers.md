@@ -10,7 +10,7 @@ MCP (Model Context Protocol) servers give agents extra tools: an issue tracker, 
 
 ## One list per host
 
-Each computer or [Remote Orca Server](/docs/remote/servers) that runs agents keeps its own list. Pick the host with the host picker at the top of the page. A host with no servers offers **Copy from** this computer: Orca adds the same addresses and commands there. Saved values and sign-ins aren't copied, so sign in again on that host.
+Each computer or [Remote Orca Server](/docs/remote-servers) that runs agents keeps its own list. Pick the host with the host picker at the top of the page. A host with no servers offers **Copy from** this computer: Orca adds the same addresses and commands there. Saved values and sign-ins aren't copied, so sign in again on that host.
 
 For a machine-readable inventory, run `orca mcp list --json` on the host, or use
 `--environment <name>` to select a paired host. Each entry includes the server name, ID, transport,
@@ -62,4 +62,4 @@ A server that can't work says why on its row (for example **Needs sign-in**, **C
 ## Related
 
 - [Chat UI](/docs/agents/native-chat): use `/mcp` in a structured chat to inspect Orca's servers next to the agent's own and manage available sign-ins and connections.
-- [Settings](/docs/settings/reference)
+- [Settings](/docs/settings)
