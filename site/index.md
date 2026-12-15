@@ -3,124 +3,138 @@
 Source: https://orca.dev
 
 <div class="mascot-strip" aria-hidden="true">
-  <img src="./assets/mascot-A1.webp" alt="" loading="lazy">
-  <img src="./assets/mascot-K2.webp" alt="" loading="lazy">
-  <img src="./assets/mascot-B1.webp" alt="" loading="lazy">
-  <img src="./assets/mascot-E1.webp" alt="" loading="lazy">
-  <img src="./assets/mascot-S2.webp" alt="" loading="lazy">
-  <img src="./assets/mascot-H1.webp" alt="" loading="lazy">
-  <img src="./assets/mascot-G1.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/A1.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/K2.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/B1.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/E1.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/S2.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/H1.webp" alt="" loading="lazy">
+  <img src="./assets/bots/mascots/G1.webp" alt="" loading="lazy">
 </div>
-
-## 全新推出 Orca Bots
-
-认识 Orca Bots：你 agent IDE 中的 bots。
 
 **用 agent IDE 提升 100 倍生产力**
 
 并行运行 Claude Code、Codex 和任何编码代理，每个都在自己的 worktree 中。现在还有 bots：从 Slack、Linear 或 GitHub 分配任务，在它们需要你时介入。
 
-> 并行运行 Claude Code、Codex 和任何编码代理。现在还有 bots。
+**[下载 macOS（Apple Silicon）](https://orca.dev/download/started?platform=macos-arm64)** · [macOS（Intel）](https://orca.dev/download/started?platform=macos-x64) · [Windows](https://orca.dev/download/started?platform=windows) · [Linux](https://orca.dev/download/started?platform=linux)
 
-获取 iOS 或 Android 移动端伴侣应用。Open App Store · Open Google Play · Android APK
+[App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK](https://orca.dev/download/android)
 
-Download Android APK
+![Orca 主界面：worktree 侧边栏、分屏面板中的代理终端与 diff 视图](/assets/posters/orca-split-screen.jpg)
 
-Also on macOS, Windows & Linux View on GitHub Download for Mac Also for Intel · Windows · Linux View on GitHub Backed by Orchestrate agents Chat or terminal Review AI output Git integration Extend with plugins Run anywhere
+*Orca 主界面：worktree 侧边栏、分屏面板中的代理终端与 diff 视图*
 
-*[图：Orca 主界面截图，展示 worktree 列表、代理会话、聊天面板]*
+Backed by ![Y Combinator](/assets/logos/y-combinator.svg)
 
-### Bots inside your agent IDE
+## Bots inside your agent IDE
 
 开源。自带一切：你的 Claude Code 或 Codex、你的机器和工具。从 Slack 或手机提问。当 bot 需要你时，它的 worktree 只需一个标签页。
 
-**Meet Orca Bots** Read the docs
+- **你的代理，你来选。** Bot 运行在你自己付费的 Claude Code 或 Codex 上，运行在你自己的机器上。
+- **在你的团队所在的地方工作。** 从 Slack、Linear、GitHub、Gmail 或 webhook 交给它任务。其余操作通过 MCP 完成。
+- **装进口袋。** 在 iOS 和 Android 上查看什么需要你。一键回复，或在 Orca 中打开 worktree。
 
-Connects to Slack, Linear, GitHub, Gmail, Google Calendar, Sentry, Vercel, Notion, Webhooks.
+![Orca Bots 机器人图标](/assets/bots/mascots/A1.webp) ![Orca Bots 机器人图标](/assets/bots/mascots/K2.webp) ![Orca Bots 机器人图标](/assets/bots/mascots/B1.webp) ![Orca Bots 机器人图标](/assets/bots/mascots/E1.webp) ![Orca Bots 机器人图标](/assets/bots/mascots/S2.webp) ![Orca Bots 机器人图标](/assets/bots/mascots/H1.webp)
 
-## 你的开发循环，agent 化
+连接 Slack、Linear、GitHub、Gmail、Google Calendar、Sentry、Vercel、Notion、Webhooks。
 
-Workspaces · Orchestration · Chat or terminal · Remote · Browser · Terminal · Tasks · Editor · Notes · Git integration
+[认识 Orca Bots](https://orca.dev/bots) · [阅读 Bots 文档](/docs/bots)
 
-- **Workspaces** — 快速将任务拆分为隔离环境，让多个代理并排工作而互不干扰。
-- **Bring your own agent / subscription** — 与 Claude Code、Codex、OpenCode、Grok 和任何编码代理 CLI 配合。插入你已有的订阅并在 Orca 中并排运行。
-- **Keep agents moving from your phone** — 将 Orca 与伴侣应用配对，在代理需要你时收到通知，在聊天中回复，并在离开桌面时在任意机器上继续推进工作。
+## 自带代理 / 订阅
 
-## Agent-first，端到端
+支持 Claude Code、Codex、Grok 和任何其他代理 CLI。插入你已有的订阅，在 Orca 中并排运行。
 
-IDE 是为你构建的。ADE 是为你和你的代理构建的：worktrees、终端、浏览器和 CLI 在一个应用中。
+Claude Code · Codex · Grok · Gemini · Cursor · GitHub Copilot · OpenCode · Amp · OpenClaude · Antigravity · Pi · oh-my-pi · Hermes Agent · Goose · Auggie · Charm · Cline · Codebuff · Command Code · Continue · Droid · Kilocode · Kimi · Kiro · Mistral Vibe · Qwen Code · Rovo Dev · 以及任何其他 CLI 代理
 
-- **Orca CLI** —  Anything you can do in Orca, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line.
-- **Split Anything** — 将代理、终端、浏览器和 diffs 并排放在为任务塑形的分屏面板中。
-- **Jump Anywhere** — 一个快捷键跳转到任意仓库和主机上的任何工作区或标签页。
-- **Drag Files to Agents** — 从资源管理器或 Finder 将文件、图片直接拖入代理的提示词。
-- **Design Mode** — 点击 Orca 浏览器中的任何元素，复制其 HTML、样式和选择器，然后粘贴到你代理的聊天中。
-- **Rich Previews** — 直接在 workspace 中打开图片、PDF 和 Markdown，就在制作它们的代理旁边。
-- **Mobile Emulator** — 在代理旁边运行 iOS Simulator 或 Android 模拟器，让它点击、输入并检查自己的工作。
-- **Dictation** — 按下快捷键说话。Orca 将你说的话输入到代理的提示词或终端中。
-- **Usage & Accounts** — 查看你已使用的 Claude、Codex 和 Grok 限额及重置时间，无需注销即可切换账户。
-- **Automations** — 在任意仓库上调度提示词：夜间依赖升级、每周 triage、flaky-test 扫描。
-- **Computer Use** — 当没有 CLI 或 API 时，代理可以看到并驱动桌面应用和外部浏览器。
-- **Plugins** — 来自社区的 themes、editors、languages 和 panels，一键安装。
+## 让代理随时随地推进
 
-## 由使用 agent 发货的工程师构建
+将 Orca 与伴侣应用配对：代理需要你时会收到提醒，在聊天中回复，即使离开电脑也能继续推进任何机器上的工作。
 
-Orca 是开源的，被最大公司的团队和构建下一代产品的人们每天使用。
+[App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK](https://orca.dev/download/android)
 
-- **Jason Zhou** — Founder, SuperDesign and AI Builder Club — "I tried almost every parallel ADE. So far loving Orca the most. Native TUI, custom commands, mobile app, usage tracking, design mode built in, GitHub to agent task tracking. Truly feeling the 10x."
-- **Machina** — Runs AI-powered agencies — "Orca on my Mac mini at home, running whatever harness the task needs, in reach from anywhere. It manages the worktrees, so parallel agents ship on the same repo without stepping on each other."
-- **erik.eth** — Previously Head of Engineering, Coinbase and Zora — "Of all the 'manage many agents' tools I've tried, Orca is definitely the best."
-- **Eddie Jaoude** — Developer Advocate, PayPal — "I got a new project idea. So what did I do? Started Orca and Claude building it, then went out shopping. Exciting to get the notification on my phone."
-- **Trevin Chow** — Product leader, Compound Engineering — "A feature I love in Orca is adding a top-level folder containing multiple repos, then chatting in that parent folder."
-- **Dave Fano** — Founder, Teal — "Now that all my machines are running coding servers and connected to the Orca mobile app, I have my dream workflow."
-- **Vox** — Building Voxyz — "Orca tracks CLI agents' worktrees, tasks, and completion. One clear goal per worker."
-- **Duy Nguyen** — Open-source maintainer — "I'm starting to move my development workspaces to the cloud. Orca makes it so easy to connect my VPS with my MacBook, PC, and iPhone."
+## 为代理而生，而非改造
 
-## 为代理构建，而非事后修补
+IDE 是为一个人打字而造的。ADE 为你和你的代理而生：worktree、审查、浏览器和 CLI，一个应用全部搞定。
 
-编辑器是为一个人打字构建的。Agent 包装器停在终端。Orca 是完整的环境：worktrees、审查、浏览器和远程，在一个应用中。
+| 能力 | Orca | IDE 和包装器 |
+|------|------|------------|
+| Slack、Linear 和 GitHub 中运行你自己代理的 bots | ✓ | |
+| 并行代理，各自独立的 worktree | ✓ | 有时 |
+| macOS、Windows 和 Linux | ✓ | 仅 macOS |
+| MIT 开源 | ✓ | |
+| GPU 渲染的终端，支持分屏 | ✓ | |
+| 带设计模式的嵌入式 Chromium | ✓ | |
+| 聊天 UI 和终端，随时切换 | ✓ | 二选一 |
+| 远程服务器、SSH 主机和云 VM | ✓ | 有限 |
+| 运行 worker 代理的协调代理 | ✓ | |
+| 发送回代理的内联 diff 评论 | ✓ | 有限 |
+| 27 个受支持的代理 | ✓ | 一两个 |
+| 让代理驱动环境的 CLI | ✓ | |
+| MCP、hooks 和 skills | ✓ | 部分 |
 
-| Capability | Orca | IDEs and wrappers |
-| --- | --- | --- |
-| Bots in Slack, Linear, and GitHub that run your own agent | ✓ | |
-| Parallel agents, each in its own worktree | ✓ | Sometimes |
-| macOS, Windows, and Linux | ✓ | macOS only |
-| Open source under MIT | ✓ | |
-| GPU-rendered terminal with splits | ✓ | |
-| Embedded Chromium with design mode | ✓ | |
-| Chat UI and terminal, switch any time | ✓ | One or the other |
-| Remote servers, SSH hosts, and cloud VMs | ✓ | Limited |
-| Coordinator agents that run worker agents | ✓ | |
-| Inline diff comments sent back to the agent | ✓ | Limited |
-| 27 supported agents | ✓ | One or two |
-| CLI so agents can drive the environment | ✓ | |
-| MCP, hooks, and skills | ✓ | Partial |
+## 工程师的声音
 
-## 常见问题
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:1.5em 0;">
 
-- **What is Orca?** — Orca 是最强大的 Agent Development Environment (ADE)——一个免费、开源的桌面应用，用于与编码代理一起发货。它在隔离的 worktrees 中并行运行 Claude Code、Codex、Gemini、Cursor CLI 和每个其他 CLI 代理，配有 Ghostty 级终端、应用内 diff 审查、嵌入式浏览器和远程开发。
-- **What are Orca Bots?** — 生活在 Orca 中的 bots。每个都在你自己的 Claude Code 或 Codex 上、你自己的机器上运行，从 Slack、Linear、GitHub、Gmail、计划或 webhook 接收任务。它在 git worktrees 中工作，启动并行工作器，并在需要你时提问——在桌面或手机上。
-- **How does Orca use git worktrees?** — Orca 是 worktree-first 的——每个 AI 代理在其自己的隔离 git worktree 中运行，所以 Claude Code 可以处理认证而 Codex 处理 API，全部并行且无冲突。
-- **Does Orca work with Claude Code?** — 是的，Orca 专门为管理 Claude Code 及其他 AI 编码代理而构建。同时在不同的 worktrees 中运行多个 Claude Code 实例，具有完整的终端控制、状态跟踪和通知。
-- **What terminal does Orca use?** — Orca 具有 Ghostty 启发的终端，支持无限水平、垂直和嵌套分屏。在你的 AI 代理编码时，就在旁边观看服务器日志，全部在单个窗口中。
-- **What changed in the latest Orca releases?** — 最近的 Orca 版本添加了 PDF diff 预览、隐藏文件快速打开、可配置的 worktree 卡片、改进的合并冲突和 CI 审查、diffs 中的跳转到文件操作、markdown 预览搜索，以及编辑器中更好的图片渲染。
-- **Why choose the Orca IDE for AI agents?** — Orca IDE 专门设计为 worktree IDE，帮助开发者通过并行运行 Claude Code 和 Codex 等多个 AI 编码代理来发挥工程生产力。
-- **Is Orca a Cursor alternative?** — 是的，Orca 作为终端优先的 Cursor 替代方案。它不是标准文本编辑器，而是作为 worktree 管理器，让你同时运行多个 AI 代理并无缝管理 git worktrees。
-- **Can I use Orca as a Ghostty for Windows or Linux?** — 可以。由于 Ghostty 主要面向 macOS，搜索 "Ghostty for Windows" 或 "Ghostty for Linux" 的开发者可以使用 Orca 获得专为并行 AI 编码设计的 Ghostty 终端替代方案。
-- **How do I run Claude Code on Windows or Linux?** — Orca 提供在 Windows 和 Linux 上顺畅运行 Claude Code 的原生环境。作为强大的 worktree 管理器，它消除终端兼容性问题，让在操作系统之间运行多个 AI 代理变得容易。
-- **Is Orca free?** — 是的，Orca 完全免费，在 MIT 许可下开源。在 macOS、Windows 或 Linux 上免费下载。
+<div>
+<img src="/assets/testimonials/jasonzhou1993.webp" alt="Jason Zhou" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"我几乎试过所有并行 ADE。目前最爱 Orca。原生 TUI、自定义命令、移动应用、用量跟踪、内置设计模式、GitHub 到代理任务跟踪。真正的 10 倍体验。"</p>
+<p><strong>Jason Zhou</strong> @jasonzhou1993<br>SuperDesign 与 AI Builder Club 创始人</p>
+</div>
+
+<div>
+<img src="/assets/testimonials/exm7777.webp" alt="EXM7777" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"Orca 运行在我家里的 Mac mini 上，任务需要什么 harness 就跑什么，随时随地都能用上。它管理 worktree，并行代理在同一仓库上互不干扰地交付。我不断测试替代品，没有一个能取代它。"</p>
+<p><strong>Machina</strong> @EXM7777<br>运营 AI 代理工作室</p>
+</div>
+
+<div>
+<img src="/assets/testimonials/programmer.webp" alt="erik.eth" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"在我试过的所有"管理多个代理"的工具中，Orca 绝对是最好的。"</p>
+<p><strong>erik.eth</strong> @programmer<br>前 Coinbase 与 Zora 工程主管</p>
+</div>
+
+<div>
+<img src="/assets/testimonials/eddiejaoude.webp" alt="Eddie Jaoude" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"我有了一个新项目想法。于是我让 Orca 和 Claude 开始搭建，然后出门购物。Exciting 的是手机上收到了通知。"</p>
+<p><strong>Eddie Jaoude</strong> @eddiejaoude<br>Developer Advocate, PayPal</p>
+</div>
+
+<div>
+<img src="/assets/testimonials/trevin.webp" alt="Trevin Chow" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"我在 Orca 中最喜欢的功能是添加一个包含多个仓库的顶层文件夹，然后在这个父文件夹里聊天。不用在三个代理会话之间跳转，我有一个会话，代理跨仓库工作。"</p>
+<p><strong>Trevin Chow</strong> @trevin<br>Compound Engineering 产品负责人</p>
+</div>
+
+<div>
+<img src="/assets/testimonials/davidfano.webp" alt="Dave Fano" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"现在我所有的机器都在运行编码服务器并连接到 Orca 移动应用，我拥有了梦想中的工作流。就像在木工房里制作自己的工具。"</p>
+<p><strong>Dave Fano</strong> @davidfano<br>Founder, Teal</p>
+</div>
+
+<div>
+<img src="/assets/testimonials/voxyz_ai.webp" alt="Vox" style="width:40px;height:40px;border-radius:9999px;object-fit:cover;">
+<p>"Orca 跟踪 CLI 代理的 worktree、任务和完成状态。每个 worker 一个明确目标。审查者只读，作者获得 worktree。并行运行，等待 worker_done。一个负责人集成和测试。"</p>
+<p><strong>Vox</strong> @Voxyz_ai<br>Building Voxyz</p>
+</div>
+
+</div>
 
 ## 获取 Orca
 
-免费且开源。每天发货新功能。比任何 IDE  dramatically 更快完成工作。
+免费开源。新功能每天发布。比任何 IDE 都更快地完成工作。
 
-Download for Mac · Also for Intel · Windows · Linux · Join the Discord · Open App Store · Open Google Play · Android APK
+[下载 macOS](https://orca.dev/download/started?platform=macos-arm64) · [加入 Discord](https://discord.gg/fzjDKHxv8Q) · [App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK](https://orca.dev/download/android)
 
-## Footer
+---
 
-Orca The agent development environment. Free and open source for macOS, Windows, and Linux.
+---
 
-Product: Download · Changelog · Plugins · Enterprise · Docs
-Community: GitHub · Discord · X
-Company: Stably · Privacy · Terms
+**产品**：[下载](https://orca.dev/download) · [更新日志](https://orca.dev/changelog) · [插件](https://orca.dev/plugins) · [企业版](https://orca.dev/enterprise) · [文档](https://orca.dev/docs)
+
+**社区**：[GitHub](https://github.com/stablyai/orca) · [Discord](https://discord.gg/fzjDKHxv8Q) · [X](https://x.com/orca_build)
+
+**公司**：[Stably](https://stably.ai) · [隐私政策](https://orca.dev/privacy) · [服务条款](https://orca.dev/terms)
+
 © 2026 Lovecast Inc. d/b/a Stably AI. All rights reserved. Backed by Y Combinator. Built in San Francisco.
+

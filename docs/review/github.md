@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/review/github
 
 托管代码审查是 worktree 的一等组成部分。Orca 将 worktrees 链接到它们的 pull requests 或 merge requests，内联显示审查状态，让你在不离开应用的情况下分类 issues。
 
-*[图：GitHub 集成——打开的 PRs、watch checks 和分类 issues，无需离开 worktree。]*
+
+![GitHub 集成——打开 PR、关注检查运行、分诊 issue，全程无需离开 worktree](/assets/posters/orca-github.jpg)
+
+*GitHub 集成——打开 PR、关注检查运行、分诊 issue，全程无需离开 worktree*
 
 ## 连接提供商
 

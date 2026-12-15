@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/review/annotate-ai-diff
 
 Annotate AI Diff 是 Orca 用于代理生成代码的内联审查循环。你在任何 AI 生成的 hunk 的任何行上留下评论，然后作为单个批次发送回代理进行修订——无需复制行号，无需切换上下文。
 
-*[图：标注生成的 diff 并将一批行级注释发送回代理]*
+
+![标注生成的 diff，并将一批行级注释一次性发回代理](/assets/posters/annotate-ai-diff.jpg)
+
+*标注生成的 diff，并将一批行级注释一次性发回代理*
 
 ## 留下评论
 

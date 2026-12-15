@@ -6,9 +6,12 @@ Markdown 文件默认在富编辑器中打开——slash 菜单、工具栏、�
 
 Orca 在 macOS、Windows 和 Linux 上将 Markdown 文件注册为可用的 **Open With** 应用，不接管你已有的默认编辑器。想从操作系统的文件关联菜单中选择 Orca 在富编辑器中打开文件时即可。
 
-*[图：富文本 markdown 编辑器——slash 菜单、内联预览、内部链接自动补全]*
 
 对于大于 600 KB 的文件，Orca 先打开原始编辑器以保持输入响应。想在回退 banner 中使用富编辑器时选择 **Open anyway**；该选择持续到关闭其标签页。使用富编辑器无法安全保留的 Markdown 构造的文件仍留在原始编辑器中。
+
+![富文本 Markdown 编辑器——斜杠菜单、内联预览与内部链接自动补全](/assets/posters/orca-markdown-editor.jpg)
+
+*富文本 Markdown 编辑器——斜杠菜单、内联预览与内部链接自动补全*
 
 ## Slash 菜单
 

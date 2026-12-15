@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/terminal
 
 Orca 的终端是基于 xterm.js 的终端（与 VS Code 相同），加上为 AI 代理工作流调优的一些附加功能。
 
-*[图：Ghostty 风格终端——首次启动时导入你的 Ghostty 主题、字体和光标]*
+
+![Ghostty 风格终端——首次启动时即可导入你的 Ghostty 主题、字体与光标](/assets/posters/ghostty-style-terminal.jpg)
+
+*Ghostty 风格终端——首次启动时即可导入你的 Ghostty 主题、字体与光标*
 
 ## Panes & tabs
 
@@ -168,9 +171,12 @@ Orca 在托管的 WSL 终端中自动提供 [Orca CLI](/docs/cli/overview)。
 
 Orca 广告 kitty keyboard protocol，所以终端应用看到真正的 `Shift+Enter`、`Ctrl+Enter` 和其他修饰键感知按键——绑定在 Orca 中与在 Ghostty、WezTerm 或你的原生终端中一样工作。在 macOS 上，`Option`/`Alt` 快捷键在 ABC 键盘上以默认 **Auto** 模式到达终端应用。
 
-*[图：通过 kitty keyboard protocol 的原生按键绑定——Shift+Enter 等完全像在你的独立终端中一样到达代理 CLI。]*
 
 对于 macOS 上的日式 JIS 键盘，如果你想让物理 Yen 键在终端会话中发送反斜杠，请启用 **Settings → Terminal → JIS Yen (¥) to Backslash (\\)**。
+
+![通过 kitty 键盘协议实现的原生按键绑定——Shift+Enter 等组合键会像在独立终端中一样直达代理 CLI](/assets/posters/keyboard-native.jpg)
+
+*通过 kitty 键盘协议实现的原生按键绑定——Shift+Enter 等组合键会像在独立终端中一样直达代理 CLI*
 
 ## Floating terminal
 

@@ -4,6 +4,22 @@ Source: https://orca.dev/changelog
 
 Changelog — New features, improvements, and fixes shipped in Orca.
 
+## December 14, 2026 — Take Orca across windows and connect Bots to Telegram (Version 1.4.310)
+
+Open Bots, projects, and workspaces in their own windows, or move a tab to a new window and back. Windows reopen where you left them
+
+Connect a Bot to Telegram from Connectors, whether or not you are signed in to Orca Cloud. The connector runs on your computer or a paired host
+
+Sign in to Antigravity with its new agy login and save or switch Google accounts across macOS, Windows, Linux, and WSL. Settings → AI Provider Accounts now brings provider accounts and usage into one searchable list
+
+## December 13, 2026 — Navigate code in the editor and enjoy a clearer phone chat (Version 1.4.309)
+
+Find definitions and references, browse a file outline, and see hover details in the editor without extra setup, including on remote hosts. Turn on Vim mode for files and diffs in the file menu or editor settings
+
+Read larger, tidier phone chats, long-press your own messages for actions, and open image attachments full size. Update Orca on your computer and reopen the phone app; Home screen text changes arrive with the next app store update
+
+Connect Bots to Feishu or Lark group chats and threads from Connectors, without an Orca Cloud sign-in. The connector runs on your computer or a paired host
+
 ## December 12, 2026 — MCP apps in chat and a cleaner phone experience (Version 1.4.308)
 
 Use interactive MCP apps, such as diagrams, directly under tool calls in Claude and Codex chats. Apps can share updates with the agent, save files, and open full screen

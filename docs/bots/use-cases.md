@@ -18,7 +18,10 @@ Source: https://orca.dev/docs/bots/use-cases
 - [响应 webhook](#respond-to-a-webhook)
 - [更多模板](#more-templates)
 
-*[图：Scout 接住了一个 Linear bug，复现了它，让 worker 在自己的 worktree 中修复，现在询问如何发布。演示数据。]*
+
+![运行演示 bot Scout 的 Orca 窗口：聊天中显示新的 Linear bug、它启动的两个 worker 和它关联的 PR；右侧面板把这个 bug 显示为「需要你」中的第 41 项，询问是 behind a flag 发布还是向所有人发布](/assets/docs-images/use-cases-hero.webp)
+
+*运行演示 bot Scout 的 Orca 窗口：聊天中显示新的 Linear bug、它启动的两个 worker 和它关联的 PR；右侧面板把这个 bug 显示为「需要你」中的第 41 项，询问是 behind a flag 发布还是向所有人发布*
 
 ## 开始之前
 
@@ -35,9 +38,12 @@ Source: https://orca.dev/docs/bots/use-cases
 - **返回什么。** Slack 线程中的回复：原因、测试结果和 pull request。
 - **你在哪介入。** "Start a fix?" 问题在 **Needs you** 下等待。Pull request 上线后，像审查其他 PR 一样审查它。想仔细看，从 Orca 侧边栏中 bot 下方打开 worker：你进入它的 worktree，带编辑器、终端和浏览器。
 
-*[图：Workers 在自己的 worktrees 中运行。Slack 线程链接回 Orca 中的同一对话。演示数据。]*
 
 在 Slack 中，在线程中找到 **Open this thread in Orca** 链接。它在 Orca 中打开同一对话。
+
+![左：Scout 的 Home 聊天，三个 worker 各自在自己的分支上，两个完成、一个运行中。右：#eng 中的 Slack 线程，Maya 向 Scout 询问 Safari 结算 bug，Scout 回复修复位于 acme/web#1287，随后是「Open this thread in Orca」链接](/assets/docs-images/open-in-orca.webp)
+
+*左：Scout 的 Home 聊天，三个 worker 各自在自己的分支上，两个完成、一个运行中。右：#eng 中的 Slack 线程，Maya 向 Scout 询问 Safari 结算 bug，Scout 回复修复位于 acme/web#1287，随后是「Open this thread in Orca」链接*
 
 ## 分类新的 Linear Issues
 

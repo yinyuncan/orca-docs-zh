@@ -4,13 +4,16 @@ Source: https://orca.dev/docs/mobile
 
 Orca 移动端伴侣是一个 iOS/Android 应用，与你的桌面 Orca（或 Remote Orca Server）配对，让你监控和控制运行中的代理——代理状态、聊天转录、近期终端 scrollback、终端输入、文件、source control 和代理账户。配对建立对选定主机的持久访问；已配对的桌面仍是真实来源。
 
-*[图：Orca Mobile——从手机查看代理状态、scrollback 和快速回复。]*
 
 > **Beta：** 移动端伴侣在 beta 中。iOS 从 [App
 >   Store](https://apps.apple.com/us/app/orca-ide/id6766130217) 安装，Android 从 [Google
 >   Play](https://play.google.com/store/apps/details?id=dev.orca.app) 安装。如果 Google Play 在你的设备上不可用，安装[当前 APK](https://orca.dev/download/android)。
 
 如果你有旧版 Android 应用，单独安装新的 `dev.orca.app`；它无法就地更新到新包。
+
+![Orca Mobile——在手机上查看代理状态、scrollback 并快速回复](/assets/posters/orca-mobile.jpg)
+
+*Orca Mobile——在手机上查看代理状态、scrollback 并快速回复*
 
 ## 你可以在移动端做什么
 

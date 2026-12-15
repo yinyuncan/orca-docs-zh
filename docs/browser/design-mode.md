@@ -4,7 +4,10 @@ Source: https://orca.dev/docs/browser/design-mode
 
 Design Mode 将 Orca 浏览器变成 pointer-to-code 工具。开启它，点击渲染页面上的任何 UI 元素，元素就作为富上下文落入代理聊天——带其 DOM、计算样式和截图。
 
-*[图：Design Mode：点击一个按钮，它落入代理聊天]*
+
+![设计模式：点击页面中的元素，它就会带着 DOM、计算样式和截图一起进入代理聊天](/assets/posters/orca-design-mode.jpg)
+
+*设计模式：点击页面中的元素，它就会带着 DOM、计算样式和截图一起进入代理聊天*
 
 ## 开启它
 

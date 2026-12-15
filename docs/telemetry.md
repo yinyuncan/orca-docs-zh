@@ -53,10 +53,13 @@ Source: https://orca.dev/docs/telemetry
 
 1. **In the app.** Settings → Privacy → 关闭 "Share anonymous usage data"。存储的偏好跨启动持久化。在应用中关闭可以在传输停止前发送最后一个记录 opt-out 的事件。
 
-*[图：Settings → Privacy——关闭使用数据共享以禁用产品遥测。]*
 
 2. **`DO_NOT_TRACK=1`** — 为该启动禁用产品遥测。移除它在下次启动时恢复存储的偏好。
 3. **`ORCA_TELEMETRY_DISABLED=1`** — 与 `DO_NOT_TRACK` 有相同的覆盖行为。
+
+![Settings → Privacy——关闭使用数据共享以禁用产品遥测](/assets/docs-images/privacy-toggle.png)
+
+*Settings → Privacy——关闭使用数据共享以禁用产品遥测*
 
 ## Where product telemetry goes
 

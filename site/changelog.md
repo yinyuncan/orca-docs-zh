@@ -123,3 +123,13 @@ Run Orca natively on Windows on Arm with a dedicated Arm64 installer and automat
 Find agent replies, agents waiting on you, and Bot items needing input together in the experimental Activity inbox under Activity Center
 
 Work with files from your phone — search, edit, upload, and share work
+
+---
+
+**产品**：[下载](https://orca.dev/download) · [更新日志](https://orca.dev/changelog) · [插件](https://orca.dev/plugins) · [企业版](https://orca.dev/enterprise) · [文档](https://orca.dev/docs)
+
+**社区**：[GitHub](https://github.com/stablyai/orca) · [Discord](https://discord.gg/fzjDKHxv8Q) · [X](https://x.com/orca_build)
+
+**公司**：[Stably](https://stably.ai) · [隐私政策](https://orca.dev/privacy) · [服务条款](https://orca.dev/terms)
+
+© 2026 Lovecast Inc. d/b/a Stably AI. All rights reserved. Backed by Y Combinator. Built in San Francisco.
