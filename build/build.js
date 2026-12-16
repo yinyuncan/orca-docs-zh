@@ -820,7 +820,7 @@ body.sidebar-collapsed .collapse-toggle svg { transform: rotate(180deg); }
 .breadcrumb {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   font-size: 12.5px; color: var(--muted-fg);
-  padding: 20px 0 0;
+  margin-bottom: 24px;
 }
 .breadcrumb a { color: var(--muted-fg); text-decoration: none; }
 .breadcrumb a:hover { color: var(--foreground); }
@@ -1092,8 +1092,8 @@ body.sidebar-collapsed .collapse-toggle svg { transform: rotate(180deg); }
 
 <!-- Content -->
 <main class="content-wrap">
-${opts.breadcrumb ? `<div class="breadcrumb">${opts.breadcrumb}</div>` : ""}
 <div class="content" id="content">
+${opts.breadcrumb ? `<div class="breadcrumb">${opts.breadcrumb}</div>` : ""}
 ${content}
 ${opts.pageNav || ''}
 </div>
