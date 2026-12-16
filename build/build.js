@@ -43,7 +43,7 @@ function writeOut(outPath, content) {
 
 const SIDEBAR = [
   {
-    title: 'Start Here',
+    title: '开始使用',
     items: [
       { text: '什么是 Orca？', file: 'start/what-is-orca' },
       { text: '安装', file: 'start/install' },
@@ -52,7 +52,7 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'The Orca Model',
+    title: 'Orca 模型',
     items: [
       { text: 'Worktrees', file: 'model/worktrees' },
       { text: '多仓库项目与任务文件夹', file: 'model/multi-repo-projects' },
@@ -65,7 +65,7 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Working with Agents',
+    title: '使用代理',
     items: [
       { text: '支持的代理', file: 'agents/supported' },
       { text: 'Claude Code in Orca', file: 'agents/claude-code' },
@@ -85,7 +85,7 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Reviewing & Shipping Code',
+    title: '代码审查与交付',
     items: [
       { text: 'Diff 查看器', file: 'review/diff-viewer' },
       { text: '标注 AI Diff', file: 'review/annotate-ai-diff' },
@@ -97,7 +97,7 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Editing in Orca',
+    title: '在 Orca 中编辑',
     items: [
       { text: 'Monaco 编辑器与自动保存', file: 'editing/monaco' },
       { text: '富文本 Markdown 编辑器', file: 'editing/markdown' },
@@ -106,7 +106,7 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Browser & Design Mode',
+    title: '浏览器与设计模式',
     items: [
       { text: '按 Worktree 的浏览器', file: 'browser/overview' },
       { text: '设计模式', file: 'browser/design-mode' },
@@ -124,13 +124,13 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Terminal',
+    title: '终端',
     items: [
       { text: '终端', file: 'terminal/terminal' },
     ],
   },
   {
-    title: 'Remote & SSH',
+    title: '远程与 SSH',
     items: [
       { text: '运行 Orca 的方式', file: 'remote/ways-to-run' },
       { text: 'SSH Worktrees', file: 'remote/ssh' },
@@ -139,7 +139,7 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'CLI & Automation',
+    title: 'CLI 与自动化',
     items: [
       { text: 'Orca CLI 概述', file: 'cli/overview' },
       { text: 'Orca CLI 参考', file: 'cli/reference' },
@@ -151,21 +151,21 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Mobile',
+    title: '移动端',
     items: [
       { text: '移动伴侣', file: 'mobile/companion' },
       { text: 'Android APK 安装', file: 'mobile/android-apk' },
     ],
   },
   {
-    title: 'Notifications & Inbox',
+    title: '通知与收件箱',
     items: [
       { text: '通知与收件箱', file: 'notifications/inbox' },
       { text: 'Agents feed', file: 'notifications/activity' },
     ],
   },
   {
-    title: 'Recipes',
+    title: '实用配方',
     items: [
       { text: '三个代理竞赛同一任务', file: 'recipes/parallel-agents' },
       { text: '逐行审查 AI Diff', file: 'recipes/review-ai-diff' },
@@ -175,20 +175,20 @@ const SIDEBAR = [
     ],
   },
   {
-    title: 'Settings Reference',
+    title: '设置参考',
     items: [
       { text: '设置参考', file: 'settings/reference' },
       { text: '托管配置（MDM）', file: 'settings/managed-configuration' },
     ],
   },
   {
-    title: 'Privacy & Telemetry',
+    title: '隐私与遥测',
     items: [
       { text: '隐私与遥测', file: 'telemetry' },
     ],
   },
   {
-    title: 'Troubleshooting & FAQ',
+    title: '故障排除与常见问题',
     items: [
       { text: '故障排除与常见问题', file: 'troubleshooting/faq' },
       { text: 'GitHub 错误排查', file: 'troubleshooting/github-errors' },
